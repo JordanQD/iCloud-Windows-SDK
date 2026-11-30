@@ -1,0 +1,116 @@
+using Skykeep.Interop;
+using uniffi.quince_mobile;
+
+namespace Skykeep.Sdk;
+
+public sealed class AccountService
+{
+    private readonly ICloudClient client;
+
+    internal AccountService(ICloudClient client) => this.client = client;
+
+    public Task<string> GetSdkVersionAsync() => client.RunAsync(SkykeepSdk.GetVersion);
+    public Task InitializeAsync() => client.InitializeAsync();
+
+    public Task<bool> CheckAppleReachabilityAsync() =>
+        client.RunAsync(() =>
+        {
+            SkykeepSdk.GetVersion();
+            return QuinceMobileMethods.AppleReachable();
+        });
+
+    public Task<SessionRoute> SignInAsync(string appleId, string password)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(appleId);
+        ArgumentException.ThrowIfNullOrEmpty(password);
+        return client.WithAccountAsync(account =>
+        {
+            client.Route(SessionRoute.SignIn);
+            return client.Route(account.SignIn(appleId, password) == SignIn.NeedsCode
+                ? SessionRoute.VerificationCode : SessionRoute.Library);
+        }, hideEngineReason: true);
+    }
+
+    public Task<SessionRoute> RestoreSessionAsync() => client.WithAccountAsync(account =>
+    {
+        client.Route(SessionRoute.SignIn);
+        return client.Route(account.Reopen() switch
+        {
+            Reopened.Library => SessionRoute.Library,
+            Reopened.Code => SessionRoute.VerificationCode,
+            _ => SessionRoute.SignIn
+        });
+    }, hideEngineReason: true);
+
+    /// <summary>SDK session hint. Read after initialization in a new process to check saved state.</summary>
+    public Task<bool> HasSessionAsync() => client.WithAccountAsync(account => account.HasSession());
+
+    public Task<VerificationOptions> GetVerificationOptionsAsync() => client.WithAccountAsync(account =>
+    {
+        var options = account.CodeOptions();
+        return new VerificationOptions(options.TrustedDevices,
+            Array.AsReadOnly(Array.ConvertAll(options.Phones, phone => new TrustedPhone(phone.Id, phone.MaskedNumber))),
+            options.TooManyCodesSent, options.SecurityKey);
+    }, hideEngineReason: true);
+
+    public Task ResendToTrustedDevicesAsync() => client.WithAccountAsync(account =>
+    {
+        account.ResendToDevices();
+        return true;
+    }, hideEngineReason: true);
+
+    public Task SendSmsAsync(ulong phoneId) => client.WithAccountAsync(account =>
+    {
+        account.SendSms(phoneId);
+        return true;
+    }, hideEngineReason: true);
+
+    public Task SubmitTrustedDeviceCodeAsync(string code) => SubmitCodeAsync(null, code);
+    public Task SubmitSmsCodeAsync(ulong phoneId, string code) => SubmitCodeAsync(phoneId, code);
+
+    private Task SubmitCodeAsync(ulong? phoneId, string code)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(code);
+        if (code.Length != 6 || !code.All(char.IsAsciiDigit))
+            throw new ArgumentException("验证码应为六位数字。", nameof(code));
+
+        return client.WithAccountAsync(account =>
+        {
+            if (phoneId is ulong id)
+                account.SubmitSmsCode(id, code);
+            else
+                account.SubmitCode(code);
+            return client.Route(SessionRoute.Library);
+        }, hideEngineReason: true);
+    }
+
+    public Task<ReadAccess> GetReadAccessAsync() =>
+        client.ReadAsync(account => MapAccess(account.DataAccessStanding()));
+
+    public Task<ReadAccess> RequestReadAccessAsync() =>
+        client.ReadAsync(account => MapAccess(account.DataAccessAsk()));
+
+    public Task<ReadAccess> FollowReadAccessAsync() =>
+        client.ReadAsync(account => MapAccess(account.DataAccessFollow()));
+
+    private static ReadAccess MapAccess(DataAccessNow access) => new(access.State switch
+    {
+        DataState.Open => ReadAccessState.Open,
+        DataState.Waiting => ReadAccessState.Waiting,
+        _ => ReadAccessState.Needed
+    }, Array.AsReadOnly(access.Services), access.Problem);
+
+    public Task SignOutAsync() => client.WithAccountAsync(account =>
+    {
+        client.Route(SessionRoute.SignIn);
+        account.SignOut();
+        return true;
+    }, hideEngineReason: true);
+
+    /// <summary>Uses only a disposable, dummy Windows credential. It does not contact Apple.</summary>
+    public Task VerifySecretStoreAsync() => client.RunAsync(() =>
+    {
+        SkykeepSdk.VerifySecretStore();
+        return true;
+    });
+}

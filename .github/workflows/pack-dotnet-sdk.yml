@@ -1,0 +1,55 @@
+name: Pack .NET SDK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.gitattributes'
+      - '.github/workflows/build-windows-sdk.yml'
+      - '.github/workflows/pack-dotnet-sdk.yml'
+      - 'Directory.Build.props'
+      - 'Skykeep.Windows.sln'
+      - 'eng/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/**'
+      - 'vendor/**'
+      - 'README.md'
+  pull_request:
+    paths:
+      - '.gitattributes'
+      - '.github/workflows/build-windows-sdk.yml'
+      - '.github/workflows/pack-dotnet-sdk.yml'
+      - 'Directory.Build.props'
+      - 'Skykeep.Windows.sln'
+      - 'eng/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/**'
+      - 'vendor/**'
+      - 'README.md'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-package:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build, pack and test pinned SDK
+        shell: pwsh
+        run: ./eng/Pack-And-Test.ps1 -SkipCredentialCheck
+      - name: Upload NuGet package and upstream version evidence
+        uses: actions/upload-artifact@v6
+        with:
+          name: skykeep-windows-sdk-nuget
+          path: artifacts/nuget/
+          if-no-files-found: error
+          retention-days: 14

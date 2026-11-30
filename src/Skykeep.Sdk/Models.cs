@@ -1,0 +1,38 @@
+namespace Skykeep.Sdk;
+
+public enum SessionRoute { Library, VerificationCode, SignIn }
+public enum ReadAccessState { Open, Waiting, Needed }
+public enum ReminderView { All, Today, Scheduled, Flagged, Completed }
+public enum SyncPhase { Idle, Running, Completed, Paused, Failed }
+
+public sealed record TrustedPhone(ulong Id, string MaskedNumber);
+public sealed record VerificationOptions(ulong TrustedDevices, IReadOnlyList<TrustedPhone> Phones,
+    bool TooManyCodesSent, bool SecurityKeyRequired);
+public sealed record ReadAccess(ReadAccessState State, IReadOnlyList<string> Services, string? Problem);
+
+public sealed record NoteFolder(string Id, string Title, string? ParentId, uint Count, bool Trash);
+public sealed record NoteSummary(string Id, string? FolderId, string Title, string? Snippet,
+    long? ModifiedUnixSeconds, bool Pinned, bool Locked);
+public sealed record NoteSpan(uint StartUtf16, uint LengthUtf16, uint? Style, uint Indent, bool? Checked,
+    bool Bold, bool Italic, bool Underline, bool Strike, string? Link, string? AttachmentId, bool Quote,
+    uint? Emphasis);
+public sealed record NoteDocument(string Id, string? FolderId, string Title, string Text,
+    IReadOnlyList<NoteSpan> Spans, bool Pinned, bool Locked, bool SdkEditable, long? ModifiedUnixSeconds);
+public sealed record NoteAttachment(string Id, string Kind, string Name, string Uti, long? Size,
+    bool HasPreview, string? Title);
+
+public sealed record ReminderList(string Id, string Title, string? Colour, uint Open);
+public sealed record ReminderItem(string Id, string ListId, string Title, string? Notes,
+    long? DueUnixSeconds, bool AllDay, bool Flagged, long Priority, long? CompletedUnixSeconds,
+    string? ParentId, bool Repeats);
+public sealed record ReminderCounts(uint Today, uint Scheduled, uint Flagged, uint All, uint Completed);
+
+public sealed record SyncResult(uint Groups, uint Items, uint Waiting, IReadOnlyList<string> Refused,
+    bool Paused);
+public sealed record SyncStatus(SyncPhase Phase, DateTimeOffset? FinishedAt = null,
+    SyncResult? Result = null, string? Error = null);
+
+public sealed class SkykeepException : Exception
+{
+    internal SkykeepException(string message) : base(message) { }
+}

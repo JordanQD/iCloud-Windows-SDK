@@ -20,8 +20,13 @@ jobs:
       run:
         shell: pwsh
     steps:
+      - name: Checkout SDK repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
       - name: Checkout pinned Skykeep source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: YashwanthKamireddi/Skykeep
           ref: 295949025d49891203b4a2ee45dffe6392171da4
@@ -30,7 +35,7 @@ jobs:
           submodules: recursive
 
       - name: Set up .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '8.0.x'
 
@@ -47,7 +52,7 @@ jobs:
 
       - name: Restore compiled native engine
         id: engine-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
           key: windows-x64-engine-v1-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1
@@ -61,14 +66,14 @@ jobs:
 
       - name: Save compiled native engine
         if: steps.engine-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
           key: windows-x64-engine-v1-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1
 
       - name: Restore compiled C# binding generator
         id: generator-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ~/.cargo/bin/uniffi-bindgen-cs.exe
           key: windows-x64-bindgen-v1-0.12.0-uniffi-0.32.0-rust-1.98.1
@@ -82,7 +87,7 @@ jobs:
 
       - name: Save compiled C# binding generator
         if: steps.generator-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: ~/.cargo/bin/uniffi-bindgen-cs.exe
           key: windows-x64-bindgen-v1-0.12.0-uniffi-0.32.0-rust-1.98.1
@@ -184,7 +189,7 @@ jobs:
 
       - name: Upload generated bindings for debugging on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: sdk-binding-diagnostics
           path: sdk/bindings/
@@ -192,9 +197,20 @@ jobs:
           retention-days: 3
 
       - name: Upload experimental SDK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: skykeep-windows-sdk-x64-v0.1.46
           path: sdk/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Build, pack and test generated SDK
+        run: ./eng/Pack-And-Test.ps1 -ArtifactsDirectory sdk -OutputDirectory artifacts/native-nuget -SkipCredentialCheck
+
+      - name: Upload NuGet package and upstream version evidence
+        uses: actions/upload-artifact@v6
+        with:
+          name: skykeep-windows-sdk-nuget-from-native
+          path: artifacts/native-nuget/
           if-no-files-found: error
           retention-days: 14

@@ -1,0 +1,71 @@
+using uniffi.quince_mobile;
+
+namespace Skykeep.Sdk;
+
+public sealed class SyncService
+{
+    private readonly ICloudClient client;
+    private volatile SyncStatus notesStatus = new(SyncPhase.Idle);
+    private volatile SyncStatus remindersStatus = new(SyncPhase.Idle);
+
+    internal SyncService(ICloudClient client) => this.client = client;
+
+    public SyncStatus NotesStatus => notesStatus;
+    public SyncStatus RemindersStatus => remindersStatus;
+
+    public Task<SyncResult> SyncNotesAsync() => RunAsync(notes: true, account =>
+    {
+        var result = account.NotesSync();
+        return new SyncResult(result.Folders, result.Notes, result.Waiting,
+            Array.AsReadOnly(result.Refused), result.Paused);
+    });
+
+    public Task<SyncResult> SyncRemindersAsync() => RunAsync(notes: false, account =>
+    {
+        var result = account.RemindersSync();
+        return new SyncResult(result.Lists, result.Reminders, result.Waiting,
+            Array.AsReadOnly(result.Refused), result.Paused);
+    });
+
+    internal void Reset()
+    {
+        notesStatus = new(SyncPhase.Idle);
+        remindersStatus = new(SyncPhase.Idle);
+    }
+
+    private Task<SyncResult> RunAsync(bool notes, Func<Account, SyncResult> sync) => client.RunAsync(() =>
+    {
+        SetStatus(notes, new SyncStatus(SyncPhase.Running));
+        try
+        {
+            var account = client.GetLibraryAccount();
+            uint unsent = account.UnsentChanges();
+            if (unsent != 0)
+                throw new InvalidOperationException($"SDK 本地队列含 {unsent} 项未发送变更，已阻止同步。");
+
+            SyncResult result = sync(account);
+            SetStatus(notes, new SyncStatus(result.Paused ? SyncPhase.Paused : SyncPhase.Completed,
+                DateTimeOffset.UtcNow, result));
+            return result;
+        }
+        catch (Exception error)
+        {
+            string message = error switch
+            {
+                EngineException.Failed failed => failed.reason,
+                InvalidOperationException => error.Message,
+                _ => "同步调用失败。"
+            };
+            SetStatus(notes, new SyncStatus(SyncPhase.Failed, DateTimeOffset.UtcNow, Error: message));
+            throw;
+        }
+    });
+
+    private void SetStatus(bool notes, SyncStatus status)
+    {
+        if (notes)
+            notesStatus = status;
+        else
+            remindersStatus = status;
+    }
+}

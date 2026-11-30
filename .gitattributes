@@ -1,0 +1,5 @@
+vendor/skykeep/bindings/quince_mobile.cs -text
+vendor/skykeep/native/quince_mobile.dll binary
+vendor/skykeep/skykeep-source.zip binary
+vendor/skykeep/BUILD-INFO.txt -text
+vendor/skykeep/LICENSE -text
