@@ -1,0 +1,136 @@
+name: Build Windows SDK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    env:
+      UPSTREAM_SHA: 295949025d49891203b4a2ee45dffe6392171da4
+      UPSTREAM_VERSION: v0.1.46
+      RUST_TARGET: x86_64-pc-windows-msvc
+      BINDGEN_TAG: v0.12.0+v0.32.0
+      CARGO_INCREMENTAL: '0'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout pinned Skykeep source
+        uses: actions/checkout@v4
+        with:
+          repository: YashwanthKamireddi/Skykeep
+          ref: 295949025d49891203b4a2ee45dffe6392171da4
+          path: upstream
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install upstream Rust toolchain
+        working-directory: upstream
+        run: |
+          $ErrorActionPreference = 'Stop'
+          rustup show
+          if ($LASTEXITCODE -ne 0) { throw 'Rust setup failed' }
+          rustup target add $env:RUST_TARGET
+          if ($LASTEXITCODE -ne 0) { throw 'Target setup failed' }
+          rustc --version
+          cargo --version
+
+      - name: Build native engine only
+        working-directory: upstream
+        run: |
+          cargo build --locked --release --target $env:RUST_TARGET -p quince-mobile
+          if ($LASTEXITCODE -ne 0) { throw 'Engine build failed' }
+
+      - name: Install matching C# binding generator
+        working-directory: upstream
+        run: |
+          cargo install --locked --git https://github.com/NordSecurity/uniffi-bindgen-cs --tag $env:BINDGEN_TAG uniffi-bindgen-cs
+          if ($LASTEXITCODE -ne 0) { throw 'Binding generator installation failed' }
+
+      - name: Generate SDK
+        working-directory: upstream
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdk = Join-Path $env:GITHUB_WORKSPACE 'sdk'
+          $bindings = Join-Path $sdk 'bindings'
+          $native = Join-Path $sdk 'native'
+          New-Item -ItemType Directory -Force -Path $bindings, $native | Out-Null
+          $dll = (Resolve-Path "target/$env:RUST_TARGET/release/quince_mobile.dll").Path
+          Copy-Item $dll $native
+          $generator = Join-Path $HOME '.cargo/bin/uniffi-bindgen-cs.exe'
+          & $generator $dll --library --out-dir $bindings --no-format
+          if ($LASTEXITCODE -ne 0) { throw 'Binding generation failed' }
+          if (-not (Get-ChildItem $bindings -Filter '*.cs')) { throw 'No C# bindings generated' }
+          $actual = (git rev-parse HEAD).Trim()
+          if ($actual -ne $env:UPSTREAM_SHA) { throw 'Unexpected upstream commit' }
+          @(
+            "Skykeep version: $env:UPSTREAM_VERSION"
+            "Skykeep commit: $actual"
+            "Target: $env:RUST_TARGET"
+            "Binding generator: $env:BINDGEN_TAG"
+            (rustc --version)
+            (cargo --version)
+          ) | Set-Content (Join-Path $sdk 'BUILD-INFO.txt')
+          git archive --format=zip --output=(Join-Path $sdk 'skykeep-source.zip') HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Source archive failed' }
+          Get-ChildItem -File | Where-Object { $_.Name -match '^(LICENSE|COPYING|NOTICE)' } | Copy-Item -Destination $sdk
+
+      - name: Compile C# and call native engine version
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force smoke | Out-Null
+          @'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <PlatformTarget>x64</PlatformTarget>
+              <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+              <ImplicitUsings>enable</ImplicitUsings>
+            </PropertyGroup>
+            <ItemGroup>
+              <Compile Include="../sdk/bindings/**/*.cs" />
+              <None Include="../sdk/native/*.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+            </ItemGroup>
+          </Project>
+          '@ | Set-Content smoke/Smoke.csproj
+          @'
+          using System.Reflection;
+          using System.Runtime.InteropServices;
+
+          var dll = Path.Combine(AppContext.BaseDirectory, "quince_mobile.dll");
+          var handle = NativeLibrary.Load(dll);
+          NativeLibrary.Free(handle);
+          var method = Assembly.GetExecutingAssembly().GetTypes()
+              .SelectMany(t => t.GetMethods(BindingFlags.Public | BindingFlags.Static))
+              .Single(m => m.Name == "EngineVersion" &&
+                  m.ReturnType == typeof(string) && m.GetParameters().Length == 0);
+          var version = (string?)method.Invoke(null, null);
+          Console.WriteLine($"Native engine version: {version}");
+          if (version != "0.1.46") throw new Exception("Unexpected engine version");
+          '@ | Set-Content smoke/Program.cs
+          dotnet run --project smoke/Smoke.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw 'C# smoke test failed' }
+          Copy-Item smoke/Smoke.csproj, smoke/Program.cs -Destination sdk
+          Get-ChildItem sdk -File -Recurse | Where-Object Name -ne 'SHA256SUMS.txt' | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($_.FullName.Substring((Resolve-Path sdk).Path.Length + 1).Replace('\','/'))"
+          } | Set-Content sdk/SHA256SUMS.txt
+
+      - name: Upload experimental SDK
+        uses: actions/upload-artifact@v4
+        with:
+          name: skykeep-windows-sdk-x64-v0.1.46
+          path: sdk/
+          if-no-files-found: error
+          retention-days: 14
