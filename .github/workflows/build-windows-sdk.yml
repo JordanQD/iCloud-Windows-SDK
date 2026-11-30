@@ -45,17 +45,47 @@ jobs:
           rustc --version
           cargo --version
 
+      - name: Restore compiled native engine
+        id: engine-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
+          key: windows-x64-engine-v1-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1
+
       - name: Build native engine only
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         working-directory: upstream
         run: |
           cargo build --locked --release --target $env:RUST_TARGET -p quince-mobile
           if ($LASTEXITCODE -ne 0) { throw 'Engine build failed' }
 
+      - name: Save compiled native engine
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
+          key: windows-x64-engine-v1-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1
+
+      - name: Restore compiled C# binding generator
+        id: generator-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cargo/bin/uniffi-bindgen-cs.exe
+          key: windows-x64-bindgen-v1-0.12.0-uniffi-0.32.0-rust-1.98.1
+
       - name: Install matching C# binding generator
+        if: steps.generator-cache.outputs.cache-hit != 'true'
         working-directory: upstream
         run: |
           cargo install --locked --git https://github.com/NordSecurity/uniffi-bindgen-cs --tag $env:BINDGEN_TAG uniffi-bindgen-cs
           if ($LASTEXITCODE -ne 0) { throw 'Binding generator installation failed' }
+
+      - name: Save compiled C# binding generator
+        if: steps.generator-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cargo/bin/uniffi-bindgen-cs.exe
+          key: windows-x64-bindgen-v1-0.12.0-uniffi-0.32.0-rust-1.98.1
 
       - name: Generate SDK
         working-directory: upstream
@@ -68,14 +98,7 @@ jobs:
           $dll = (Resolve-Path "target/$env:RUST_TARGET/release/quince_mobile.dll").Path
           Copy-Item $dll $native
           $generator = Join-Path $HOME '.cargo/bin/uniffi-bindgen-cs.exe'
-          # Rust permits a variant and another variant's field to share a name.
-          # C# nested records do not; rename only the managed variant via UniFFI.
-          $bindingConfig = Join-Path $sdk 'uniffi-csharp.toml'
-          @'
-          [bindings.csharp.rename."RView.Completed"]
-          name = "CompletedOnly"
-          '@ | Set-Content $bindingConfig
-          & $generator $dll --library --out-dir $bindings --config $bindingConfig --no-format
+          & $generator $dll --library --out-dir $bindings --no-format
           if ($LASTEXITCODE -ne 0) { throw 'Binding generation failed' }
           if (-not (Get-ChildItem $bindings -Filter '*.cs')) { throw 'No C# bindings generated' }
           $actual = (git rev-parse HEAD).Trim()
@@ -92,6 +115,30 @@ jobs:
           git archive --format=zip --output=$sourceArchive HEAD
           if ($LASTEXITCODE -ne 0) { throw 'Source archive failed' }
           Get-ChildItem -File | Where-Object { $_.Name -match '^(LICENSE|COPYING|NOTICE)' } | Copy-Item -Destination $sdk
+
+      - name: Fix managed RView naming collision
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $file = 'sdk/bindings/quince_mobile.cs'
+          $source = Get-Content $file -Raw
+          # Exact declaration from the pinned generator's EnumTemplate.cs.
+          # Change only this nested C# type and its qualified references;
+          # enum discriminants, native symbols and ABI checksums stay unchanged.
+          $declaration = '\bpublic\s+record\s+Completed\s*:\s*RView\b'
+          $references = '\bRView\.Completed\b'
+          $declarationCount = [regex]::Matches($source, $declaration).Count
+          $referenceCount = [regex]::Matches($source, $references).Count
+          if ($declarationCount -ne 1 -or $referenceCount -lt 3) {
+            throw "Unexpected generated RView shape: declarations=$declarationCount references=$referenceCount"
+          }
+          $source = [regex]::Replace($source, $declaration, 'public record CompletedOnly: RView')
+          $source = [regex]::Replace($source, $references, 'RView.CompletedOnly')
+          if ([regex]::IsMatch($source, $declaration) -or [regex]::IsMatch($source, $references)) {
+            throw 'Managed RView rename was incomplete'
+          }
+          Set-Content -Path $file -Value $source -Encoding utf8
+          Write-Host "Renamed RView.Completed: $declarationCount declaration, $referenceCount references."
+          Add-Content sdk/BUILD-INFO.txt 'Managed-only compatibility patch: RView.Completed -> RView.CompletedOnly'
 
       - name: Compile C# and call native engine version
         run: |
@@ -134,6 +181,15 @@ jobs:
             $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             "$hash  $($_.FullName.Substring((Resolve-Path sdk).Path.Length + 1).Replace('\','/'))"
           } | Set-Content sdk/SHA256SUMS.txt
+
+      - name: Upload generated bindings for debugging on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdk-binding-diagnostics
+          path: sdk/bindings/
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Upload experimental SDK
         uses: actions/upload-artifact@v4
