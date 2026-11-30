@@ -81,14 +81,15 @@ jobs:
             (rustc --version)
             (cargo --version)
           ) | Set-Content (Join-Path $sdk 'BUILD-INFO.txt')
-          git archive --format=zip --output=(Join-Path $sdk 'skykeep-source.zip') HEAD
+          $sourceArchive = Join-Path $sdk 'skykeep-source.zip'
+          git archive --format=zip --output=$sourceArchive HEAD
           if ($LASTEXITCODE -ne 0) { throw 'Source archive failed' }
           Get-ChildItem -File | Where-Object { $_.Name -match '^(LICENSE|COPYING|NOTICE)' } | Copy-Item -Destination $sdk
 
       - name: Compile C# and call native engine version
         run: |
           $ErrorActionPreference = 'Stop'
-          New-Item -ItemType Directory -Force smoke | Out-Null
+          New-Item -ItemType Directory -Force sdk/smoke | Out-Null
           @'
           <Project Sdk="Microsoft.NET.Sdk">
             <PropertyGroup>
@@ -99,11 +100,11 @@ jobs:
               <ImplicitUsings>enable</ImplicitUsings>
             </PropertyGroup>
             <ItemGroup>
-              <Compile Include="../sdk/bindings/**/*.cs" />
-              <None Include="../sdk/native/*.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+              <Compile Include="../bindings/**/*.cs" />
+              <None Include="../native/*.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
             </ItemGroup>
           </Project>
-          '@ | Set-Content smoke/Smoke.csproj
+          '@ | Set-Content sdk/smoke/Smoke.csproj
           @'
           using System.Reflection;
           using System.Runtime.InteropServices;
@@ -118,10 +119,10 @@ jobs:
           var version = (string?)method.Invoke(null, null);
           Console.WriteLine($"Native engine version: {version}");
           if (version != "0.1.46") throw new Exception("Unexpected engine version");
-          '@ | Set-Content smoke/Program.cs
-          dotnet run --project smoke/Smoke.csproj -c Release
+          '@ | Set-Content sdk/smoke/Program.cs
+          dotnet run --project sdk/smoke/Smoke.csproj -c Release
           if ($LASTEXITCODE -ne 0) { throw 'C# smoke test failed' }
-          Copy-Item smoke/Smoke.csproj, smoke/Program.cs -Destination sdk
+          Remove-Item sdk/smoke/bin, sdk/smoke/obj -Recurse -Force
           Get-ChildItem sdk -File -Recurse | Where-Object Name -ne 'SHA256SUMS.txt' | ForEach-Object {
             $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             "$hash  $($_.FullName.Substring((Resolve-Path sdk).Path.Length + 1).Replace('\','/'))"
