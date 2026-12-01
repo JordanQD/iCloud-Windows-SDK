@@ -13,14 +13,20 @@ public sealed class SyncService
     public SyncStatus NotesStatus => notesStatus;
     public SyncStatus RemindersStatus => remindersStatus;
 
-    public Task<SyncResult> SyncNotesAsync() => RunAsync(notes: true, account =>
+    public Task<SyncResult> SyncNotesAsync() => SyncNotesAsync(uploadPendingChanges: false);
+
+    /// <summary>Synchronizes Notes. Enable uploads to send queued Notes edits to iCloud.</summary>
+    public Task<SyncResult> SyncNotesAsync(bool uploadPendingChanges) => RunAsync(notes: true, uploadPendingChanges, account =>
     {
         var result = account.NotesSync();
         return new SyncResult(result.Folders, result.Notes, result.Waiting,
             Array.AsReadOnly(result.Refused), result.Paused);
     });
 
-    public Task<SyncResult> SyncRemindersAsync() => RunAsync(notes: false, account =>
+    public Task<SyncResult> SyncRemindersAsync() => SyncRemindersAsync(uploadPendingChanges: false);
+
+    /// <summary>Synchronizes Reminders. Enable uploads to send queued Reminders edits to iCloud.</summary>
+    public Task<SyncResult> SyncRemindersAsync(bool uploadPendingChanges) => RunAsync(notes: false, uploadPendingChanges, account =>
     {
         var result = account.RemindersSync();
         return new SyncResult(result.Lists, result.Reminders, result.Waiting,
@@ -33,14 +39,14 @@ public sealed class SyncService
         remindersStatus = new(SyncPhase.Idle);
     }
 
-    private Task<SyncResult> RunAsync(bool notes, Func<Account, SyncResult> sync) => client.RunAsync(() =>
+    private Task<SyncResult> RunAsync(bool notes, bool uploadPendingChanges, Func<Account, SyncResult> sync) => client.RunAsync(() =>
     {
         SetStatus(notes, new SyncStatus(SyncPhase.Running));
         try
         {
             var account = client.GetLibraryAccount();
             uint unsent = account.UnsentChanges();
-            if (unsent != 0)
+            if (!uploadPendingChanges && unsent != 0)
                 throw new InvalidOperationException($"SDK 本地队列含 {unsent} 项未发送变更，已阻止同步。");
 
             SyncResult result = sync(account);

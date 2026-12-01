@@ -78,6 +78,12 @@ public sealed class ICloudClient : IAsyncDisposable
     internal Task<T> ReadAsync<T>(Func<Account, T> action) =>
         RunAsync(() => action(GetLibraryAccount()));
 
+    internal Task WriteAsync(Action<Account> action) => RunAsync(() =>
+    {
+        action(GetLibraryAccount());
+        return true;
+    });
+
     internal SessionRoute Route(SessionRoute route)
     {
         libraryOpen = route == SessionRoute.Library;

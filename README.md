@@ -1,6 +1,6 @@
 # Skykeep Windows SDK
 
-面向 Windows x64 和 .NET 8+ 的 iCloud 服务层。NuGet 包 `Skykeep.Windows.SDK` **0.1.46** 对应 Skykeep **v0.1.46**、上游提交 `295949025d49891203b4a2ee45dffe6392171da4` 和 UniFFI C# 生成器 `v0.12.0+v0.32.0`。包内自带对应原生 DLL。 [上游源码](https://github.com/YashwanthKamireddi/Skykeep/tree/295949025d49891203b4a2ee45dffe6392171da4)
+面向 Windows x64 和 .NET 8+ 的 iCloud 服务层。NuGet 预发布包 `Skykeep.Windows.SDK` **0.1.46-write.1** 提供 C# 写接口，使用 Skykeep **v0.1.46**（`295949025d49891203b4a2ee45dffe6392171da4`）和 UniFFI C# 生成器 `v0.12.0+v0.32.0` 的对应原生 DLL 与绑定。 [上游源码](https://github.com/YashwanthKamireddi/Skykeep/tree/295949025d49891203b4a2ee45dffe6392171da4)
 
 ## 使用本地 NuGet
 
@@ -10,7 +10,7 @@
 ./eng/Pack-And-Test.ps1
 ```
 
-产物为 `artifacts/nuget/Skykeep.Windows.SDK.0.1.46.nupkg`，同目录包含 `BUILD-INFO.txt` 和 `SHA256SUMS.txt`。如果只需打包，可运行 `dotnet pack ./src/Skykeep.Sdk -c Release -o ./artifacts/nuget`。
+产物为 `artifacts/nuget/Skykeep.Windows.SDK.0.1.46-write.1.nupkg`，同目录包含 `BUILD-INFO.txt` 和 `SHA256SUMS.txt`。如果只需打包，可运行 `dotnet pack ./src/Skykeep.Sdk -c Release -o ./artifacts/nuget`。
 
 在应用的 `NuGet.Config` 中添加该产物所在目录作为包源，然后添加引用。应用应使用 x64 进程，发布时可指定 `-r win-x64`。NuGet 从 `runtimes/win-x64/native` 解析原生库。 [NuGet 原生库约定](https://learn.microsoft.com/en-us/nuget/create-packages/native-files-in-net-packages)
 
@@ -20,7 +20,7 @@
   <PlatformTarget>x64</PlatformTarget>
 </PropertyGroup>
 <ItemGroup>
-  <PackageReference Include="Skykeep.Windows.SDK" Version="[0.1.46]" />
+  <PackageReference Include="Skykeep.Windows.SDK" Version="[0.1.46-write.1]" />
 </ItemGroup>
 ```
 
@@ -38,14 +38,18 @@ Console.WriteLine(await client.Account.GetSdkVersionAsync());
 | --- | --- |
 | `ICloudClient` | 拥有原生账户，公开 `Account`、`Notes`、`Reminders`、`Sync`，退出时调用 `DisposeAsync` |
 | `AccountService` | SDK 初始化和版本、Apple 连通性、登录、设备验证码、短信验证码、会话恢复、退出登录和高级数据保护读取授权 |
-| `NotesService` | 文件夹、备忘录列表、详情、搜索、附件元数据、同步与状态 |
-| `RemindersService` | 列表、指定清单、全部与智能视图、详情、计数、未发送总数、同步与状态 |
+| `NotesService` | 文件夹和备忘录读取、搜索、同步、纯文本新建与保存、移动、置顶、移至最近删除、顶层文件夹管理 |
+| `RemindersService` | 清单和智能视图读取、计数、同步、提醒事项新建与编辑、完成状态、删除、清单管理 |
 | `SyncService` | `SyncNotesAsync()`、`SyncRemindersAsync()`、`NotesStatus`、`RemindersStatus`；业务服务上的同步方法使用同一入口 |
 | `SkykeepException` 和公共模型 | 将 SDK 错误、账户路由、同步结果、备忘录格式和提醒事项字段提供给调用方 |
 
 默认资料目录为 `%LOCALAPPDATA%\Skykeep.Windows.SDK`。应用可传入自己的稳定目录。Windows 原生引擎使用当前用户的 Windows Credential Manager 保存会话，目录参与凭据寻址。保持原目录可延续应用已保存的会话。C# `SecretStore` 也使用 Credential Manager，作为 SDK 的 `Start` 回调。备忘录与提醒事项缓存在 SDK 建立的 `libraries/<account-tag>/library.db`。
 
-每个会话资料目录使用一个客户端。异步方法通过同一个串行入口执行原生调用，释放会等待当前操作完成。原生接口不提供取消。同步前检查本地发送队列，计数为零才进入 SDK 原生同步。生成的 UniFFI Bindings 保持内部可见性。
+每个会话资料目录使用一个客户端。异步方法通过同一个串行入口执行原生调用，释放会等待当前操作完成。原生接口不提供取消。无参同步保留原行为：跨服务待发送队列非空时拒绝同步。生成的 UniFFI Bindings 保持内部可见性。
+
+备忘录和提醒事项的修改先写本地缓存和队列。调用对应服务的 `SyncAsync(uploadPendingChanges: true)` 才会尝试发送该服务的待处理变更，并在结果中报告等待、暂停或拒绝。文件夹和提醒事项清单管理直接修改 iCloud。文件夹删除会将关联备忘录移至最近删除，清单删除会删除其中的提醒事项，提醒事项删除包含子任务。
+
+`SavePlainTextAsync` 使用已读取的 `NoteDocument` 核对本地正文和修改时间，遇到锁定、SDK 标记只读或含格式的备忘录会拒绝保存。核对范围是本地快照。此预发布包的真实 iCloud 写入仍待用专门的测试文件夹和清单验证。
 
 ## 验证控制台
 

@@ -27,6 +27,11 @@ public sealed record ReminderItem(string Id, string ListId, string Title, string
     string? ParentId, bool Repeats);
 public sealed record ReminderCounts(uint Today, uint Scheduled, uint Flagged, uint All, uint Completed);
 
+/// <summary>Only supplied fields change. The clear flags explicitly remove a note or due date.</summary>
+public sealed record ReminderUpdate(string? Title = null, string? Notes = null, bool ClearNotes = false,
+    long? DueUnixSeconds = null, bool? AllDay = null, bool ClearDue = false, bool? Flagged = null,
+    long? Priority = null, string? ListId = null);
+
 public sealed record SyncResult(uint Groups, uint Items, uint Waiting, IReadOnlyList<string> Refused,
     bool Paused);
 public sealed record SyncStatus(SyncPhase Phase, DateTimeOffset? FinishedAt = null,

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <PackageId>Skykeep.Windows.SDK</PackageId>
-    <Version>$(SkykeepUpstreamVersion)</Version>
+    <Version>$(SkykeepPackageVersion)</Version>
     <Authors>Skykeep contributors; JordanQD</Authors>
     <Description>Windows x64 .NET SDK for the Skykeep iCloud engine, with account, Notes and Reminders services.</Description>
     <RepositoryUrl>https://github.com/JordanQD/iCloud-Windows-SDK</RepositoryUrl>

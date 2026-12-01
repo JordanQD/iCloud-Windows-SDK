@@ -17,7 +17,34 @@ try
         || client.Sync.RemindersStatus.Phase != SyncPhase.Idle)
         throw new InvalidDataException("The SDK did not start with an empty profile and idle sync.");
 
-    Console.WriteLine($"PASS PackageReference, native engine {actualVersion}, account initialization and public sync API");
+    var note = new NoteDocument("offline-note", null, "Test", "Before", [], false, false, true, null);
+    Func<Task>[] writes =
+    [
+        () => client.Notes.CreateNoteAsync("Offline test"),
+        () => client.Notes.SavePlainTextAsync(note, "After"),
+        () => client.Notes.MoveToTrashAsync(note.Id),
+        () => client.Notes.CreateFolderAsync("Offline test"),
+        () => client.Reminders.CreateReminderAsync("offline-list", "Offline test"),
+        () => client.Reminders.UpdateReminderAsync("offline-reminder", new ReminderUpdate(ClearNotes: true)),
+        () => client.Reminders.SetCompletedAsync("offline-reminder", true),
+        () => client.Reminders.DeleteListAsync("offline-list"),
+        () => client.Sync.SyncNotesAsync(uploadPendingChanges: true),
+        () => client.Sync.SyncRemindersAsync(uploadPendingChanges: true),
+    ];
+    foreach (var write in writes)
+    {
+        try
+        {
+            await write();
+        }
+        catch (InvalidOperationException error) when (error.Message.StartsWith("请先登录", StringComparison.Ordinal))
+        {
+            continue;
+        }
+        throw new InvalidDataException("A public write or upload operation accepted an unauthenticated session.");
+    }
+
+    Console.WriteLine($"PASS PackageReference, native engine {actualVersion}, account initialization and write/upload session guards");
 }
 finally
 {

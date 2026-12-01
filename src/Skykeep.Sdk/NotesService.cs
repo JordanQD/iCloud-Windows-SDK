@@ -12,6 +12,9 @@ public sealed class NotesService
 
     public Task<SyncResult> SyncAsync() => client.Sync.SyncNotesAsync();
 
+    public Task<SyncResult> SyncAsync(bool uploadPendingChanges) =>
+        client.Sync.SyncNotesAsync(uploadPendingChanges);
+
     public Task<IReadOnlyList<NoteFolder>> GetFoldersAsync() => client.ReadAsync<IReadOnlyList<NoteFolder>>(
         account => Array.AsReadOnly(Array.ConvertAll(account.NoteFolders(), folder =>
             new NoteFolder(folder.Guid, folder.Title, folder.ParentGuid, folder.Count, folder.Trash))));
@@ -50,6 +53,84 @@ public sealed class NotesService
             return new NoteAttachment(attachment.Id, attachment.Kind, attachment.Name, attachment.Uti,
                 attachment.Size, attachment.HasPreview, attachment.Title);
         });
+    }
+
+    /// <summary>Creates a plain-text note locally and queues it for upload.</summary>
+    public Task<string> CreateNoteAsync(string text, string? folderId = null)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        if (folderId is not null)
+            ArgumentException.ThrowIfNullOrWhiteSpace(folderId);
+        return client.ReadAsync(account => account.NoteCreate(folderId, text));
+    }
+
+    /// <summary>Saves plain text if the locally cached note still matches the supplied snapshot.</summary>
+    public Task SavePlainTextAsync(NoteDocument original, string text)
+    {
+        ArgumentNullException.ThrowIfNull(original);
+        ArgumentException.ThrowIfNullOrWhiteSpace(original.Id);
+        ArgumentNullException.ThrowIfNull(text);
+        return client.WriteAsync(account =>
+        {
+            var current = account.Note(original.Id);
+            if (current.Locked || !current.Editable || current.Spans.Any(span =>
+                span.Style is not null || span.Indent != 0 || span.Checked is not null ||
+                span.Bold || span.Italic || span.Underline || span.Strike || span.Link is not null ||
+                span.Attachment is not null || span.Quote || span.Emphasis is not null))
+                throw new InvalidOperationException("This note cannot be edited as plain text.");
+            if (current.ModifiedAt != original.ModifiedUnixSeconds || current.Text != original.Text)
+                throw new InvalidOperationException("The cached note changed. Reload it before saving.");
+            account.NoteSave(original.Id, text);
+        });
+    }
+
+    public Task MoveNoteAsync(string id, string? folderId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        if (folderId is not null)
+            ArgumentException.ThrowIfNullOrWhiteSpace(folderId);
+        return client.WriteAsync(account => account.NoteMove(id, folderId));
+    }
+
+    public Task SetPinnedAsync(string id, bool pinned)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return client.WriteAsync(account => account.NotePin(id, pinned));
+    }
+
+    /// <summary>Queues a move to Recently Deleted. A note already there cannot be purged through this method.</summary>
+    public Task MoveToTrashAsync(string id)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return client.WriteAsync(account =>
+        {
+            var note = account.Note(id);
+            if (note.FolderGuid == "TrashFolder-CloudKit" ||
+                account.NoteFolders().Any(folder => folder.Trash && folder.Guid == note.FolderGuid))
+                throw new InvalidOperationException("The note is already in Recently Deleted.");
+            account.NoteDelete(id);
+        });
+    }
+
+    /// <summary>Creates a top-level folder directly in iCloud and refreshes the cache.</summary>
+    public Task CreateFolderAsync(string title)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        return client.WriteAsync(account => account.NoteFolderCreate(title));
+    }
+
+    public Task RenameFolderAsync(string id, string title)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        return client.WriteAsync(account => account.NoteFolderRename(id, title));
+    }
+
+    /// <summary>Deletes an iCloud folder, moving its notes and its descendants' notes to Recently Deleted.</summary>
+    public Task DeleteFolderAsync(string id)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return client.WriteAsync(account => account.NoteFolderDelete(id));
     }
 
     private static NoteSummary MapSummary(NItem note) => new(note.Guid, note.FolderGuid, note.Title,

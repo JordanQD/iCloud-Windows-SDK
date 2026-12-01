@@ -15,6 +15,7 @@ $project = Join-Path $repository 'src/Skykeep.Sdk/Skykeep.Sdk.csproj'
 $console = Join-Path $repository 'tools/Skykeep.Console/Skykeep.Console.csproj'
 $configuration = [xml](Get-Content -LiteralPath (Join-Path $repository 'Directory.Build.props') -Raw)
 $version = $configuration.Project.PropertyGroup.SkykeepUpstreamVersion
+$packageVersion = $configuration.Project.PropertyGroup.SkykeepPackageVersion
 $commit = $configuration.Project.PropertyGroup.SkykeepUpstreamCommit
 
 function Invoke-DotNet {
@@ -41,7 +42,7 @@ Invoke-DotNet run --project $console -c Release --no-build $sdkProperty -- @chec
 Invoke-DotNet pack $project -c Release -o $output --disable-build-servers $sdkProperty
 Copy-Item -LiteralPath (Join-Path $sdk 'BUILD-INFO.txt'),(Join-Path $sdk 'SHA256SUMS.txt') -Destination $output
 
-$package = Join-Path $output "Skykeep.Windows.SDK.$version.nupkg"
+$package = Join-Path $output "Skykeep.Windows.SDK.$packageVersion.nupkg"
 $archive = [IO.Compression.ZipFile]::OpenRead($package)
 try {
     foreach ($entry in @('lib/net8.0/Skykeep.Sdk.dll', 'runtimes/win-x64/native/quince_mobile.dll',
@@ -64,7 +65,7 @@ try {
         (Join-Path $repository 'tests/PackageSmoke/Program.cs') -Destination $consumerDirectory
     $consumer = Join-Path $consumerDirectory 'PackageSmoke.csproj'
     $packages = Join-Path $scratch.FullName 'packages'
-    $versionProperty = "-p:PackageUnderTestVersion=$version"
+    $versionProperty = "-p:PackageUnderTestVersion=$packageVersion"
     Invoke-DotNet restore $consumer --source $output --packages $packages --disable-build-servers $versionProperty
     Invoke-DotNet run --project $consumer -c Release --no-restore $versionProperty -- $version
 
