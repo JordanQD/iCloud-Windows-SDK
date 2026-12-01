@@ -204,7 +204,7 @@ impl Account {
         })?;
         let (http, root, params) = self.notes_context()?;
         let uploads = self.client().uploads().clone();
-        let added = runtime().block_on(notes::attachments::attach_file_cloudkit(
+        let added = runtime().block_on(notes::attach::attach_file_cloudkit(
             &http, &uploads, &root, params, &guid, std::path::Path::new(&path), Some(&base), at.into(),
         )).map_err(failed)?;
         // The remote write already succeeded; a refresh can also happen during the next sync.
