@@ -51,7 +51,7 @@ try
     [
         "CreateFormattedAsync", "SaveFormattedAsync", "GetTableAsync", "SetTableCellAsync",
         "InsertTableLineExperimentalAsync", "RemoveTableLineExperimentalAsync",
-        "AddAttachmentAsync", "ExportMarkdownAsync", "GetNotePasswordHintAsync", "OpenLockedNoteAsync",
+        "AddAttachmentAsync", "RemoveAttachmentAsync", "ExportMarkdownAsync", "GetNotePasswordHintAsync", "OpenLockedNoteAsync",
         "CreateSubfolderAsync"
     ];
     var hasExtendedNotes = args.Length == 2 && args[1] == "notes-extended";

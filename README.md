@@ -40,12 +40,12 @@ Console.WriteLine(await client.Account.GetSdkVersionAsync());
 | --- | --- |
 | 富文本新建与编辑 | `CreateFormattedAsync`、`SaveFormattedAsync`。格式表覆盖整个 UTF-16 正文，包括无格式区间。使用 LF 换行。保存校验正文、修改时间和原格式，写入本地队列。保存现有附件所在笔记时保持附件引用。 |
 | 表格 | `GetTableAsync` 读取行和单元格。 `SetTableCellAsync` 直接写入 iCloud。行列操作用 `InsertTableLineExperimentalAsync` 和 `RemoveTableLineExperimentalAsync`，仅供一次性测试备忘录使用。固定版 Skykeep 因此前 iPhone 出现冲突副本而关闭了自己的行列操作。 |
-| 图片和文件 | `GetAttachmentAsync` 返回元数据，`DownloadAttachmentAsync` 将原文件或预览下载到调用方缓存。`AddAttachmentAsync` 上传文件并插入现有笔记。上传前应先同步该笔记的待发送编辑。 |
+| 图片和文件 | `GetAttachmentAsync` 返回元数据，`DownloadAttachmentAsync` 将原文件或预览下载到调用方缓存。`AddAttachmentAsync` 上传文件并插入现有笔记。上传前应先同步该笔记的待发送编辑。`RemoveAttachmentAsync` 将正文中的指定附件引用移除并排队同步。 |
 | 锁定笔记 | `GetNotePasswordHintAsync`、`OpenLockedNoteAsync` 读取密码提示并打开使用独立密码保护的备忘录。解锁结果返回给调用方，SDK 不持久化解密正文。 |
 | 导出与目录 | `ExportMarkdownAsync` 导出缓存正文和格式，`CreateSubfolderAsync` 创建子文件夹。 |
 | 最近删除与清单 | `RestoreFromTrashAsync`、`DeletePermanentlyAsync`、`SetChecklistItemAsync` 写入本地队列，并在对应 Notes 同步时上传。 |
 
-富文本保存沿用 Skykeep 的笔记队列和合并逻辑。表格读写复用 Apple 表格记录的解码与修改。新建表格、移除附件、锁定笔记写入和协作权限管理仍缺少已接入的上游流程。行列修改、富文本和附件需要在独立测试笔记上验证 iPhone 与 Floud 的双向往返，再用于真实笔记。
+富文本保存沿用 Skykeep 的笔记队列和合并逻辑。表格读写复用 Apple 表格记录的解码与修改。新建表格、锁定笔记写入和协作权限管理仍缺少已接入的上游流程。行列修改、富文本和附件需要在独立测试笔记上验证 iPhone 与 Floud 的双向往返，再用于真实笔记。
 
 ## 公共接口
 

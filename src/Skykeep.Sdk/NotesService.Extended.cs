@@ -75,6 +75,17 @@ public sealed partial class NotesService
         });
     }
 
+    /// <summary>Queues removal of a single attachment reference in the displayed note.</summary>
+    public Task RemoveAttachmentAsync(NoteDocument original, string attachmentId)
+    {
+        ArgumentNullException.ThrowIfNull(original);
+        ArgumentException.ThrowIfNullOrWhiteSpace(original.Id);
+        ArgumentException.ThrowIfNullOrWhiteSpace(attachmentId);
+        var expected = original.Spans.Select(ToNativeSpan).ToArray();
+        return client.WriteAsync(account => account.NoteRemoveAttachment(
+            original.Id, attachmentId, original.Text, expected, original.ModifiedUnixSeconds));
+    }
+
     public Task<string> ExportMarkdownAsync(string id)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);

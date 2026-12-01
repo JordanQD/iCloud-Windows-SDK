@@ -63,6 +63,28 @@ fn attachment_ids(runs: &[Run]) -> Vec<&str> {
     runs.iter().filter_map(|run| run.attachment.as_deref()).collect()
 }
 
+fn without_note_attachment(
+    mut text: String, mut runs: Vec<Run>, id: &str,
+) -> quince_core::Result<(String, Vec<Run>)> {
+    let mut matches = runs.iter().enumerate()
+        .filter(|(_, run)| run.attachment.as_deref() == Some(id));
+    let (index, run) = matches.next()
+        .ok_or_else(|| notes_input("The attachment is no longer in this note."))?;
+    if run.length != 1 || matches.next().is_some() {
+        return Err(notes_input("The attachment appears in an unsupported format."));
+    }
+    let offset: u64 = runs[..index].iter().map(|run| run.length).sum();
+    let mut pos = 0;
+    let byte = text.char_indices().find_map(|(byte, ch)| {
+        let current = pos;
+        pos += ch.len_utf16() as u64;
+        (offset == current && ch == '\u{fffc}').then_some(byte)
+    }).ok_or_else(|| notes_input("The cached attachment position is invalid."))?;
+    text.remove(byte);
+    runs.remove(index);
+    Ok((text, runs))
+}
+
 #[uniffi::export]
 impl Account {
     /// Queue note creation and its initial formatting as one local transaction.
@@ -190,6 +212,28 @@ impl Account {
         Ok(NAddedAttachment { id: added.attachment, uti: added.uti, offset: added.offset })
     }
 
+    /// Remove a single attachment reference using the same durable queue as formatted edits.
+    pub fn note_remove_attachment(
+        &self, guid: String, id: String, expected_text: String, expected_spans: Vec<NSpan>,
+        expected_modified: Option<i64>,
+    ) -> Result<(), EngineError> {
+        self.with_notes(|l| {
+            let note = l.note(&guid)?.ok_or_else(gone)?;
+            let body = l.note_body(&guid)?.ok_or_else(gone)?;
+            let base_runs = stored_runs(l, &guid)?.unwrap_or_default();
+            if note.locked || !note.editable {
+                return Err(notes_input("This note cannot be rewritten safely."));
+            }
+            if body != expected_text || note.modified_at != expected_modified
+                || spans(&base_runs) != expected_spans
+            {
+                return Err(notes_input("The cached note changed. Reload it before saving."));
+            }
+            let (text, runs) = without_note_attachment(body.clone(), base_runs.clone(), &id)?;
+            shared::record_note_save(l, &guid, &text, Some(body), Some(runs), Some(base_runs))
+        })
+    }
+
     /// Export a cached note as Markdown. The result is a display/export representation.
     pub fn note_export_markdown(&self, guid: String) -> Result<String, EngineError> {
         self.with_notes(|l| {
@@ -236,6 +280,18 @@ impl Account {
 #[cfg(test)]
 mod windows_notes_tests {
     use super::*;
+
+    #[test]
+    fn attachment_removal_keeps_the_other_reference_after_an_emoji() {
+        let runs = vec![
+            Run { length: 2, ..Run::default() },
+            Run { length: 1, attachment: Some("first".into()), ..Run::default() },
+            Run { length: 1, attachment: Some("second".into()), ..Run::default() },
+        ];
+        let (text, runs) = without_note_attachment("😀\u{fffc}\u{fffc}".into(), runs, "first").unwrap();
+        assert_eq!(text, "😀\u{fffc}");
+        assert_eq!(attachment_ids(&runs), vec!["second"]);
+    }
 
     #[test]
     fn rich_ranges_preserve_unicode_and_ordered_list_start() {
