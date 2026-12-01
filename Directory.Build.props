@@ -9,7 +9,7 @@
     <SkykeepArtifactsDirectory Condition="'$(SkykeepArtifactsDirectory)' == ''">$(MSBuildThisFileDirectory)vendor/skykeep</SkykeepArtifactsDirectory>
     <SkykeepPackageVersion>0.1.46-write.2</SkykeepPackageVersion>
     <SkykeepExtendedNotes Condition="Exists('$(SkykeepArtifactsDirectory)/notes-extended')">true</SkykeepExtendedNotes>
-    <SkykeepExtendedNotesPackageVersion>0.1.46-write.3</SkykeepExtendedNotesPackageVersion>
+    <SkykeepExtendedNotesPackageVersion>0.1.46-write.4</SkykeepExtendedNotesPackageVersion>
     <SkykeepPackageVersion Condition="'$(SkykeepExtendedNotes)' == 'true'">$(SkykeepExtendedNotesPackageVersion)</SkykeepPackageVersion>
   </PropertyGroup>
 </Project>

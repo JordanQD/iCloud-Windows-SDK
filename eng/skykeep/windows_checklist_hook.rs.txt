@@ -1,0 +1,16 @@
+        if let (Some(baseline), Some(before), Some(after)) = (base, base_runs, runs) {
+            if baseline == body {
+                if let Some(changes) = checklist_changes(body, before, after).filter(|changes| !changes.is_empty()) {
+                    if body != theirs {
+                        return Err(Error::Refused(
+                            "This note's text changed on another device. Refresh it before editing the checklist.".into(),
+                        ));
+                    }
+                    match update_checklist_only(&client, note, &current, encoded, &theirs, &changes).await {
+                        Ok(()) => return Ok(theirs),
+                        Err(Error::Conflict) => continue,
+                        Err(error) => return Err(error),
+                    }
+                }
+            }
+        }

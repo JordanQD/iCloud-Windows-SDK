@@ -44,7 +44,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           ../eng/skykeep/Apply-NotesExtension.ps1 -UpstreamDirectory (Get-Location).Path
-          git add -- crates/quince-mobile/src/notes.rs crates/quince-mobile/src/windows_notes.rs
+          git add -- crates/quince-mobile/src/notes.rs crates/quince-mobile/src/windows_notes.rs crates/quince-icloud/src/notes.rs crates/quince-icloud/src/windows_checklist_sync.rs
           if ($LASTEXITCODE -ne 0) { throw 'Could not stage Windows Notes extension for the source archive' }
 
       - name: Install upstream Rust toolchain
@@ -63,7 +63,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-x64-engine-v2-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1-${{ hashFiles('eng/skykeep/Apply-NotesExtension.ps1', 'eng/skykeep/windows_notes.rs') }}
+          key: windows-x64-engine-v2-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
 
       - name: Build native engine only
         if: steps.engine-cache.outputs.cache-hit != 'true'
@@ -77,7 +77,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-x64-engine-v2-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1-${{ hashFiles('eng/skykeep/Apply-NotesExtension.ps1', 'eng/skykeep/windows_notes.rs') }}
+          key: windows-x64-engine-v2-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
 
       - name: Restore compiled C# binding generator
         id: generator-cache
@@ -221,6 +221,8 @@ jobs:
         run: |
           cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_notes_tests
           if ($LASTEXITCODE -ne 0) { throw 'Windows Notes extension tests failed' }
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-icloud --lib windows_checklist_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows checklist serialization tests failed' }
 
       - name: Build, pack and test generated SDK
         run: ./eng/Pack-And-Test.ps1 -ArtifactsDirectory sdk -OutputDirectory artifacts/native-nuget -SkipCredentialCheck

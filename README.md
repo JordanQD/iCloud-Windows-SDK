@@ -34,7 +34,7 @@ Console.WriteLine(await client.Account.GetSdkVersionAsync());
 
 ## Notes 扩展版
 
-预编译原生 DLL 对应的 `0.1.46-write.2` 保留现有接口，并公开附件下载、清单勾选、恢复和永久删除。Windows 原生构建工作流生成的 `0.1.46-write.3` 另外提供以下接口。应用下载构建产物后使用精准版本引用。
+预编译原生 DLL 对应的 `0.1.46-write.2` 保留现有接口，并公开附件下载、清单勾选、恢复和永久删除。Windows 原生构建工作流生成的 `0.1.46-write.4` 另外提供以下接口。应用下载构建产物后使用精准版本引用。
 
 | 场景 | 接口及行为 |
 | --- | --- |
@@ -96,3 +96,5 @@ dotnet run --project ./tools/Skykeep.Console -c Release
 - 两条流程都只上传 Actions artifact。后续可将同一 `.nupkg` 与版本信息作为 GitHub Release 附件，或由独立发布作业上传到 GitHub Packages。启用后者时可使用 `https://nuget.pkg.github.com/JordanQD/index.json`，在发布作业单独配置 `packages: write`。应用的 Package ID 与精准版本约束可保持不变。
 
 [迁移清单与后端限制](docs/phase-2.5.md)
+
+仅修改清单勾选状态时，Notes 同步按段落更新原记录并读回云端状态，确认后才移除待提交记录。
