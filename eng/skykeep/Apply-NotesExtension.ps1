@@ -18,3 +18,15 @@ $notes = Replace-Once $notes '                emphasis: r.emphasis.map(count),' 
 $notes = Replace-Once $notes "#[cfg(test)]$($lf)mod tests {" ('include!("windows_notes.rs");' + $lf + $lf + "#[cfg(test)]$($lf)mod tests {")
 [IO.File]::WriteAllText($source, $notes, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows_notes.rs') -Destination (Join-Path (Split-Path $source) 'windows_notes.rs')
+
+# The pinned crate ships these implementations without declaring them in the crate root.
+$icloudSource = Join-Path $UpstreamDirectory 'crates/quince-icloud/src'
+foreach ($module in @('notes_attach.rs', 'notes_locked.rs')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $icloudSource $module) -PathType Leaf)) {
+        throw "Missing upstream module '$module'."
+    }
+}
+$crateRoot = Join-Path $icloudSource 'lib.rs'
+$icloud = [IO.File]::ReadAllText($crateRoot).Replace([string][char]13 + [char]10, [string][char]10)
+$icloud = Replace-Once $icloud "pub mod notes;$($lf)" "pub mod notes;$($lf)pub mod notes_attach;$($lf)pub mod notes_locked;$($lf)"
+[IO.File]::WriteAllText($crateRoot, $icloud, [Text.UTF8Encoding]::new($false))

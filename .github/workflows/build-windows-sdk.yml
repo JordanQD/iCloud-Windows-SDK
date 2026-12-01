@@ -44,7 +44,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           ../eng/skykeep/Apply-NotesExtension.ps1 -UpstreamDirectory (Get-Location).Path
-          git add -- crates/quince-mobile/src/notes.rs crates/quince-mobile/src/windows_notes.rs
+          git add -- crates/quince-icloud/src/lib.rs crates/quince-mobile/src/notes.rs crates/quince-mobile/src/windows_notes.rs
           if ($LASTEXITCODE -ne 0) { throw 'Could not stage Windows Notes extension for the source archive' }
 
       - name: Install upstream Rust toolchain
