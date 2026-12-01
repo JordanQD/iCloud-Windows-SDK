@@ -78,6 +78,9 @@ public sealed class ICloudClient : IAsyncDisposable
     internal Task<T> ReadAsync<T>(Func<Account, T> action) =>
         RunAsync(() => action(GetLibraryAccount()));
 
+    internal Task<T> WriteAsync<T>(Func<Account, T> action) =>
+        RunAsync(() => action(GetLibraryAccount()));
+
     internal Task WriteAsync(Action<Account> action) => RunAsync(() =>
     {
         action(GetLibraryAccount());

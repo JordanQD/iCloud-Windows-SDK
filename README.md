@@ -1,6 +1,6 @@
 # Skykeep Windows SDK
 
-面向 Windows x64 和 .NET 8+ 的 iCloud 服务层。NuGet 预发布包 `Skykeep.Windows.SDK` **0.1.46-write.1** 提供 C# 写接口，使用 Skykeep **v0.1.46**（`295949025d49891203b4a2ee45dffe6392171da4`）和 UniFFI C# 生成器 `v0.12.0+v0.32.0` 的对应原生 DLL 与绑定。 [上游源码](https://github.com/YashwanthKamireddi/Skykeep/tree/295949025d49891203b4a2ee45dffe6392171da4)
+面向 Windows x64 和 .NET 8+ 的 iCloud 服务层。SDK 使用 Skykeep **v0.1.46**（`295949025d49891203b4a2ee45dffe6392171da4`）和 UniFFI C# 生成器 `v0.12.0+v0.32.0` 的对应原生 DLL 与绑定。 [上游源码](https://github.com/YashwanthKamireddi/Skykeep/tree/295949025d49891203b4a2ee45dffe6392171da4)
 
 ## 使用本地 NuGet
 
@@ -10,7 +10,7 @@
 ./eng/Pack-And-Test.ps1
 ```
 
-产物为 `artifacts/nuget/Skykeep.Windows.SDK.0.1.46-write.1.nupkg`，同目录包含 `BUILD-INFO.txt` 和 `SHA256SUMS.txt`。如果只需打包，可运行 `dotnet pack ./src/Skykeep.Sdk -c Release -o ./artifacts/nuget`。
+产物为 `artifacts/nuget/Skykeep.Windows.SDK.0.1.46-write.2.nupkg`，同目录包含 `BUILD-INFO.txt` 和 `SHA256SUMS.txt`。如果只需打包，可运行 `dotnet pack ./src/Skykeep.Sdk -c Release -o ./artifacts/nuget`。
 
 在应用的 `NuGet.Config` 中添加该产物所在目录作为包源，然后添加引用。应用应使用 x64 进程，发布时可指定 `-r win-x64`。NuGet 从 `runtimes/win-x64/native` 解析原生库。 [NuGet 原生库约定](https://learn.microsoft.com/en-us/nuget/create-packages/native-files-in-net-packages)
 
@@ -20,7 +20,7 @@
   <PlatformTarget>x64</PlatformTarget>
 </PropertyGroup>
 <ItemGroup>
-  <PackageReference Include="Skykeep.Windows.SDK" Version="[0.1.46-write.1]" />
+  <PackageReference Include="Skykeep.Windows.SDK" Version="[0.1.46-write.2]" />
 </ItemGroup>
 ```
 
@@ -31,6 +31,21 @@ await using var client = new ICloudClient();
 await client.Account.InitializeAsync();
 Console.WriteLine(await client.Account.GetSdkVersionAsync());
 ```
+
+## Notes 扩展版
+
+预编译原生 DLL 对应的 `0.1.46-write.2` 保留现有接口，并公开附件下载、清单勾选、恢复和永久删除。Windows 原生构建工作流生成的 `0.1.46-write.3` 另外提供以下接口。应用下载构建产物后使用精准版本引用。
+
+| 场景 | 接口及行为 |
+| --- | --- |
+| 富文本新建与编辑 | `CreateFormattedAsync`、`SaveFormattedAsync`。格式表覆盖整个 UTF-16 正文，包括无格式区间。使用 LF 换行。保存校验正文、修改时间和原格式，写入本地队列。保存现有附件所在笔记时保持附件引用。 |
+| 表格 | `GetTableAsync` 读取行和单元格。 `SetTableCellAsync` 直接写入 iCloud。行列操作用 `InsertTableLineExperimentalAsync` 和 `RemoveTableLineExperimentalAsync`，仅供一次性测试备忘录使用。固定版 Skykeep 因此前 iPhone 出现冲突副本而关闭了自己的行列操作。 |
+| 图片和文件 | `GetAttachmentAsync` 返回元数据，`DownloadAttachmentAsync` 将原文件或预览下载到调用方缓存。`AddAttachmentAsync` 上传文件并插入现有笔记。上传前应先同步该笔记的待发送编辑。 |
+| 锁定笔记 | `GetNotePasswordHintAsync`、`OpenLockedNoteAsync` 读取密码提示并打开使用独立密码保护的备忘录。解锁结果返回给调用方，SDK 不持久化解密正文。 |
+| 导出与目录 | `ExportMarkdownAsync` 导出缓存正文和格式，`CreateSubfolderAsync` 创建子文件夹。 |
+| 最近删除与清单 | `RestoreFromTrashAsync`、`DeletePermanentlyAsync`、`SetChecklistItemAsync` 写入本地队列，并在对应 Notes 同步时上传。 |
+
+富文本保存沿用 Skykeep 的笔记队列和合并逻辑。表格读写复用 Apple 表格记录的解码与修改。新建表格、移除附件、锁定笔记写入和协作权限管理仍缺少已接入的上游流程。行列修改、富文本和附件需要在独立测试笔记上验证 iPhone 与 Floud 的双向往返，再用于真实笔记。
 
 ## 公共接口
 
@@ -47,7 +62,7 @@ Console.WriteLine(await client.Account.GetSdkVersionAsync());
 
 每个会话资料目录使用一个客户端。异步方法通过同一个串行入口执行原生调用，释放会等待当前操作完成。原生接口不提供取消。无参同步保留原行为：跨服务待发送队列非空时拒绝同步。生成的 UniFFI Bindings 保持内部可见性。
 
-备忘录和提醒事项的修改先写本地缓存和队列。调用对应服务的 `SyncAsync(uploadPendingChanges: true)` 才会尝试发送该服务的待处理变更，并在结果中报告等待、暂停或拒绝。文件夹和提醒事项清单管理直接修改 iCloud。文件夹删除会将关联备忘录移至最近删除，清单删除会删除其中的提醒事项，提醒事项删除包含子任务。
+备忘录正文、移动、置顶、删除及提醒事项的普通写入先进入本地缓存和队列。调用对应服务的 `SyncAsync(uploadPendingChanges: true)` 才会尝试发送该服务的待处理变更，并在结果中报告等待、暂停或拒绝。文件夹和提醒事项清单管理、表格写入和附件上传直接修改 iCloud。文件夹删除会将关联备忘录移至最近删除，清单删除会删除其中的提醒事项，提醒事项删除包含子任务。
 
 `SavePlainTextAsync` 使用已读取的 `NoteDocument` 核对本地正文和修改时间，遇到锁定、SDK 标记只读或含格式的备忘录会拒绝保存。核对范围是本地快照。此预发布包的真实 iCloud 写入仍待用专门的测试文件夹和清单验证。
 
@@ -72,12 +87,12 @@ dotnet run --project ./tools/Skykeep.Console -c Release
 | `eng` | 构建、校验、打包及独立消费项目验证 |
 | `.github/workflows` | 预编译产物打包与既有原生构建工作流 |
 
-包内附带上游 GPL-3.0 许可证和对应源码归档 `sources/skykeep-source.zip`、生成后的 C# Bindings、托管服务源码及原生构建工作流。原始 `RView.CompletedOnly` 兼容补丁及原生绑定的哈希保持一致。
+包内附带上游 GPL-3.0 许可证和对应源码归档 `sources/skykeep-source.zip`、生成后的 C# Bindings、托管服务源码及原生构建工作流。构建信息记录上游版本与扩展能力，校验清单记录 DLL、Bindings 及对应源码归档的哈希。
 
 ## CI 与分发
 
 - `pack-dotnet-sdk.yml` 使用仓库内已验证的预编译文件。C# 变更走这一条流程，依次构建服务、运行无账户 smoke、打包、验证独立消费项目并上传产物。
-- `build-windows-sdk.yml` 保留手动触发、上游固定提交、Rust 构建和生成器缓存、Bindings 生成、兼容补丁和原始产物上传。追加步骤使用本次生成的一对 DLL 和 Bindings 打成 NuGet。
+- `build-windows-sdk.yml` 手动触发。在固定上游提交应用 `eng/skykeep` 的 Notes 扩展，构建 Windows DLL，生成配套 Bindings，运行离线检查并打包。产物 `skykeep-windows-sdk-nuget-from-native` 包含扩展版 NuGet 与 SHA-256 校验，源码归档包含原生扩展对应的源码。
 - 两条流程都只上传 Actions artifact。后续可将同一 `.nupkg` 与版本信息作为 GitHub Release 附件，或由独立发布作业上传到 GitHub Packages。启用后者时可使用 `https://nuget.pkg.github.com/JordanQD/index.json`，在发布作业单独配置 `packages: write`。应用的 Package ID 与精准版本约束可保持不变。
 
 [迁移清单与后端限制](docs/phase-2.5.md)

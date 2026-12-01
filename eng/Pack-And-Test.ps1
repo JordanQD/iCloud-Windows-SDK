@@ -15,7 +15,11 @@ $project = Join-Path $repository 'src/Skykeep.Sdk/Skykeep.Sdk.csproj'
 $console = Join-Path $repository 'tools/Skykeep.Console/Skykeep.Console.csproj'
 $configuration = [xml](Get-Content -LiteralPath (Join-Path $repository 'Directory.Build.props') -Raw)
 $version = $configuration.Project.PropertyGroup.SkykeepUpstreamVersion
-$packageVersion = $configuration.Project.PropertyGroup.SkykeepPackageVersion
+$packageVersion = $configuration.SelectSingleNode('/Project/PropertyGroup/SkykeepPackageVersion[not(@Condition)]').InnerText
+$extended = Test-Path -LiteralPath (Join-Path $sdk 'notes-extended') -PathType Leaf
+if ($extended) {
+    $packageVersion = $configuration.Project.PropertyGroup.SkykeepExtendedNotesPackageVersion
+}
 $commit = $configuration.Project.PropertyGroup.SkykeepUpstreamCommit
 
 function Invoke-DotNet {
@@ -28,7 +32,12 @@ foreach ($line in @("Skykeep version: v$version", "Skykeep commit: $commit", 'Ta
     if ($line -cnotin $buildInfo) { throw "Unexpected SDK build information. Expected '$line'." }
 }
 $manifest = Get-Content -LiteralPath (Join-Path $sdk 'SHA256SUMS.txt')
-foreach ($file in @('BUILD-INFO.txt', 'LICENSE', 'skykeep-source.zip', 'bindings/quince_mobile.cs', 'native/quince_mobile.dll')) {
+$verifiedFiles = @('BUILD-INFO.txt', 'LICENSE', 'skykeep-source.zip', 'bindings/quince_mobile.cs', 'native/quince_mobile.dll')
+if ($extended) {
+    if ('Windows Notes extension: 1' -cnotin $buildInfo) { throw 'Expected the Windows Notes extension.' }
+    $verifiedFiles += 'notes-extended'
+}
+foreach ($file in $verifiedFiles) {
     $hash = (Get-FileHash -LiteralPath (Join-Path $sdk $file)).Hash.ToLowerInvariant()
     if ("$hash  $file" -cnotin $manifest) { throw "SDK checksum mismatch for '$file'." }
 }
@@ -67,7 +76,9 @@ try {
     $packages = Join-Path $scratch.FullName 'packages'
     $versionProperty = "-p:PackageUnderTestVersion=$packageVersion"
     Invoke-DotNet restore $consumer --source $output --packages $packages --disable-build-servers $versionProperty
-    Invoke-DotNet run --project $consumer -c Release --no-restore $versionProperty -- $version
+    $consumerArguments = @($version)
+    if ($extended) { $consumerArguments += 'notes-extended' }
+    Invoke-DotNet run --project $consumer -c Release --no-restore $versionProperty -- @consumerArguments
 
     $published = Join-Path $scratch.FullName 'publish'
     $restoreConfig = Join-Path $scratch.FullName 'NuGet.Config'
@@ -96,7 +107,7 @@ try {
     if ((Get-FileHash -LiteralPath $dll).Hash -ne (Get-FileHash -LiteralPath (Join-Path $sdk 'native/quince_mobile.dll')).Hash) {
         throw 'The published DLL differs from the pinned engine.'
     }
-    & (Join-Path $published 'PackageSmoke.exe') $version
+    & (Join-Path $published 'PackageSmoke.exe') @consumerArguments
     if ($LASTEXITCODE -ne 0) { throw "Published package smoke test failed with exit code $LASTEXITCODE." }
 }
 finally {

@@ -5,8 +5,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <SkykeepUpstreamVersion>0.1.46</SkykeepUpstreamVersion>
-    <SkykeepPackageVersion>0.1.46-write.1</SkykeepPackageVersion>
     <SkykeepUpstreamCommit>295949025d49891203b4a2ee45dffe6392171da4</SkykeepUpstreamCommit>
     <SkykeepArtifactsDirectory Condition="'$(SkykeepArtifactsDirectory)' == ''">$(MSBuildThisFileDirectory)vendor/skykeep</SkykeepArtifactsDirectory>
+    <SkykeepPackageVersion>0.1.46-write.2</SkykeepPackageVersion>
+    <SkykeepExtendedNotes Condition="Exists('$(SkykeepArtifactsDirectory)/notes-extended')">true</SkykeepExtendedNotes>
+    <SkykeepExtendedNotesPackageVersion>0.1.46-write.3</SkykeepExtendedNotesPackageVersion>
+    <SkykeepPackageVersion Condition="'$(SkykeepExtendedNotes)' == 'true'">$(SkykeepExtendedNotesPackageVersion)</SkykeepPackageVersion>
   </PropertyGroup>
 </Project>

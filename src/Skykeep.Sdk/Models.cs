@@ -15,7 +15,11 @@ public sealed record NoteSummary(string Id, string? FolderId, string Title, stri
     long? ModifiedUnixSeconds, bool Pinned, bool Locked);
 public sealed record NoteSpan(uint StartUtf16, uint LengthUtf16, uint? Style, uint Indent, bool? Checked,
     bool Bold, bool Italic, bool Underline, bool Strike, string? Link, string? AttachmentId, bool Quote,
-    uint? Emphasis);
+    uint? Emphasis)
+{
+    /// <summary>Explicit starting number of an ordered list, when supplied by the engine.</summary>
+    public uint? ListStart { get; init; }
+}
 public sealed record NoteDocument(string Id, string? FolderId, string Title, string Text,
     IReadOnlyList<NoteSpan> Spans, bool Pinned, bool Locked, bool SdkEditable, long? ModifiedUnixSeconds);
 public sealed record NoteAttachment(string Id, string Kind, string Name, string Uti, long? Size,

@@ -39,6 +39,16 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Apply the Windows Notes bindings extension
+        working-directory: upstream
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git apply --index ../eng/skykeep/windows-notes.patch
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Notes patch failed' }
+          Copy-Item ../eng/skykeep/windows_notes.rs crates/quince-mobile/src/windows_notes.rs
+          git add -- crates/quince-mobile/src/windows_notes.rs
+          if ($LASTEXITCODE -ne 0) { throw 'Could not stage Windows Notes extension for the source archive' }
+
       - name: Install upstream Rust toolchain
         working-directory: upstream
         run: |
@@ -55,7 +65,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-x64-engine-v1-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1
+          key: windows-x64-engine-v2-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1-${{ hashFiles('eng/skykeep/windows-notes.patch', 'eng/skykeep/windows_notes.rs') }}
 
       - name: Build native engine only
         if: steps.engine-cache.outputs.cache-hit != 'true'
@@ -69,7 +79,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-x64-engine-v1-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1
+          key: windows-x64-engine-v2-295949025d49891203b4a2ee45dffe6392171da4-rust-1.98.1-${{ hashFiles('eng/skykeep/windows-notes.patch', 'eng/skykeep/windows_notes.rs') }}
 
       - name: Restore compiled C# binding generator
         id: generator-cache
@@ -113,11 +123,15 @@ jobs:
             "Skykeep commit: $actual"
             "Target: $env:RUST_TARGET"
             "Binding generator: $env:BINDGEN_TAG"
+            "Windows Notes extension: 1"
             (rustc --version)
             (cargo --version)
           ) | Set-Content (Join-Path $sdk 'BUILD-INFO.txt')
           $sourceArchive = Join-Path $sdk 'skykeep-source.zip'
-          git archive --format=zip --output=$sourceArchive HEAD
+          Set-Content -LiteralPath (Join-Path $sdk 'notes-extended') -Value '1'
+          $sourceTree = (git write-tree).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Could not identify the patched source tree' }
+          git archive --format=zip --output=$sourceArchive $sourceTree
           if ($LASTEXITCODE -ne 0) { throw 'Source archive failed' }
           Get-ChildItem -File | Where-Object { $_.Name -match '^(LICENSE|COPYING|NOTICE)' } | Copy-Item -Destination $sdk
 
@@ -203,6 +217,12 @@ jobs:
           path: sdk/
           if-no-files-found: error
           retention-days: 14
+
+      - name: Run offline Notes extension tests
+        working-directory: upstream
+        run: |
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_notes_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Notes extension tests failed' }
 
       - name: Build, pack and test generated SDK
         run: ./eng/Pack-And-Test.ps1 -ArtifactsDirectory sdk -OutputDirectory artifacts/native-nuget -SkipCredentialCheck

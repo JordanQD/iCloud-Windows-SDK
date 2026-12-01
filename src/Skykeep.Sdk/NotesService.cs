@@ -2,7 +2,7 @@ using uniffi.quince_mobile;
 
 namespace Skykeep.Sdk;
 
-public sealed class NotesService
+public sealed partial class NotesService
 {
     private readonly ICloudClient client;
 
@@ -33,15 +33,22 @@ public sealed class NotesService
     public Task<NoteDocument> GetNoteAsync(string id)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
-        return client.ReadAsync(account =>
-        {
-            var note = account.Note(id);
-            var spans = Array.AsReadOnly(Array.ConvertAll(note.Spans, span => new NoteSpan(
-                span.Start, span.Length, span.Style, span.Indent, span.Checked, span.Bold, span.Italic,
-                span.Underline, span.Strike, span.Link, span.Attachment, span.Quote, span.Emphasis)));
-            return new NoteDocument(note.Guid, note.FolderGuid, note.Title, note.Text, spans,
-                note.Pinned, note.Locked, note.Editable, note.ModifiedAt);
-        });
+        return client.ReadAsync(account => MapDocument(account.Note(id)));
+    }
+
+    private static NoteDocument MapDocument(NDoc note) =>
+        new(note.Guid, note.FolderGuid, note.Title, note.Text,
+            Array.AsReadOnly(Array.ConvertAll(note.Spans, MapSpan)),
+            note.Pinned, note.Locked, note.Editable, note.ModifiedAt);
+
+    private static NoteSpan MapSpan(NSpan span)
+    {
+        var mapped = new NoteSpan(span.Start, span.Length, span.Style, span.Indent, span.Checked, span.Bold, span.Italic,
+            span.Underline, span.Strike, span.Link, span.Attachment, span.Quote, span.Emphasis);
+#if SKYKEEP_NOTES_EXTENDED
+        mapped = mapped with { ListStart = span.ListStart };
+#endif
+        return mapped;
     }
 
     public Task<NoteAttachment> GetAttachmentAsync(string id)
@@ -61,7 +68,7 @@ public sealed class NotesService
         ArgumentNullException.ThrowIfNull(text);
         if (folderId is not null)
             ArgumentException.ThrowIfNullOrWhiteSpace(folderId);
-        return client.ReadAsync(account => account.NoteCreate(folderId, text));
+        return client.WriteAsync(account => account.NoteCreate(folderId, text));
     }
 
     /// <summary>Saves plain text if the locally cached note still matches the supplied snapshot.</summary>

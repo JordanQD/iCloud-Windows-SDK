@@ -1,0 +1,264 @@
+use quince_icloud::{cloudkit::ZoneClient, notes, notes_attach, notes_locked, table};
+
+#[derive(uniffi::Record)]
+pub struct NOpenedNote {
+    pub text: String,
+    pub spans: Vec<NSpan>,
+}
+
+#[derive(uniffi::Record)]
+pub struct NAddedAttachment {
+    pub id: String,
+    pub uti: String,
+    pub offset: u64,
+}
+
+#[derive(uniffi::Enum)]
+pub enum NTableChange {
+    SetCell { row: u32, column: u32, text: String },
+    InsertLine { column: bool, index: u32 },
+    RemoveLine { column: bool, index: u32 },
+}
+
+fn notes_input(message: &str) -> quince_core::Error {
+    quince_core::Error::Io(std::io::Error::new(std::io::ErrorKind::InvalidInput, message))
+}
+
+fn rich_runs(text: &str, spans: Vec<NSpan>) -> quince_core::Result<Vec<Run>> {
+    // The editor's ranges cover the whole UTF-16 string. Reject gaps and split surrogate pairs.
+    let utf16: Vec<_> = text.encode_utf16().collect();
+    let mut at = 0;
+    let mut runs = Vec::with_capacity(spans.len());
+    for span in spans {
+        let end = at + span.length as usize;
+        if span.start as usize != at || span.length == 0 || end > utf16.len()
+            || utf16.get(end).is_some_and(|unit| (0xdc00..=0xdfff).contains(unit))
+        {
+            return Err(notes_input("Formatting must cover complete UTF-16 characters without gaps."));
+        }
+        at = end;
+        runs.push(Run {
+            length: span.length.into(),
+            style: span.style.map(u64::from),
+            indent: span.indent.into(),
+            checked: span.checked,
+            start: span.list_start.map(u64::from),
+            bold: span.bold,
+            italic: span.italic,
+            underline: span.underline,
+            strike: span.strike,
+            link: span.link,
+            attachment: span.attachment,
+            quote: span.quote,
+            emphasis: span.emphasis.map(u64::from),
+        });
+    }
+    if at != utf16.len() || text.contains('\r') {
+        return Err(notes_input("Formatting must cover all text, using LF line breaks."));
+    }
+    Ok(runs)
+}
+
+fn attachment_ids(runs: &[Run]) -> Vec<&str> {
+    runs.iter().filter_map(|run| run.attachment.as_deref()).collect()
+}
+
+#[uniffi::export]
+impl Account {
+    /// Queue note creation and its initial formatting as one local transaction.
+    pub fn note_create_formatted(
+        &self, folder: Option<String>, text: String, formatting: Vec<NSpan>,
+    ) -> Result<String, EngineError> {
+        let runs = rich_runs(&text, formatting).map_err(failed)?;
+        if text.trim().is_empty() || text.contains('\u{fffc}') || !attachment_ids(&runs).is_empty() {
+            return Err(failed("A new formatted note requires text and cannot contain attachment references."));
+        }
+        self.with_notes(|l| l.atomically(|l| {
+            let guid = shared::record_note_create(l, folder, &text)?;
+            shared::record_note_save(l, &guid, &text, Some(text.clone()), Some(runs), None)?;
+            Ok(guid)
+        }))
+    }
+
+    /// Save a formatted document using the current cached document as the merge base.
+    pub fn note_save_formatted(
+        &self,
+        guid: String,
+        expected_text: String,
+        expected_spans: Vec<NSpan>,
+        expected_modified: Option<i64>,
+        text: String,
+        formatting: Vec<NSpan>,
+    ) -> Result<(), EngineError> {
+        let runs = rich_runs(&text, formatting).map_err(failed)?;
+        self.with_notes(|l| {
+            let note = l.note(&guid)?.ok_or_else(gone)?;
+            let base = l.note_body(&guid)?.ok_or_else(gone)?;
+            let base_runs = l.note_runs(&guid)?
+                .map(|json| serde_json::from_str::<Vec<Run>>(&json)
+                    .map_err(|_| notes_input("The stored note formatting could not be read.")))
+                .transpose()?;
+            let old_runs = base_runs.as_deref().unwrap_or_default();
+            if note.locked || !note.editable {
+                return Err(notes_input("This note cannot be rewritten safely."));
+            }
+            if base != expected_text || note.modified_at != expected_modified
+                || spans(old_runs) != expected_spans
+            {
+                return Err(notes_input("The cached note changed. Reload it before saving."));
+            }
+            // Media insertion writes its own CloudKit records. The text editor cannot create,
+            // remove or move these references by changing the object replacement characters.
+            let carried = carry_runs(&base, old_runs, &text);
+            let positions = |rs: &[Run]| {
+                spans(rs).into_iter().filter_map(|r| r.attachment.map(|id| (r.start, r.length, id)))
+                    .collect::<Vec<_>>()
+            };
+            if attachment_ids(old_runs) != attachment_ids(&runs)
+                || positions(&carried) != positions(&runs)
+                || base.matches('\u{fffc}').count() != text.matches('\u{fffc}').count()
+            {
+                return Err(notes_input("A formatted save must preserve the existing attachments."));
+            }
+            shared::record_note_save(l, &guid, &text, Some(base), Some(runs), base_runs)
+        })
+    }
+
+    /// Returns cached table cells or retrieves and decodes the table record.
+    pub fn note_table_cells(&self, id: String) -> Result<Option<Vec<Vec<String>>>, EngineError> {
+        if let Some(cells) = self.with_notes(|l| Ok(table::stored(l, &id)))? {
+            return Ok(Some(cells));
+        }
+        let (http, root, params) = self.notes_context()?;
+        let record = runtime().block_on(async {
+            ZoneClient::new(&http, &root, "com.apple.notes", params)
+                .lookup_record("Notes", &id).await
+        }).map_err(failed)?;
+        let cells = record.as_ref()
+            .and_then(|r| r.pointer("/fields/MergeableDataEncrypted/value"))
+            .and_then(serde_json::Value::as_str)
+            .and_then(table::cells_from_base64);
+        if let Some(cells) = &cells {
+            self.cache_table_cells(&id, cells)?;
+        }
+        Ok(cells)
+    }
+
+    /// Writes an existing table directly to iCloud and returns the resulting cells.
+    pub fn note_table_write(&self, id: String, change: NTableChange) -> Result<Vec<Vec<String>>, EngineError> {
+        let (http, root, params) = self.notes_context()?;
+        let cells = runtime().block_on(async {
+            match change {
+                NTableChange::SetCell { row, column, text } =>
+                    notes::set_table_cell_cloudkit(
+                        &http, &root, params, &id, row as usize, column as usize, &text
+                    ).await,
+                NTableChange::InsertLine { column, index } =>
+                    notes::add_table_line_cloudkit(&http, &root, params, &id, column, index as usize).await,
+                NTableChange::RemoveLine { column, index } =>
+                    notes::remove_table_line_cloudkit(&http, &root, params, &id, column, index as usize).await,
+            }
+        }).map_err(failed)?;
+        let _ = self.cache_table_cells(&id, &cells);
+        Ok(cells)
+    }
+
+    /// Upload a file and insert its reference into an existing iCloud note.
+    pub fn note_add_file(
+        &self, guid: String, path: String, base: String, at: u32,
+    ) -> Result<NAddedAttachment, EngineError> {
+        self.with_notes(|l| {
+            let note = l.note(&guid)?.ok_or_else(gone)?;
+            let current = l.note_body(&guid)?.ok_or_else(gone)?;
+            if note.locked || !note.editable || current != base {
+                return Err(notes_input("The note changed or is read-only. Reload it before adding a file."));
+            }
+            if !l.outbox_waiting(shared::NOTES, &guid, "save")?.is_empty()
+                || !l.outbox_waiting(shared::NOTES, &guid, "create")?.is_empty()
+            {
+                return Err(notes_input("Sync the pending note changes before adding an attachment."));
+            }
+            Ok(())
+        })?;
+        let (http, root, params) = self.notes_context()?;
+        let uploads = self.client().uploads().clone();
+        let added = runtime().block_on(notes_attach::attach_file_cloudkit(
+            &http, &uploads, &root, params, &guid, std::path::Path::new(&path), Some(&base), at.into(),
+        )).map_err(failed)?;
+        // The remote write already succeeded; a refresh can also happen during the next sync.
+        let _ = self.notes_reread();
+        Ok(NAddedAttachment { id: added.attachment, uti: added.uti, offset: added.offset })
+    }
+
+    /// Export a cached note as Markdown. The result is a display/export representation.
+    pub fn note_export_markdown(&self, guid: String) -> Result<String, EngineError> {
+        self.with_notes(|l| {
+            let note = l.note(&guid)?.ok_or_else(gone)?;
+            if note.locked {
+                return Err(notes_input("This note is locked."));
+            }
+            let body = l.note_body(&guid)?.ok_or_else(gone)?;
+            let runs = stored_runs(l, &guid)?.unwrap_or_default();
+            Ok(quince_icloud::markdown::note_to_markdown(&body, &runs))
+        })
+    }
+
+    pub fn note_password_hint(&self, guid: String) -> Result<Option<String>, EngineError> {
+        let (http, root, params) = self.notes_context()?;
+        runtime().block_on(notes_locked::hint_cloudkit(&http, &root, params, &guid)).map_err(failed)
+    }
+
+    /// Decrypted content is returned to the caller without updating the local library.
+    pub fn note_open_locked(&self, guid: String, password: String) -> Result<NOpenedNote, EngineError> {
+        let (http, root, params) = self.notes_context()?;
+        let opened = runtime().block_on(notes_locked::unlock_cloudkit(
+            &http, &root, params, &guid, &password,
+        )).map_err(failed)?;
+        Ok(NOpenedNote { text: opened.body, spans: spans(&opened.runs) })
+    }
+
+    pub fn note_create_subfolder(&self, parent: String, title: String) -> Result<(), EngineError> {
+        let (http, root, params) = self.notes_context()?;
+        runtime().block_on(notes::create_folder_cloudkit(
+            &http, &root, params, &title, Some(&parent),
+        )).map_err(failed)?;
+        self.notes_reread()
+    }
+}
+
+impl Account {
+    fn cache_table_cells(&self, id: &str, cells: &[Vec<String>]) -> Result<(), EngineError> {
+        let json = serde_json::to_string(cells).map_err(failed)?;
+        self.with_notes(|l| l.set_state(&table::state_key(id), &json))
+    }
+}
+
+#[cfg(test)]
+mod windows_notes_tests {
+    use super::*;
+
+    #[test]
+    fn rich_ranges_preserve_unicode_and_ordered_list_start() {
+        let runs = vec![
+            Run { length: 2, bold: true, ..Run::default() },
+            Run { length: 2, style: Some(102), start: Some(7), ..Run::default() },
+        ];
+        assert_eq!(rich_runs("😀字\n", spans(&runs)).unwrap(), runs);
+    }
+
+    #[test]
+    fn rich_ranges_reject_split_surrogates_and_missing_coverage() {
+        let split = [Run { length: 1, ..Run::default() }, Run { length: 1, ..Run::default() }];
+        assert!(rich_runs("😀", spans(&split)).is_err());
+        assert!(rich_runs("Hello", Vec::new()).is_err());
+    }
+
+    #[test]
+    fn rich_ranges_reject_noncontiguous_ranges_and_crlf() {
+        let mut gap = spans(&[Run { length: 1, ..Run::default() }]);
+        gap[0].start = 1;
+        assert!(rich_runs("x", gap).is_err());
+        let line = [Run { length: 3, ..Run::default() }];
+        assert!(rich_runs("x\r\n", spans(&line)).is_err());
+    }
+}

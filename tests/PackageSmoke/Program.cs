@@ -8,7 +8,7 @@ try
 {
     await using var client = new ICloudClient(profile.FullName);
     string actualVersion = await client.Account.GetSdkVersionAsync();
-    if (actualVersion != args.Single())
+    if (actualVersion != args[0])
         throw new InvalidDataException($"Unexpected native version {actualVersion}.");
 
     await client.Account.InitializeAsync();
@@ -23,6 +23,9 @@ try
         () => client.Notes.CreateNoteAsync("Offline test"),
         () => client.Notes.SavePlainTextAsync(note, "After"),
         () => client.Notes.MoveToTrashAsync(note.Id),
+        () => client.Notes.RestoreFromTrashAsync(note.Id),
+        () => client.Notes.DeletePermanentlyAsync(note.Id),
+        () => client.Notes.SetChecklistItemAsync(note, 0, true),
         () => client.Notes.CreateFolderAsync("Offline test"),
         () => client.Reminders.CreateReminderAsync("offline-list", "Offline test"),
         () => client.Reminders.UpdateReminderAsync("offline-reminder", new ReminderUpdate(ClearNotes: true)),
@@ -43,6 +46,17 @@ try
         }
         throw new InvalidDataException("A public write or upload operation accepted an unauthenticated session.");
     }
+
+    string[] extendedNotesApis =
+    [
+        "CreateFormattedAsync", "SaveFormattedAsync", "GetTableAsync", "SetTableCellAsync",
+        "InsertTableLineExperimentalAsync", "RemoveTableLineExperimentalAsync",
+        "AddAttachmentAsync", "ExportMarkdownAsync", "GetNotePasswordHintAsync", "OpenLockedNoteAsync",
+        "CreateSubfolderAsync"
+    ];
+    var hasExtendedNotes = args.Length == 2 && args[1] == "notes-extended";
+    if (extendedNotesApis.Any(name => (typeof(NotesService).GetMethod(name) is not null) != hasExtendedNotes))
+        throw new InvalidDataException("The installed package does not expose the expected Notes capability set.");
 
     Console.WriteLine($"PASS PackageReference, native engine {actualVersion}, account initialization and write/upload session guards");
 }
