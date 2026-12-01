@@ -1,4 +1,4 @@
-use quince_icloud::{cloudkit::ZoneClient, notes, notes_attach, notes_locked, table};
+use quince_icloud::{cloudkit::ZoneClient, notes, table};
 
 #[derive(uniffi::Record)]
 pub struct NOpenedNote {
@@ -204,7 +204,7 @@ impl Account {
         })?;
         let (http, root, params) = self.notes_context()?;
         let uploads = self.client().uploads().clone();
-        let added = runtime().block_on(notes_attach::attach_file_cloudkit(
+        let added = runtime().block_on(notes::attachments::attach_file_cloudkit(
             &http, &uploads, &root, params, &guid, std::path::Path::new(&path), Some(&base), at.into(),
         )).map_err(failed)?;
         // The remote write already succeeded; a refresh can also happen during the next sync.
@@ -249,13 +249,13 @@ impl Account {
 
     pub fn note_password_hint(&self, guid: String) -> Result<Option<String>, EngineError> {
         let (http, root, params) = self.notes_context()?;
-        runtime().block_on(notes_locked::hint_cloudkit(&http, &root, params, &guid)).map_err(failed)
+        runtime().block_on(notes::locked::hint_cloudkit(&http, &root, params, &guid)).map_err(failed)
     }
 
     /// Decrypted content is returned to the caller without updating the local library.
     pub fn note_open_locked(&self, guid: String, password: String) -> Result<NOpenedNote, EngineError> {
         let (http, root, params) = self.notes_context()?;
-        let opened = runtime().block_on(notes_locked::unlock_cloudkit(
+        let opened = runtime().block_on(notes::locked::unlock_cloudkit(
             &http, &root, params, &guid, &password,
         )).map_err(failed)?;
         Ok(NOpenedNote { text: opened.body, spans: spans(&opened.runs) })

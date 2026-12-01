@@ -26,7 +26,8 @@ foreach ($module in @('notes_attach.rs', 'notes_locked.rs')) {
         throw "Missing upstream module '$module'."
     }
 }
-$crateRoot = Join-Path $icloudSource 'lib.rs'
-$icloud = [IO.File]::ReadAllText($crateRoot).Replace([string][char]13 + [char]10, [string][char]10)
-$icloud = Replace-Once $icloud "pub mod notes;$($lf)" "pub mod notes;$($lf)pub mod notes_attach;$($lf)pub mod notes_locked;$($lf)"
-[IO.File]::WriteAllText($crateRoot, $icloud, [Text.UTF8Encoding]::new($false))
+$notesRoot = Join-Path $icloudSource 'notes.rs'
+$icloudNotes = [IO.File]::ReadAllText($notesRoot)
+$icloudNotes += $lf + $lf + '#[path = "notes_attach.rs"]' + $lf + 'pub mod attachments;' + $lf +
+    '#[path = "notes_locked.rs"]' + $lf + 'pub mod locked;' + $lf
+[IO.File]::WriteAllText($notesRoot, $icloudNotes, [Text.UTF8Encoding]::new($false))
