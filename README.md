@@ -34,7 +34,7 @@ Console.WriteLine(await client.Account.GetSdkVersionAsync());
 
 ## Notes 扩展版
 
-预编译原生 DLL 对应的 `0.1.46-write.2` 保留现有接口，并公开附件下载、清单勾选、恢复和永久删除。Windows 原生构建工作流生成的 `0.1.46-write.4` 另外提供以下接口。应用下载构建产物后使用精准版本引用。
+预编译原生 DLL 对应的 `0.1.46-write.2` 保留现有接口，并公开附件下载、清单勾选、恢复和永久删除。Windows 原生构建工作流生成的 `0.1.46-write.5` 另外提供以下接口。应用下载构建产物后使用精准版本引用。
 
 | 场景 | 接口及行为 |
 | --- | --- |
@@ -97,4 +97,4 @@ dotnet run --project ./tools/Skykeep.Console -c Release
 
 [迁移清单与后端限制](docs/phase-2.5.md)
 
-仅修改清单勾选状态时，Notes 同步按段落更新原记录并读回云端状态，确认后才移除待提交记录。
+清单直接写入接口使用 Skykeep 桌面端的段落更新，并重读单条云端记录。手动同步可额外刷新当前笔记。只读刷新保留本地未提交的修改。

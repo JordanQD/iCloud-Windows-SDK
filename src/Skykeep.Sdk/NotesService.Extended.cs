@@ -86,6 +86,35 @@ public sealed partial class NotesService
             original.Id, attachmentId, original.Text, expected, original.ModifiedUnixSeconds));
     }
 
+    /// <summary>Refreshes a selected note unless its local edits still need to be uploaded.</summary>
+    public Task<bool> RefreshNoteFromCloudAsync(string id)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return client.ReadAsync(account => account.NoteRefreshFromIcloud(id));
+    }
+
+    /// <summary>Writes a single checklist item to Apple and refreshes the selected note.</summary>
+    public Task<NoteDocument> SetChecklistItemInCloudAsync(NoteDocument original, uint offsetUtf16, bool completed)
+    {
+        ArgumentNullException.ThrowIfNull(original);
+        ArgumentException.ThrowIfNullOrWhiteSpace(original.Id);
+        if (offsetUtf16 >= original.Text.Length || offsetUtf16 > 0 && original.Text[(int)offsetUtf16 - 1] != '\n')
+            throw new ArgumentOutOfRangeException(nameof(offsetUtf16));
+        int start = (int)offsetUtf16;
+        int newline = original.Text.IndexOf('\n', start);
+        string line = original.Text[start..(newline < 0 ? original.Text.Length : newline)];
+        return client.WriteAsync(account =>
+        {
+            var current = MapDocument(account.Note(original.Id));
+            if (current.Locked || !current.SdkEditable || current.Text != original.Text
+                || current.ModifiedUnixSeconds != original.ModifiedUnixSeconds
+                || !current.Spans.SequenceEqual(original.Spans))
+                throw new InvalidOperationException("The cached note changed. Reload it before saving.");
+            account.NoteCheckInIcloud(original.Id, offsetUtf16, completed, line);
+            return MapDocument(account.Note(original.Id));
+        });
+    }
+
     public Task<string> ExportMarkdownAsync(string id)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);

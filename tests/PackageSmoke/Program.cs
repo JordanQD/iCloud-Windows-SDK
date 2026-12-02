@@ -52,7 +52,7 @@ try
         "CreateFormattedAsync", "SaveFormattedAsync", "GetTableAsync", "SetTableCellAsync",
         "InsertTableLineExperimentalAsync", "RemoveTableLineExperimentalAsync",
         "AddAttachmentAsync", "RemoveAttachmentAsync", "ExportMarkdownAsync", "GetNotePasswordHintAsync", "OpenLockedNoteAsync",
-        "CreateSubfolderAsync"
+        "CreateSubfolderAsync", "RefreshNoteFromCloudAsync", "SetChecklistItemInCloudAsync"
     ];
     var hasExtendedNotes = args.Length == 2 && args[1] == "notes-extended";
     if (extendedNotesApis.Any(name => (typeof(NotesService).GetMethod(name) is not null) != hasExtendedNotes))

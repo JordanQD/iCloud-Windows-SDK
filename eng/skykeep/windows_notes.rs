@@ -247,6 +247,46 @@ impl Account {
         })
     }
 
+    /// Re-read one note without waiting for it to occur in the Notes change feed.
+    pub fn note_refresh_from_icloud(&self, guid: String) -> Result<bool, EngineError> {
+        let local = self.with_notes(|library| library.note(&guid)?.ok_or_else(gone))?;
+        if local.locked || self.note_has_pending_edits(&guid)? {
+            return Ok(false);
+        }
+        let (http, root, params) = self.notes_context()?;
+        let mut remote = runtime().block_on(notes::fetch_selected_note(&http, &root, params, &guid))
+            .map_err(failed)?;
+        self.with_notes(|library| {
+            if library.outbox_pending(shared::NOTES)?.iter().any(|item| item.record == guid) {
+                return Ok(false);
+            }
+            // A lookup reads the Note record. Folder, pinned and locked state are kept by the
+            // ordinary Notes pass, which also reads the per-user records.
+            remote.folder_guid = local.folder_guid;
+            remote.pinned = local.pinned;
+            remote.locked = local.locked;
+            library.put_notes(&[remote])?;
+            Ok(true)
+        })
+    }
+
+    /// Change one checklist paragraph, using the same cloud command as the desktop client.
+    pub fn note_check_in_icloud(
+        &self, guid: String, start: u32, checked: bool, expected_line: String,
+    ) -> Result<(), EngineError> {
+        let note = self.with_notes(|library| library.note(&guid)?.ok_or_else(gone))?;
+        if note.locked || !note.editable || self.note_has_pending_edits(&guid)? {
+            return Err(failed("Sync this note's pending edits before changing its checklist."));
+        }
+        let (http, root, params) = self.notes_context()?;
+        runtime().block_on(notes::set_paragraph_cloudkit(
+            &http, &root, params, &note, start.into(),
+            quince_icloud::ckdocument::ParagraphChange::Checked(checked), Some(&expected_line),
+        )).map_err(failed)?;
+        self.note_refresh_from_icloud(guid)?;
+        Ok(())
+    }
+
     pub fn note_password_hint(&self, guid: String) -> Result<Option<String>, EngineError> {
         let (http, root, params) = self.notes_context()?;
         runtime().block_on(notes::locked::hint_cloudkit(&http, &root, params, &guid)).map_err(failed)
@@ -271,6 +311,11 @@ impl Account {
 }
 
 impl Account {
+    fn note_has_pending_edits(&self, guid: &str) -> Result<bool, EngineError> {
+        self.with_notes(|library| Ok(library.outbox_pending(shared::NOTES)?
+            .iter().any(|item| item.record == guid)))
+    }
+
     fn cache_table_cells(&self, id: &str, cells: &[Vec<String>]) -> Result<(), EngineError> {
         let json = serde_json::to_string(cells).map_err(failed)?;
         self.with_notes(|l| l.set_state(&table::state_key(id), &json))

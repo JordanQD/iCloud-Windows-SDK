@@ -221,8 +221,8 @@ jobs:
         run: |
           cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_notes_tests
           if ($LASTEXITCODE -ne 0) { throw 'Windows Notes extension tests failed' }
-          cargo test --locked --release --target $env:RUST_TARGET -p quince-icloud --lib windows_checklist_tests
-          if ($LASTEXITCODE -ne 0) { throw 'Windows checklist serialization tests failed' }
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-icloud --lib windows_selected_note_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows selected note tests failed' }
 
       - name: Build, pack and test generated SDK
         run: ./eng/Pack-And-Test.ps1 -ArtifactsDirectory sdk -OutputDirectory artifacts/native-nuget -SkipCredentialCheck

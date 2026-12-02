@@ -21,9 +21,6 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows_notes.rs') -Destination
 
 $cloudNotes = Join-Path $UpstreamDirectory 'crates/quince-icloud/src/notes.rs'
 $cloud = [IO.File]::ReadAllText($cloudNotes).Replace([string][char]13 + [char]10, [string][char]10)
-$hook = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'windows_checklist_hook.rs.txt')).Replace([string][char]13 + [char]10, [string][char]10)
-$anchor = "        let Some((target, rewritten)) =$($lf)            rewrite_for_save(encoded, &theirs, base, body, runs, base_runs)?"
-$cloud = Replace-Once $cloud $anchor ($hook + $anchor)
 $cloud += $lf + 'include!("windows_checklist_sync.rs");' + $lf
 [IO.File]::WriteAllText($cloudNotes, $cloud, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows_checklist_sync.rs') -Destination (Join-Path (Split-Path $cloudNotes) 'windows_checklist_sync.rs')
