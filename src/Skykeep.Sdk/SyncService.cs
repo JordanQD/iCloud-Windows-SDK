@@ -33,6 +33,19 @@ public sealed class SyncService
             Array.AsReadOnly(result.Refused), result.Paused);
     });
 
+    /// <summary>Returns all changes refused by iCloud across services, oldest first.</summary>
+    public Task<IReadOnlyList<RefusedChange>> GetRefusedChangesAsync() => client.ReadAsync<IReadOnlyList<RefusedChange>>(
+        account => Array.AsReadOnly(Array.ConvertAll(account.OutboxRefused(),
+            item => new RefusedChange(item.Id, item.Service, item.Kind, item.What, item.Reason, item.MadeAt))));
+
+    /// <summary>Re-queues a refused change for the next sync of its service. Returns the service name if found.</summary>
+    public Task<string?> ResendRefusedChangeAsync(long changeId) =>
+        client.WriteAsync(account => account.OutboxResend(changeId));
+
+    /// <summary>Discards a refused change so Apple's server copy stands.</summary>
+    public Task DiscardRefusedChangeAsync(long changeId) =>
+        client.WriteAsync(account => account.OutboxDiscard(changeId));
+
     internal void Reset()
     {
         notesStatus = new(SyncPhase.Idle);

@@ -25,16 +25,32 @@ public sealed record NoteDocument(string Id, string? FolderId, string Title, str
 public sealed record NoteAttachment(string Id, string Kind, string Name, string Uti, long? Size,
     bool HasPreview, string? Title);
 
-public sealed record ReminderList(string Id, string Title, string? Colour, uint Open);
+public sealed record ReminderList(string Id, string Title, string? Colour, uint Open)
+{
+    public string? Emblem { get; init; }
+    public string? GroupId { get; init; }
+    public bool Pinned { get; init; }
+    public long? PinnedAtUnixMilliseconds { get; init; }
+    public string? Sorting { get; init; }
+}
 public sealed record ReminderItem(string Id, string ListId, string Title, string? Notes,
     long? DueUnixSeconds, bool AllDay, bool Flagged, long Priority, long? CompletedUnixSeconds,
-    string? ParentId, bool Repeats);
+    string? ParentId, bool Repeats)
+{
+    public long? RecurFrequency { get; init; }
+    public long? RecurInterval { get; init; }
+    public string? TimeZone { get; init; }
+    public string? SectionId { get; init; }
+}
 public sealed record ReminderCounts(uint Today, uint Scheduled, uint Flagged, uint All, uint Completed);
 
-/// <summary>Only supplied fields change. The clear flags explicitly remove a note or due date.</summary>
+/// <summary>Only supplied fields change. The clear flags explicitly remove a note, due date, or parent subtask link.</summary>
 public sealed record ReminderUpdate(string? Title = null, string? Notes = null, bool ClearNotes = false,
     long? DueUnixSeconds = null, bool? AllDay = null, bool ClearDue = false, bool? Flagged = null,
-    long? Priority = null, string? ListId = null);
+    long? Priority = null, string? ListId = null, string? ParentId = null, bool ClearParent = false);
+
+public sealed record RefusedChange(long Id, string Service, string Kind, string What, string Reason,
+    long MadeAtUnixSeconds);
 
 public sealed record SyncResult(uint Groups, uint Items, uint Waiting, IReadOnlyList<string> Refused,
     bool Paused);

@@ -54,9 +54,21 @@ try
         "AddAttachmentAsync", "RemoveAttachmentAsync", "ExportMarkdownAsync", "GetNotePasswordHintAsync", "OpenLockedNoteAsync",
         "CreateSubfolderAsync", "RefreshNoteFromCloudAsync", "SetChecklistItemInCloudAsync"
     ];
-    var hasExtendedNotes = args.Length == 2 && args[1] == "notes-extended";
+    var hasExtendedNotes = args.Skip(1).Contains("notes-extended", StringComparer.Ordinal);
     if (extendedNotesApis.Any(name => (typeof(NotesService).GetMethod(name) is not null) != hasExtendedNotes))
         throw new InvalidDataException("The installed package does not expose the expected Notes capability set.");
+
+    string[] extendedRemindersApis =
+    [
+        "GetGroupsAsync", "GetSectionsAsync", "SearchAsync", "GetEndingRepeatingIdsAsync",
+        "GetDetailAsync", "GetMoreAsync", "GetMarksAsync", "GetTagsAsync", "GetRemindersByTagAsync",
+        "GetExtrasAsync", "GetSmartListsAsync", "GetSmartListRemindersAsync", "DownloadAttachmentAsync",
+        "SetRepeatAsync", "ReorderReminderAsync", "AddTagAsync", "RemoveTagAsync", "SetUrlAsync",
+        "SetEarlyAlertAsync", "CreateSectionAsync", "RenameSectionAsync", "MoveToSectionAsync"
+    ];
+    var hasExtendedReminders = args.Skip(1).Contains("reminders-extended", StringComparer.Ordinal);
+    if (extendedRemindersApis.Any(name => (typeof(RemindersService).GetMethod(name) is not null) != hasExtendedReminders))
+        throw new InvalidDataException("The installed package does not expose the expected Reminders capability set.");
 
     Console.WriteLine($"PASS PackageReference, native engine {actualVersion}, account initialization and write/upload session guards");
 }

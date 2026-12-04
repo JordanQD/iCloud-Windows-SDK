@@ -2,7 +2,7 @@ using uniffi.quince_mobile;
 
 namespace Skykeep.Sdk;
 
-public sealed class RemindersService
+public sealed partial class RemindersService
 {
     private readonly ICloudClient client;
 
@@ -22,8 +22,7 @@ public sealed class RemindersService
         client.Sync.SyncRemindersAsync(uploadPendingChanges);
 
     public Task<IReadOnlyList<ReminderList>> GetListsAsync() => client.ReadAsync<IReadOnlyList<ReminderList>>(
-        account => Array.AsReadOnly(Array.ConvertAll(account.ReminderLists(),
-            list => new ReminderList(list.Guid, list.Title, list.Colour, list.Open))));
+        account => Array.AsReadOnly(Array.ConvertAll(account.ReminderLists(), MapList)));
 
     public Task<ReminderCounts> GetCountsAsync() => client.ReadAsync(account =>
     {
@@ -52,6 +51,11 @@ public sealed class RemindersService
         ArgumentException.ThrowIfNullOrWhiteSpace(listId);
         return GetByViewAsync(new RView.List(listId, includeCompleted));
     }
+
+    /// <summary>Returns open reminders due between <paramref name="fromUnixSeconds"/> and <paramref name="toUnixSeconds"/>.</summary>
+    public Task<IReadOnlyList<ReminderItem>> GetRemindersDueBetweenAsync(long fromUnixSeconds, long toUnixSeconds) =>
+        client.ReadAsync<IReadOnlyList<ReminderItem>>(account =>
+            Array.AsReadOnly(Array.ConvertAll(account.RemindersDueBetween(fromUnixSeconds, toUnixSeconds), MapItem)));
 
     public Task<ReminderItem?> FindReminderAsync(string id, string? listId = null)
     {
@@ -83,12 +87,23 @@ public sealed class RemindersService
             ArgumentException.ThrowIfNullOrWhiteSpace(update.Title);
         if (update.ListId is not null)
             ArgumentException.ThrowIfNullOrWhiteSpace(update.ListId);
+        if (update.ParentId is not null)
+            ArgumentException.ThrowIfNullOrWhiteSpace(update.ParentId);
         if ((update.ClearNotes && update.Notes is not null) ||
-            (update.ClearDue && (update.DueUnixSeconds is not null || update.AllDay is not null)))
+            (update.ClearDue && (update.DueUnixSeconds is not null || update.AllDay is not null)) ||
+            (update.ClearParent && update.ParentId is not null))
             throw new ArgumentException("A field cannot be cleared and set in the same update.", nameof(update));
+#if SKYKEEP_REMINDERS_EXTENDED
+        return client.WriteAsync(account => account.ReminderEdit(id, new REdit(update.Title, update.Notes,
+            update.ClearNotes, update.DueUnixSeconds, update.AllDay, update.ClearDue, update.Flagged,
+            update.Priority, update.ListId, update.ParentId, update.ClearParent)));
+#else
+        if (update.ParentId is not null || update.ClearParent)
+            throw new NotSupportedException("Subtask parent updates require the extended Windows Reminders SDK build.");
         return client.WriteAsync(account => account.ReminderEdit(id, new REdit(update.Title, update.Notes,
             update.ClearNotes, update.DueUnixSeconds, update.AllDay, update.ClearDue, update.Flagged,
             update.Priority, update.ListId)));
+#endif
     }
 
     public Task SetCompletedAsync(string id, bool completed)
@@ -136,7 +151,32 @@ public sealed class RemindersService
         client.ReadAsync<IReadOnlyList<ReminderItem>>(account =>
             Array.AsReadOnly(Array.ConvertAll(account.Reminders(view), MapItem)));
 
-    private static ReminderItem MapItem(RItem item) => new(item.Guid, item.ListGuid, item.Title,
-        item.Notes, item.DueAt, item.AllDay, item.Flagged, item.Priority, item.CompletedAt,
-        item.ParentGuid, item.Repeats);
+    private static ReminderList MapList(RList list) =>
+#if SKYKEEP_REMINDERS_EXTENDED
+        new(list.Guid, list.Title, list.Colour, list.Open)
+        {
+            Emblem = list.Emblem,
+            GroupId = list.GroupGuid,
+            Pinned = list.Pinned,
+            PinnedAtUnixMilliseconds = list.PinnedAt,
+            Sorting = list.Sorting,
+        };
+#else
+        new(list.Guid, list.Title, list.Colour, list.Open);
+#endif
+
+    private static ReminderItem MapItem(RItem item) =>
+#if SKYKEEP_REMINDERS_EXTENDED
+        new(item.Guid, item.ListGuid, item.Title, item.Notes, item.DueAt, item.AllDay, item.Flagged,
+            item.Priority, item.CompletedAt, item.ParentGuid, item.Repeats)
+        {
+            RecurFrequency = item.RecurFrequency,
+            RecurInterval = item.RecurInterval,
+            TimeZone = item.Timezone,
+            SectionId = item.SectionGuid,
+        };
+#else
+        new(item.Guid, item.ListGuid, item.Title, item.Notes, item.DueAt, item.AllDay, item.Flagged,
+            item.Priority, item.CompletedAt, item.ParentGuid, item.Repeats);
+#endif
 }

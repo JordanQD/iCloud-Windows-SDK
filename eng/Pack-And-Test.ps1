@@ -17,6 +17,7 @@ $configuration = [xml](Get-Content -LiteralPath (Join-Path $repository 'Director
 $version = $configuration.Project.PropertyGroup.SkykeepUpstreamVersion
 $packageVersion = $configuration.SelectSingleNode('/Project/PropertyGroup/SkykeepPackageVersion[not(@Condition)]').InnerText
 $extended = Test-Path -LiteralPath (Join-Path $sdk 'notes-extended') -PathType Leaf
+$extendedReminders = Test-Path -LiteralPath (Join-Path $sdk 'reminders-extended') -PathType Leaf
 if ($extended) {
     $packageVersion = $configuration.Project.PropertyGroup.SkykeepExtendedNotesPackageVersion
 }
@@ -36,6 +37,10 @@ $verifiedFiles = @('BUILD-INFO.txt', 'LICENSE', 'skykeep-source.zip', 'bindings/
 if ($extended) {
     if ('Windows Notes extension: 1' -cnotin $buildInfo) { throw 'Expected the Windows Notes extension.' }
     $verifiedFiles += 'notes-extended'
+}
+if ($extendedReminders) {
+    if ('Windows Reminders extension: 1' -cnotin $buildInfo) { throw 'Expected the Windows Reminders extension.' }
+    $verifiedFiles += 'reminders-extended'
 }
 foreach ($file in $verifiedFiles) {
     $hash = (Get-FileHash -LiteralPath (Join-Path $sdk $file)).Hash.ToLowerInvariant()
@@ -78,6 +83,7 @@ try {
     Invoke-DotNet restore $consumer --source $output --packages $packages --disable-build-servers $versionProperty
     $consumerArguments = @($version)
     if ($extended) { $consumerArguments += 'notes-extended' }
+    if ($extendedReminders) { $consumerArguments += 'reminders-extended' }
     Invoke-DotNet run --project $consumer -c Release --no-restore $versionProperty -- @consumerArguments
 
     $published = Join-Path $scratch.FullName 'publish'

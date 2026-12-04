@@ -2,6 +2,7 @@
   <PropertyGroup>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DefineConstants Condition="'$(SkykeepExtendedNotes)' == 'true'">$(DefineConstants);SKYKEEP_NOTES_EXTENDED</DefineConstants>
+    <DefineConstants Condition="'$(SkykeepExtendedReminders)' == 'true'">$(DefineConstants);SKYKEEP_REMINDERS_EXTENDED</DefineConstants>
     <PackageId>Skykeep.Windows.SDK</PackageId>
     <Version>$(SkykeepPackageVersion)</Version>
     <Authors>Skykeep contributors; JordanQD</Authors>

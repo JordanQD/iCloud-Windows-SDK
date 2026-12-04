@@ -39,13 +39,14 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Apply the Windows Notes bindings extension
+      - name: Apply the Windows Notes and Reminders bindings extensions
         working-directory: upstream
         run: |
           $ErrorActionPreference = 'Stop'
           ../eng/skykeep/Apply-NotesExtension.ps1 -UpstreamDirectory (Get-Location).Path
-          git add -- crates/quince-mobile/src/notes.rs crates/quince-mobile/src/windows_notes.rs crates/quince-icloud/src/notes.rs crates/quince-icloud/src/windows_checklist_sync.rs
-          if ($LASTEXITCODE -ne 0) { throw 'Could not stage Windows Notes extension for the source archive' }
+          ../eng/skykeep/Apply-RemindersExtension.ps1 -UpstreamDirectory (Get-Location).Path
+          git add -- crates/quince-mobile/src/notes.rs crates/quince-mobile/src/windows_notes.rs crates/quince-icloud/src/notes.rs crates/quince-icloud/src/windows_checklist_sync.rs crates/quince-mobile/src/reminders.rs crates/quince-mobile/src/windows_reminders.rs
+          if ($LASTEXITCODE -ne 0) { throw 'Could not stage Windows bindings extensions for the source archive' }
 
       - name: Install upstream Rust toolchain
         working-directory: upstream
@@ -122,11 +123,13 @@ jobs:
             "Target: $env:RUST_TARGET"
             "Binding generator: $env:BINDGEN_TAG"
             "Windows Notes extension: 1"
+            "Windows Reminders extension: 1"
             (rustc --version)
             (cargo --version)
           ) | Set-Content (Join-Path $sdk 'BUILD-INFO.txt')
           $sourceArchive = Join-Path $sdk 'skykeep-source.zip'
           Set-Content -LiteralPath (Join-Path $sdk 'notes-extended') -Value '1'
+          Set-Content -LiteralPath (Join-Path $sdk 'reminders-extended') -Value '1'
           $sourceTree = (git write-tree).Trim()
           if ($LASTEXITCODE -ne 0) { throw 'Could not identify the patched source tree' }
           git archive --format=zip --output=$sourceArchive $sourceTree
@@ -216,11 +219,13 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Run offline Notes extension tests
+      - name: Run offline Notes and Reminders extension tests
         working-directory: upstream
         run: |
           cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_notes_tests
           if ($LASTEXITCODE -ne 0) { throw 'Windows Notes extension tests failed' }
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_reminders_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Reminders extension tests failed' }
           cargo test --locked --release --target $env:RUST_TARGET -p quince-icloud --lib windows_selected_note_tests
           if ($LASTEXITCODE -ne 0) { throw 'Windows selected note tests failed' }
 

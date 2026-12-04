@@ -32,11 +32,19 @@ await client.Account.InitializeAsync();
 Console.WriteLine(await client.Account.GetSdkVersionAsync());
 ```
 
-## Notes 扩展版
+## Notes 与 Reminders 扩展版
 
-预编译原生 DLL 对应的 `0.1.46-write.2` 保留现有接口，并公开附件下载、清单勾选、恢复和永久删除。Windows 原生构建工作流生成的 `0.1.46-write.5` 另外提供以下接口。应用下载构建产物后使用精准版本引用。
+预编译原生 DLL 对应的 `0.1.46-write.2` 保留现有接口，并公开附件下载、清单勾选、恢复、永久删除、被拒变更队列查询/重试/放弃（`SyncService`）以及到期提醒区间查询（`RemindersService.GetRemindersDueBetweenAsync`）。Windows 原生构建工作流生成的 `0.1.46-write.6` 在 `0.1.46-write.5` 的 Notes 扩展基础上另外提供完整 Reminders 扩展接口。应用下载构建产物后使用精准版本引用。
 
-| 场景 | 接口及行为 |
+| Reminders 扩展场景 | 接口及行为 |
+| --- | --- |
+| 列表组、图标、置顶与分区 | `ReminderList` 补齐 `Emblem`、`GroupId`、`Pinned`、`PinnedAtUnixMilliseconds`、`Sorting`；`GetGroupsAsync`、`GetSectionsAsync`、`CreateSectionAsync`、`RenameSectionAsync`、`MoveToSectionAsync`。 |
+| 子任务与完整新建 | `ReminderUpdate` 补齐 `ParentId` / `ClearParent`；`CreateReminderAsync(ReminderCreateOptions)` 原子队列写入旗标、优先级、备注与父任务。 |
+| 重复规则与末次判定 | `ReminderItem` 补齐 `RecurFrequency`、`RecurInterval`、`TimeZone`、`SectionId`；`GetMoreAsync`、`GetMarksAsync`、`GetEndingRepeatingIdsAsync`、`SetRepeatAsync`。 |
+| 标签、链接、提前提醒与附件 | `GetDetailAsync`、`GetExtrasAsync`、`GetTagsAsync`、`GetRemindersByTagAsync`、`AddTagAsync`、`RemoveTagAsync`、`SetUrlAsync`、`SetEarlyAlertAsync`、`DownloadAttachmentAsync`。 |
+| 自定义智能列表、搜索与重排 | `GetSmartListsAsync`、`GetSmartListRemindersAsync`、`SearchAsync`（全库 FTS5）、`ReorderReminderAsync`。 |
+
+| Notes 扩展场景 | 接口及行为 |
 | --- | --- |
 | 富文本新建与编辑 | `CreateFormattedAsync`、`SaveFormattedAsync`。格式表覆盖整个 UTF-16 正文，包括无格式区间。使用 LF 换行。保存校验正文、修改时间和原格式，写入本地队列。保存现有附件所在笔记时保持附件引用。 |
 | 表格 | `GetTableAsync` 读取行和单元格。 `SetTableCellAsync` 直接写入 iCloud。行列操作用 `InsertTableLineExperimentalAsync` 和 `RemoveTableLineExperimentalAsync`，仅供一次性测试备忘录使用。固定版 Skykeep 因此前 iPhone 出现冲突副本而关闭了自己的行列操作。 |
