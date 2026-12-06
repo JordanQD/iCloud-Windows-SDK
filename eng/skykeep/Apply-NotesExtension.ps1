@@ -55,7 +55,7 @@ $cloud = Replace-Once $cloud @'
                     gone.push(name);
                 } else {
                     let sealed = kind == "PasswordProtectedNote"
-                        || crate::notes_locked::is_sealed(record);
+                        || locked::is_sealed(record);
                     if sealed {
                         locked_notes.insert(name.clone());
                     }

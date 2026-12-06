@@ -159,7 +159,7 @@ impl Drop for PushWatcher {
 async fn run_courier_loop(
     http: reqwest::Client,
     dsid: String,
-    web_origin: String,
+    web_origin: &'static str,
     containers: Vec<String>,
     tx: mpsc::Sender<PushEvent>,
     stopped: Arc<AtomicBool>,
@@ -169,14 +169,14 @@ async fn run_courier_loop(
 ) {
     let mut identity = Identity::new();
     let mut failures: u32 = 0;
-    let registry = push_registry(&web_origin);
+    let registry = push_registry(web_origin);
 
     while !stopped.load(Ordering::SeqCst) {
         let opened = Instant::now();
         let container_refs: Vec<&str> = containers.iter().map(String::as_str).collect();
         let connect_result = async {
             let mut channel =
-                Courier::connect(courier::SERVER, &web_origin, &mut identity, &container_refs)
+                Courier::connect(courier::SERVER, web_origin, &mut identity, &container_refs)
                     .await?;
             if let Err(f) = channel.register(&http, registry, &identity, &dsid).await {
                 channel.close().await;
@@ -514,7 +514,7 @@ impl Account {
                 dsid,
                 root,
                 c.service_params(),
-                quince_auth::web_origin().to_string(),
+                quince_auth::web_origin(),
             )
         };
 
