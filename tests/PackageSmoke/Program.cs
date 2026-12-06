@@ -70,6 +70,18 @@ try
     if (extendedRemindersApis.Any(name => (typeof(RemindersService).GetMethod(name) is not null) != hasExtendedReminders))
         throw new InvalidDataException("The installed package does not expose the expected Reminders capability set.");
 
+    string[] extendedSyncApis =
+    [
+        "DrainNotesOutboxAsync", "PullNotesIncrementalAsync",
+        "DrainRemindersOutboxAsync", "PullRemindersIncrementalAsync",
+        "GetPendingCountAsync", "GetPendingChangesAsync"
+    ];
+    var hasExtendedSync = args.Skip(1).Contains("sync-extended", StringComparer.Ordinal);
+    if (extendedSyncApis.Any(name => (typeof(SyncService).GetMethod(name) is not null) != hasExtendedSync)
+        || (typeof(PushService).GetMethod("OpenWatcherAsync") is not null) != hasExtendedSync
+        || (typeof(AccountService).GetMethod("GetAccountInfoAsync") is not null) != hasExtendedSync)
+        throw new InvalidDataException("The installed package does not expose the expected Sync/Push capability set.");
+
     Console.WriteLine($"PASS PackageReference, native engine {actualVersion}, account initialization and write/upload session guards");
 }
 finally

@@ -18,6 +18,7 @@ $version = $configuration.Project.PropertyGroup.SkykeepUpstreamVersion
 $packageVersion = $configuration.SelectSingleNode('/Project/PropertyGroup/SkykeepPackageVersion[not(@Condition)]').InnerText
 $extended = Test-Path -LiteralPath (Join-Path $sdk 'notes-extended') -PathType Leaf
 $extendedReminders = Test-Path -LiteralPath (Join-Path $sdk 'reminders-extended') -PathType Leaf
+$extendedSync = Test-Path -LiteralPath (Join-Path $sdk 'sync-extended') -PathType Leaf
 if ($extended) {
     $packageVersion = $configuration.Project.PropertyGroup.SkykeepExtendedNotesPackageVersion
 }
@@ -41,6 +42,10 @@ if ($extended) {
 if ($extendedReminders) {
     if ('Windows Reminders extension: 1' -cnotin $buildInfo) { throw 'Expected the Windows Reminders extension.' }
     $verifiedFiles += 'reminders-extended'
+}
+if ($extendedSync) {
+    if ('Windows Sync extension: 1' -cnotin $buildInfo) { throw 'Expected the Windows Sync extension.' }
+    $verifiedFiles += 'sync-extended'
 }
 foreach ($file in $verifiedFiles) {
     $hash = (Get-FileHash -LiteralPath (Join-Path $sdk $file)).Hash.ToLowerInvariant()
@@ -84,6 +89,7 @@ try {
     $consumerArguments = @($version)
     if ($extended) { $consumerArguments += 'notes-extended' }
     if ($extendedReminders) { $consumerArguments += 'reminders-extended' }
+    if ($extendedSync) { $consumerArguments += 'sync-extended' }
     Invoke-DotNet run --project $consumer -c Release --no-restore $versionProperty -- @consumerArguments
 
     $published = Join-Path $scratch.FullName 'publish'

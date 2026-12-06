@@ -38,4 +38,31 @@ mod windows_selected_note_tests {
         let actual: Vec<Run> = serde_json::from_str(&fetched.runs.unwrap()).unwrap();
         assert!(same_formatting(text, &actual, &runs));
     }
+
+    #[test]
+    fn locked_note_record_syncs_into_library_as_locked_and_readonly() {
+        let mut library = quince_core::Library::in_memory().unwrap();
+        let record = serde_json::json!({
+            "recordName": "Note/locked-1",
+            "recordType": "PasswordProtectedNote",
+            "recordChangeTag": "tag1",
+            "fields": {
+                "TitleEncrypted": { "type": "ENCRYPTED_BYTES", "value": "U2VjcmV0" },
+                "CryptoSalt": { "type": "BYTES", "value": "AQIDBA==" },
+                "CryptoWrappedKey": { "type": "BYTES", "value": "BQYHCA==" },
+            },
+        });
+        let fetch = NotesFetch {
+            records: vec![record],
+            token: Some("tok-1".into()),
+            incremental: false,
+        };
+        let (folders, notes, token) = apply_cloudkit(&mut library, fetch).unwrap();
+        assert_eq!((folders, notes, token.as_deref()), (0, 1, Some("tok-1")));
+        let stored = library.notes(None).unwrap();
+        assert_eq!(stored.len(), 1);
+        assert_eq!(stored[0].guid, "Note/locked-1");
+        assert!(stored[0].locked);
+        assert!(!stored[0].editable);
+    }
 }

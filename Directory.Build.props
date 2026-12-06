@@ -10,7 +10,8 @@
     <SkykeepPackageVersion>0.1.46-write.2</SkykeepPackageVersion>
     <SkykeepExtendedNotes Condition="Exists('$(SkykeepArtifactsDirectory)/notes-extended')">true</SkykeepExtendedNotes>
     <SkykeepExtendedReminders Condition="Exists('$(SkykeepArtifactsDirectory)/reminders-extended')">true</SkykeepExtendedReminders>
-    <SkykeepExtendedNotesPackageVersion>0.1.46-write.6</SkykeepExtendedNotesPackageVersion>
+    <SkykeepExtendedSync Condition="Exists('$(SkykeepArtifactsDirectory)/sync-extended')">true</SkykeepExtendedSync>
+    <SkykeepExtendedNotesPackageVersion>0.1.46-write.7</SkykeepExtendedNotesPackageVersion>
     <SkykeepPackageVersion Condition="'$(SkykeepExtendedNotes)' == 'true'">$(SkykeepExtendedNotesPackageVersion)</SkykeepPackageVersion>
   </PropertyGroup>
 </Project>
