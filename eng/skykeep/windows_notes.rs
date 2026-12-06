@@ -289,15 +289,31 @@ impl Account {
 
     pub fn note_password_hint(&self, guid: String) -> Result<Option<String>, EngineError> {
         let (http, root, params) = self.notes_context()?;
-        runtime().block_on(notes::locked::hint_cloudkit(&http, &root, params, &guid)).map_err(failed)
+        match runtime().block_on(notes::locked::hint_cloudkit(&http, &root, params, &guid)) {
+            Ok(hint) => Ok(hint),
+            Err(error) => {
+                if error.to_string().contains("Apple no longer has that note") {
+                    let _ = self.with_notes(|l| l.forget_notes(&[guid.clone()]));
+                }
+                Err(failed(error))
+            }
+        }
     }
 
     /// Decrypted content is returned to the caller without updating the local library.
     pub fn note_open_locked(&self, guid: String, password: String) -> Result<NOpenedNote, EngineError> {
         let (http, root, params) = self.notes_context()?;
-        let opened = runtime().block_on(notes::locked::unlock_cloudkit(
+        let opened = match runtime().block_on(notes::locked::unlock_cloudkit(
             &http, &root, params, &guid, &password,
-        )).map_err(failed)?;
+        )) {
+            Ok(opened) => opened,
+            Err(error) => {
+                if error.to_string().contains("Apple no longer has that note") {
+                    let _ = self.with_notes(|l| l.forget_notes(&[guid.clone()]));
+                }
+                return Err(failed(error));
+            }
+        };
         Ok(NOpenedNote { text: opened.body, spans: spans(&opened.runs) })
     }
 
@@ -371,6 +387,57 @@ impl Account {
                 notes: count(all),
                 waiting: count(waiting),
                 refused: Vec::new(),
+                paused,
+            })
+        })
+    }
+
+    /// Upload pending Notes edits and run a full zone reconciliation against iCloud so any
+    /// missed deletions (including locked note tombstones) are pruned immediately.
+    pub fn notes_reconcile(&self) -> Result<NSync, EngineError> {
+        let apple = self.apple("notes")?;
+        let lock = self.library_of(&apple)?;
+        runtime().block_on(async {
+            let waits = apple.waiting.contains(&shared::NOTES);
+            let report = match apple.cloudkit.as_deref() {
+                Some(root) if !waits => {
+                    quince_sync::queue::drain_as(&lock, shared::NOTES, &PASS, &apple.account, |p| {
+                        shared::send(&lock, &apple.http, root, apple.params.clone(), p)
+                    })
+                    .await
+                }
+                _ => quince_sync::queue::Report {
+                    outcome: quince_sync::queue::Outcome::Later,
+                    sent: false,
+                    refused: Vec::new(),
+                },
+            };
+            if !waits && apple.cloudkit.is_some() {
+                let l = lock.lock().await;
+                let _ = l.conn().execute(
+                    "UPDATE sync_state SET last_full_at = NULL WHERE service = 'notes'",
+                    [],
+                );
+            }
+            let pass = self
+                .pass(quince_sync::pass::NOTES, &apple, &lock, &PASS)
+                .await;
+            let paused =
+                crate::pass::settled(&pass, "Apple hasn't offered Notes for this account.")?;
+            let l = lock.lock().await;
+            let (all, _) = l.note_counts().map_err(failed)?;
+            let folders = l
+                .note_folders()
+                .map_err(failed)?
+                .into_iter()
+                .filter(|f| !f.is_trash())
+                .count();
+            let waiting = l.outbox_pending(shared::NOTES).map_err(failed)?.len();
+            Ok(NSync {
+                folders: count(folders),
+                notes: count(all),
+                waiting: count(waiting),
+                refused: report.refused.into_iter().map(|(_, why)| why).collect(),
                 paused,
             })
         })

@@ -49,6 +49,14 @@ public sealed class SyncService
         return new SyncResult(result.Folders, result.Notes, result.Waiting,
             Array.AsReadOnly(result.Refused), result.Paused);
     });
+
+    /// <summary>Uploads queued Notes edits and runs a full zone reconciliation against iCloud.</summary>
+    public Task<SyncResult> ReconcileNotesAsync(bool uploadPendingChanges = true) => RunAsync(notes: true, uploadPendingChanges, account =>
+    {
+        var result = account.NotesReconcile();
+        return new SyncResult(result.Folders, result.Notes, result.Waiting,
+            Array.AsReadOnly(result.Refused), result.Paused);
+    });
 #endif
 
 #if SKYKEEP_SYNC_EXTENDED
