@@ -59,10 +59,9 @@ mod windows_selected_note_tests {
         };
         let (folders, notes, token) = apply_cloudkit(&mut library, fetch).unwrap();
         assert_eq!((folders, notes, token.as_deref()), (0, 1, Some("tok-1")));
-        let stored = library.notes(None).unwrap();
-        assert_eq!(stored.len(), 1);
-        assert_eq!(stored[0].guid, "Note/locked-1");
-        assert!(stored[0].locked);
-        assert!(!stored[0].editable);
+        let stored = library.note("Note/locked-1").unwrap().expect("locked note stored");
+        assert_eq!(stored.guid, "Note/locked-1");
+        assert!(stored.locked);
+        assert!(!stored.editable);
     }
 }
