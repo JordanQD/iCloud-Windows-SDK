@@ -4,11 +4,20 @@ public enum SessionRoute { Library, VerificationCode, SignIn }
 public enum ReadAccessState { Open, Waiting, Needed }
 public enum ReminderView { All, Today, Scheduled, Flagged, Completed }
 public enum SyncPhase { Idle, Running, Completed, Paused, Failed }
+public enum SessionHealth { Alive, Away, Code, SignIn, SignedOut }
+public enum SessionStanding { Open, WebAccessOff, Terms, Repair, Unknown }
+public enum PushWindowPresence { Focused, Open, Hidden }
+public enum PushEventKind { Changed, ChannelUp, ChannelDown, ReauthRequired, Timeout, Stopped }
 
 public sealed record TrustedPhone(ulong Id, string MaskedNumber);
 public sealed record VerificationOptions(ulong TrustedDevices, IReadOnlyList<TrustedPhone> Phones,
     bool TooManyCodesSent, bool SecurityKeyRequired);
 public sealed record ReadAccess(ReadAccessState State, IReadOnlyList<string> Services, string? Problem);
+public sealed record AccountInfo(string? AppleId, string? AccountName, string? AccountEmail,
+    string? AccountTag, string WebOrigin, bool IsRegional, SessionStanding Standing);
+public sealed record PendingChange(long Id, string Service, string RecordId, string Kind,
+    string What, long Attempts);
+public sealed record PushNotification(PushEventKind Kind, string? Service = null, string? Reason = null);
 
 public sealed record NoteFolder(string Id, string Title, string? ParentId, uint Count, bool Trash);
 public sealed record NoteSummary(string Id, string? FolderId, string Title, string? Snippet,

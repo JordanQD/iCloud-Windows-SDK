@@ -107,6 +107,41 @@ public sealed class AccountService
         return true;
     }, hideEngineReason: true);
 
+    /// <summary>Removes the current account's local SQLite cache directory from disk.</summary>
+    public Task ForgetLocalAccountAsync() => client.WithAccountAsync(account =>
+    {
+        account.ForgetAccount();
+        return true;
+    });
+
+    /// <summary>Checks and silently renews the Apple web session when needed.</summary>
+    public Task<SessionHealth> EnsureSessionAsync() => client.WithAccountAsync(account => account.EnsureSession() switch
+    {
+        SessionState.Alive => SessionHealth.Alive,
+        SessionState.Away => SessionHealth.Away,
+        SessionState.Code => SessionHealth.Code,
+        SessionState.SignIn => SessionHealth.SignIn,
+        _ => SessionHealth.SignedOut,
+    });
+
+#if SKYKEEP_SYNC_EXTENDED
+    /// <summary>Returns the signed-in Apple Account identity, server region, and standing.</summary>
+    public Task<AccountInfo> GetAccountInfoAsync() => client.ReadAsync(account =>
+    {
+        var info = account.AccountInfo();
+        SessionStanding standing = info.Standing switch
+        {
+            "open" => SessionStanding.Open,
+            "webaccessoff" => SessionStanding.WebAccessOff,
+            "terms" => SessionStanding.Terms,
+            "repair" => SessionStanding.Repair,
+            _ => SessionStanding.Unknown,
+        };
+        return new AccountInfo(info.AppleId, info.AccountName, info.AccountEmail,
+            info.AccountTag, info.WebOrigin, info.IsRegional, standing);
+    });
+#endif
+
     /// <summary>Uses only a disposable, dummy Windows credential. It does not contact Apple.</summary>
     public Task VerifySecretStoreAsync() => client.RunAsync(() =>
     {

@@ -661,6 +661,77 @@ impl Account {
         let _ = self.reminders_reread();
         result.map_err(failed)
     }
+
+    /// Upload queued local Reminders changes to iCloud without running a full cloud pull.
+    pub fn reminders_drain_outbox(&self) -> Result<RSync, EngineError> {
+        let apple = self.apple("reminders")?;
+        let lock = self.library_of(&apple)?;
+        runtime().block_on(async {
+            let waits = apple.waiting.contains(&shared::REMINDERS);
+            let report = match apple.cloudkit.as_deref() {
+                Some(root) if !waits => {
+                    quince_sync::queue::drain_as(
+                        &lock,
+                        shared::REMINDERS,
+                        &PASS,
+                        &apple.account,
+                        |p| shared::send(&lock, &apple.http, root, apple.params.clone(), p),
+                    )
+                    .await
+                }
+                _ => quince_sync::queue::Report {
+                    outcome: quince_sync::queue::Outcome::Later,
+                    sent: false,
+                    refused: Vec::new(),
+                },
+            };
+            let l = lock.lock().await;
+            let lists = l
+                .reminder_lists()
+                .map_err(failed)?
+                .into_iter()
+                .filter(|x| x.enabled)
+                .count();
+            let open = l.reminder_counts(end_of_today()).map_err(failed)?.all;
+            let waiting = l.outbox_pending(shared::REMINDERS).map_err(failed)?.len();
+            Ok(RSync {
+                lists: count(lists),
+                reminders: count(open),
+                waiting: count(waiting),
+                refused: report.refused.into_iter().map(|(_, why)| why).collect(),
+                paused: waits,
+            })
+        })
+    }
+
+    /// Pull incremental Reminders changes from iCloud and replay any pending local edits on top.
+    pub fn reminders_pull_only(&self) -> Result<RSync, EngineError> {
+        let apple = self.apple("reminders")?;
+        let lock = self.library_of(&apple)?;
+        runtime().block_on(async {
+            let pass = self
+                .pass(quince_sync::pass::REMINDERS, &apple, &lock, &PASS)
+                .await;
+            let paused =
+                crate::pass::settled(&pass, "Apple hasn't offered Reminders for this account.")?;
+            let l = lock.lock().await;
+            let lists = l
+                .reminder_lists()
+                .map_err(failed)?
+                .into_iter()
+                .filter(|x| x.enabled)
+                .count();
+            let open = l.reminder_counts(end_of_today()).map_err(failed)?.all;
+            let waiting = l.outbox_pending(shared::REMINDERS).map_err(failed)?.len();
+            Ok(RSync {
+                lists: count(lists),
+                reminders: count(open),
+                waiting: count(waiting),
+                refused: Vec::new(),
+                paused,
+            })
+        })
+    }
 }
 
 #[cfg(test)]

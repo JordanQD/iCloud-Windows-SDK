@@ -6,10 +6,12 @@ namespace Skykeep.Sdk;
 /// <summary>Owns one native account. Use one client per state directory and await disposal.</summary>
 public sealed class ICloudClient : IAsyncDisposable
 {
-    private readonly SemaphoreSlim gate = new(1);
+    private readonly SemaphoreSlim lifecycleGate = new(1);
+    private readonly SemaphoreSlim notesSyncGate = new(1);
+    private readonly SemaphoreSlim remindersSyncGate = new(1);
     private Account? nativeAccount;
-    private bool disposed;
-    private bool libraryOpen;
+    private volatile bool disposed;
+    private volatile bool libraryOpen;
 
     public ICloudClient(string? stateDirectory = null)
     {
@@ -20,6 +22,7 @@ public sealed class ICloudClient : IAsyncDisposable
         Notes = new NotesService(this);
         Reminders = new RemindersService(this);
         Sync = new SyncService(this);
+        Push = new PushService(this);
     }
 
     public string StateDirectory { get; }
@@ -27,20 +30,54 @@ public sealed class ICloudClient : IAsyncDisposable
     public NotesService Notes { get; }
     public RemindersService Reminders { get; }
     public SyncService Sync { get; }
+    public PushService Push { get; }
 
-    internal Task InitializeAsync() => RunAsync(() =>
+    internal Task InitializeAsync() => RunLifecycleAsync(() =>
     {
         SkykeepSdk.Start();
         nativeAccount ??= new Account(StateDirectory);
         return true;
     });
 
-    internal async Task<T> RunAsync<T>(Func<T> action, bool hideEngineReason = false)
+    internal async Task<T> RunLifecycleAsync<T>(Func<T> action, bool hideEngineReason = false)
     {
+        await lifecycleGate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            ObjectDisposedException.ThrowIf(disposed, this);
+            return await ExecuteNativeAsync(action, hideEngineReason).ConfigureAwait(false);
+        }
+        finally
+        {
+            lifecycleGate.Release();
+        }
+    }
+
+    internal Task<T> RunAsync<T>(Func<T> action, bool hideEngineReason = false)
+    {
+        ObjectDisposedException.ThrowIf(disposed, this);
+        return ExecuteNativeAsync(action, hideEngineReason);
+    }
+
+    internal async Task<T> RunSyncAsync<T>(bool notes, Func<T> action, bool hideEngineReason = false)
+    {
+        SemaphoreSlim gate = notes ? notesSyncGate : remindersSyncGate;
         await gate.WaitAsync().ConfigureAwait(false);
         try
         {
             ObjectDisposedException.ThrowIf(disposed, this);
+            return await ExecuteNativeAsync(action, hideEngineReason).ConfigureAwait(false);
+        }
+        finally
+        {
+            gate.Release();
+        }
+    }
+
+    private static async Task<T> ExecuteNativeAsync<T>(Func<T> action, bool hideEngineReason)
+    {
+        try
+        {
             return await Task.Run(action).ConfigureAwait(false);
         }
         catch (EngineException.Failed error)
@@ -52,10 +89,6 @@ public sealed class ICloudClient : IAsyncDisposable
         catch (UniffiException)
         {
             throw new SkykeepException("Skykeep 原生接口调用失败。请检查 DLL 与 Bindings 是否配套。");
-        }
-        finally
-        {
-            gate.Release();
         }
     }
 
@@ -73,8 +106,12 @@ public sealed class ICloudClient : IAsyncDisposable
     };
 
     internal Task<T> WithAccountAsync<T>(Func<Account, T> action, bool hideEngineReason = false) =>
-        RunAsync(() => action(GetAccount()), hideEngineReason);
+        RunLifecycleAsync(() => action(GetAccount()), hideEngineReason);
 
+    /// <summary>
+    /// Runs a local or read-only engine call without blocking behind long-running sync passes.
+    /// Rust's native Account synchronizes its own short-lived SQLite and session mutexes.
+    /// </summary>
     internal Task<T> ReadAsync<T>(Func<Account, T> action) =>
         RunAsync(() => action(GetLibraryAccount()));
 
@@ -107,18 +144,23 @@ public sealed class ICloudClient : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        await gate.WaitAsync().ConfigureAwait(false);
+        await lifecycleGate.WaitAsync().ConfigureAwait(false);
+        await notesSyncGate.WaitAsync().ConfigureAwait(false);
+        await remindersSyncGate.WaitAsync().ConfigureAwait(false);
         try
         {
             if (disposed)
                 return;
             disposed = true;
+            libraryOpen = false;
             await Task.Run(() => nativeAccount?.Dispose()).ConfigureAwait(false);
             nativeAccount = null;
         }
         finally
         {
-            gate.Release();
+            remindersSyncGate.Release();
+            notesSyncGate.Release();
+            lifecycleGate.Release();
         }
     }
 }
