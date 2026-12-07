@@ -19,9 +19,16 @@ public sealed record PendingChange(long Id, string Service, string RecordId, str
     string What, long Attempts);
 public sealed record PushNotification(PushEventKind Kind, string? Service = null, string? Reason = null);
 
-public sealed record NoteFolder(string Id, string Title, string? ParentId, uint Count, bool Trash);
+public sealed record NoteFolder(string Id, string Title, string? ParentId, uint Count, bool Trash)
+{
+    public string? SharedBy { get; init; }
+}
 public sealed record NoteSummary(string Id, string? FolderId, string Title, string? Snippet,
-    long? ModifiedUnixSeconds, bool Pinned, bool Locked);
+    long? ModifiedUnixSeconds, bool Pinned, bool Locked)
+{
+    public long? CreatedUnixSeconds { get; init; }
+    public string? SharedBy { get; init; }
+}
 public sealed record NoteSpan(uint StartUtf16, uint LengthUtf16, uint? Style, uint Indent, bool? Checked,
     bool Bold, bool Italic, bool Underline, bool Strike, string? Link, string? AttachmentId, bool Quote,
     uint? Emphasis)
@@ -30,9 +37,18 @@ public sealed record NoteSpan(uint StartUtf16, uint LengthUtf16, uint? Style, ui
     public uint? ListStart { get; init; }
 }
 public sealed record NoteDocument(string Id, string? FolderId, string Title, string Text,
-    IReadOnlyList<NoteSpan> Spans, bool Pinned, bool Locked, bool SdkEditable, long? ModifiedUnixSeconds);
+    IReadOnlyList<NoteSpan> Spans, bool Pinned, bool Locked, bool SdkEditable, long? ModifiedUnixSeconds)
+{
+    public long? CreatedUnixSeconds { get; init; }
+    public string? SharedBy { get; init; }
+}
 public sealed record NoteAttachment(string Id, string Kind, string Name, string Uti, long? Size,
-    bool HasPreview, string? Title);
+    bool HasPreview, string? Title)
+{
+    public string? Url { get; init; }
+    public long? Width { get; init; }
+    public long? Height { get; init; }
+}
 
 public sealed record ReminderList(string Id, string Title, string? Colour, uint Open)
 {
@@ -50,6 +66,7 @@ public sealed record ReminderItem(string Id, string ListId, string Title, string
     public long? RecurInterval { get; init; }
     public string? TimeZone { get; init; }
     public string? SectionId { get; init; }
+    public long? CreatedUnixSeconds { get; init; }
 }
 public sealed record ReminderCounts(uint Today, uint Scheduled, uint Flagged, uint All, uint Completed);
 

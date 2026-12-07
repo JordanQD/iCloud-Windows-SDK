@@ -26,6 +26,8 @@ public sealed record ReminderMarks(string Id, IReadOnlyList<long> DaysOfWeek, bo
 public sealed record ReminderCreateOptions(string ListId, string Title, long? DueUnixSeconds = null,
     bool AllDay = false, bool Flagged = false, long? Priority = null, string? Notes = null,
     string? ParentId = null);
+public sealed record ReminderDueAlarm(string Key, string ReminderId, string ListId, string Title,
+    string? Notes, string? ListTitle, long FiresAtUnixSeconds);
 
 public sealed partial class RemindersService
 {
@@ -233,6 +235,67 @@ public sealed partial class RemindersService
         if (sectionId is not null)
             ArgumentException.ThrowIfNullOrWhiteSpace(sectionId);
         return client.WriteAsync(account => account.ReminderSectionMove(listId, id, sectionId));
+    }
+
+    /// <summary>Updates a list's Sort By order locally and queues write-back to iCloud.</summary>
+    public Task SetListSortingAsync(string listId, string sorting)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(listId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(sorting);
+        return client.WriteAsync(account => account.ReminderListSetSorting(listId, sorting));
+    }
+
+    /// <summary>Counts completed reminders in a list (uncapped), optionally completed before <paramref name="beforeUnixSeconds"/>.</summary>
+    public Task<uint> CountCompletedAsync(string listId, long? beforeUnixSeconds = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(listId);
+        return client.ReadAsync(account => account.ReminderCountCompleted(listId, beforeUnixSeconds));
+    }
+
+    /// <summary>Atomically clears completed reminders in a list (uncapped) and queues deletions for iCloud.</summary>
+    public Task<uint> ClearCompletedAsync(string listId, long? beforeUnixSeconds = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(listId);
+        return client.WriteAsync(account => account.ReminderClearCompleted(listId, beforeUnixSeconds));
+    }
+
+    /// <summary>Queues deletion of a reminder (and its subtasks) and returns an undo token for <see cref="RestoreDeletedReminderAsync"/>.</summary>
+    public Task<string> DeleteReminderWithUndoAsync(string id)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return client.WriteAsync(account => account.ReminderDeleteWithUndo(id));
+    }
+
+    /// <summary>Restores a previously deleted reminder (and its subtasks) using an undo token.</summary>
+    public Task RestoreDeletedReminderAsync(string undoToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(undoToken);
+        return client.WriteAsync(account => account.ReminderRestoreDeleted(undoToken));
+    }
+
+    /// <summary>Returns local alarms due at or before <paramref name="nowUnixSeconds"/>.</summary>
+    public Task<IReadOnlyList<ReminderDueAlarm>> GetDueAlarmsAsync(long nowUnixSeconds) =>
+        client.ReadAsync<IReadOnlyList<ReminderDueAlarm>>(account => Array.AsReadOnly(Array.ConvertAll(
+            account.ReminderDueAlarms(nowUnixSeconds),
+            alarm => new ReminderDueAlarm(alarm.Key, alarm.ReminderGuid, alarm.ListGuid, alarm.Title,
+                alarm.Notes, alarm.ListTitle, alarm.FiresAt))));
+
+    /// <summary>Returns the next local alarm fire timestamp strictly after <paramref name="nowUnixSeconds"/>.</summary>
+    public Task<long?> GetNextAlarmAfterAsync(long nowUnixSeconds) =>
+        client.ReadAsync(account => account.ReminderNextAlarmAfter(nowUnixSeconds));
+
+    /// <summary>Records that an alarm has fired so it will not ring again for the same fire moment.</summary>
+    public Task MarkAlarmFiredAsync(string key, long firesAtUnixSeconds, long nowUnixSeconds)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        return client.WriteAsync(account => account.ReminderMarkAlarmFired(key, firesAtUnixSeconds, nowUnixSeconds));
+    }
+
+    /// <summary>Snoozes a reminder locally until <paramref name="untilUnixSeconds"/>.</summary>
+    public Task SnoozeReminderAsync(string id, long untilUnixSeconds)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return client.WriteAsync(account => account.ReminderSnooze(id, untilUnixSeconds));
     }
 
     private static ReminderSection MapSection(RSection section) =>

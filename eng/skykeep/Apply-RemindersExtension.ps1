@@ -48,6 +48,7 @@ $reminders = Replace-Once $reminders @'
     pub recur_interval: Option<i64>,
     pub timezone: Option<String>,
     pub section_guid: Option<String>,
+    pub created_at: Option<i64>,
 }
 '@
 
@@ -74,6 +75,7 @@ $reminders = Replace-Once $reminders @'
         recur_interval: r.recur_interval,
         timezone: r.timezone,
         section_guid: r.section_guid,
+        created_at: r.created_at,
     }
 '@
 

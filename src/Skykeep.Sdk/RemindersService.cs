@@ -174,6 +174,7 @@ public sealed partial class RemindersService
             RecurInterval = item.RecurInterval,
             TimeZone = item.Timezone,
             SectionId = item.SectionGuid,
+            CreatedUnixSeconds = item.CreatedAt,
         };
 #else
         new(item.Guid, item.ListGuid, item.Title, item.Notes, item.DueAt, item.AllDay, item.Flagged,

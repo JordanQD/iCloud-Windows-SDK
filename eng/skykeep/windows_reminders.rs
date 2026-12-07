@@ -1,8 +1,9 @@
+use quince_core::alarms::DueAlarm;
 use quince_core::reminders::{
     EarlyAlert, MessagingPerson, PlaceAlarm, ReminderDetail, ReminderGroup, ReminderSection,
     ReminderSmartList, RepeatRule, TagCount,
 };
-use quince_icloud::reminders::{details, more, ReminderEdit, Repeat};
+use quince_icloud::reminders::{details, is_list_sorting, more, ReminderEdit, Repeat};
 
 #[derive(uniffi::Record)]
 pub struct RGroup {
@@ -132,6 +133,17 @@ pub struct RCreateOptions {
     pub parent_guid: Option<String>,
 }
 
+#[derive(uniffi::Record, Debug, Clone, PartialEq, Eq)]
+pub struct RDueAlarm {
+    pub key: String,
+    pub reminder_guid: String,
+    pub list_guid: String,
+    pub title: String,
+    pub notes: Option<String>,
+    pub list_title: Option<String>,
+    pub fires_at: i64,
+}
+
 fn reminders_input(message: &str) -> quince_core::Error {
     quince_core::Error::Io(std::io::Error::new(std::io::ErrorKind::InvalidInput, message))
 }
@@ -214,6 +226,18 @@ fn map_messaging_person(m: MessagingPerson) -> RMessagingPerson {
     RMessagingPerson {
         name: m.name,
         handles: m.handles,
+    }
+}
+
+fn map_due_alarm(a: DueAlarm) -> RDueAlarm {
+    RDueAlarm {
+        key: a.key,
+        reminder_guid: a.reminder_guid,
+        list_guid: a.list_guid,
+        title: a.title,
+        notes: a.notes,
+        list_title: a.list_title,
+        fires_at: a.fires_at,
     }
 }
 
@@ -732,6 +756,80 @@ impl Account {
             })
         })
     }
+
+    /// Persist a reminder list's Sort By order locally and queue write-back to iCloud.
+    pub fn reminder_list_set_sorting(
+        &self,
+        list_guid: String,
+        sorting: String,
+    ) -> Result<(), EngineError> {
+        let cleaned = sorting.trim();
+        if !is_list_sorting(cleaned) {
+            return Err(failed(format!(
+                "\"{cleaned}\" is not a supported iCloud Reminders sort order."
+            )));
+        }
+        self.with_library(|l| shared::record_list_sort(l, &list_guid, cleaned))
+    }
+
+    /// Count completed reminders in a list (uncapped), optionally completed before `before` (Unix seconds).
+    pub fn reminder_count_completed(
+        &self,
+        list_guid: String,
+        before: Option<i64>,
+    ) -> Result<u32, EngineError> {
+        self.with_library(|l| Ok(count(l.completed_in(&list_guid, before)?.len())))
+    }
+
+    /// Atomically clear completed reminders in a list (uncapped) and queue deletions for iCloud.
+    pub fn reminder_clear_completed(
+        &self,
+        list_guid: String,
+        before: Option<i64>,
+    ) -> Result<u32, EngineError> {
+        self.with_library(|l| Ok(count(shared::record_clear_completed(l, &list_guid, before)?)))
+    }
+
+    /// Queue deletion of a reminder (and its subtasks) and return a JSON undo token for restore.
+    pub fn reminder_delete_with_undo(&self, guid: String) -> Result<String, EngineError> {
+        let deleted = self.with_library(|l| {
+            let stored = Self::stored(l, &guid)?;
+            shared::record_reminder_delete_kept(l, &stored)
+        })?;
+        serde_json::to_string(&deleted).map_err(failed)
+    }
+
+    /// Restore a previously deleted reminder (and its subtasks) using the token returned by `reminder_delete_with_undo`.
+    pub fn reminder_restore_deleted(&self, undo_token: String) -> Result<(), EngineError> {
+        let deleted: shared::Delete = serde_json::from_str(&undo_token)
+            .map_err(|_| failed("Invalid reminder undo token."))?;
+        self.with_library(|l| shared::record_reminder_restore(l, &deleted))
+    }
+
+    /// Local alarms due at or before `at` (Unix seconds), including repeating, early, snoozed, and all-day 9:00 AM alerts.
+    pub fn reminder_due_alarms(&self, at: i64) -> Result<Vec<RDueAlarm>, EngineError> {
+        self.with_library(|l| Ok(l.due_alarms(at)?.into_iter().map(map_due_alarm).collect()))
+    }
+
+    /// Next alarm fire timestamp strictly after `at` (Unix seconds), for single-timer wake scheduling.
+    pub fn reminder_next_alarm_after(&self, at: i64) -> Result<Option<i64>, EngineError> {
+        self.with_library(|l| l.next_alarm_after(at))
+    }
+
+    /// Record that an alarm has fired so it will not ring again for the same fire moment.
+    pub fn reminder_mark_alarm_fired(
+        &self,
+        key: String,
+        fires_at: i64,
+        at: i64,
+    ) -> Result<(), EngineError> {
+        self.with_library(|l| l.mark_alarm_fired(&key, fires_at, at))
+    }
+
+    /// Snooze a reminder locally until `until` (Unix seconds).
+    pub fn reminder_snooze(&self, guid: String, until: i64) -> Result<(), EngineError> {
+        self.with_library(|l| l.snooze_reminder(&guid, until))
+    }
 }
 
 #[cfg(test)]
@@ -908,5 +1006,71 @@ mod windows_reminders_tests {
         )
         .unwrap();
         assert_eq!(lib.reminder(&item_id).unwrap().unwrap().parent_guid, None);
+    }
+
+    #[test]
+    fn list_sort_clear_completed_delete_undo_and_alarms_work_offline() {
+        let mut lib = sample_library();
+        shared::record_list_sort(&mut lib, "List/A", "displayDate_asc").unwrap();
+        let list_a = lib
+            .reminder_lists()
+            .unwrap()
+            .into_iter()
+            .find(|l| l.guid == "List/A")
+            .unwrap();
+        assert_eq!(list_a.sorting.as_deref(), Some("displayDate_asc"));
+        assert!(is_list_sorting("displayDate_asc"));
+        assert!(!is_list_sorting("dueDate_asc"));
+
+        let r1 = create_reminder_with_options_in_library(
+            &mut lib,
+            RCreateOptions {
+                list_guid: "List/A".into(),
+                title: "Call dentist".into(),
+                due_at: Some(2_000_000),
+                all_day: false,
+                flagged: false,
+                priority: None,
+                notes: None,
+                parent_guid: None,
+            },
+        )
+        .unwrap();
+        let stored_r1 = lib.reminder(&r1).unwrap().unwrap();
+        let deleted = shared::record_reminder_delete_kept(&mut lib, &stored_r1).unwrap();
+        assert!(lib.reminder(&r1).unwrap().is_none());
+        let token = serde_json::to_string(&deleted).unwrap();
+        let parsed: shared::Delete = serde_json::from_str(&token).unwrap();
+        shared::record_reminder_restore(&mut lib, &parsed).unwrap();
+        assert!(lib.reminder(&r1).unwrap().is_some());
+
+        lib.set_reminder_completed(&r1, Some(1_000)).unwrap();
+        assert_eq!(lib.completed_in("List/A", None).unwrap().len(), 1);
+        let cleared = shared::record_clear_completed(&mut lib, "List/A", None).unwrap();
+        assert_eq!(cleared, 1);
+        assert!(lib.completed_in("List/A", None).unwrap().is_empty());
+
+        let r2 = create_reminder_with_options_in_library(
+            &mut lib,
+            RCreateOptions {
+                list_guid: "List/A".into(),
+                title: "Take medicine".into(),
+                due_at: Some(5_000),
+                all_day: false,
+                flagged: false,
+                priority: None,
+                notes: None,
+                parent_guid: None,
+            },
+        )
+        .unwrap();
+        lib.snooze_reminder(&r2, 5_600).unwrap();
+        assert_eq!(lib.next_alarm_after(5_000).unwrap(), Some(5_600));
+        let due = lib.due_alarms(5_600).unwrap();
+        assert_eq!(due.len(), 1);
+        assert_eq!(due[0].reminder_guid, r2);
+        lib.mark_alarm_fired(&due[0].key, due[0].fires_at, 5_600)
+            .unwrap();
+        assert!(lib.due_alarms(5_600).unwrap().is_empty());
     }
 }
