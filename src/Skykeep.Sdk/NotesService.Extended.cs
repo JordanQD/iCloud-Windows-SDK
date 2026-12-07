@@ -161,7 +161,11 @@ public sealed partial class NotesService
         ArgumentException.ThrowIfNullOrWhiteSpace(destinationPath);
         string src = Path.GetFullPath(sourcePath);
         string dst = Path.GetFullPath(destinationPath);
-        return client.ReadAsync(account => account.NoteRenderDrawingInk(src, dst, darkMode));
+        return client.ReadAsync(account =>
+        {
+            account.NoteRenderDrawingInk(src, dst, darkMode);
+            return true;
+        });
     }
 
     private Task<NoteTable> WriteTableAsync(string id, NTableChange change)

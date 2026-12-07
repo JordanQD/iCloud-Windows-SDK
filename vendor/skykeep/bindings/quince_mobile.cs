@@ -1046,6 +1046,126 @@ static class _UniFFILib {
     
     
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     static _UniFFILib() {
         _UniFFILib.uniffiCheckContractApiVersion();
@@ -1535,6 +1655,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_note_add_file(ulong @ptr,RustBuffer @guid,RustBuffer @path,RustBuffer @base,uint @at,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      RustBuffer uniffi_quince_mobile_fn_method_account_note_attachment(ulong @ptr,RustBuffer @id,ref UniffiRustCallStatus _uniffi_out_err
     );
 
@@ -1568,6 +1699,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     void uniffi_quince_mobile_fn_method_account_note_check_in_icloud(ulong @ptr,RustBuffer @guid,uint @start,sbyte @checked,RustBuffer @expectedLine,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      RustBuffer uniffi_quince_mobile_fn_method_account_note_create(ulong @ptr,RustBuffer @folderGuid,RustBuffer @text,ref UniffiRustCallStatus _uniffi_out_err
     );
 
@@ -1579,7 +1721,51 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_note_create_formatted(ulong @ptr,RustBuffer @folder,RustBuffer @text,RustBuffer @formatting,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_note_create_subfolder(ulong @ptr,RustBuffer @parent,RustBuffer @title,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      void uniffi_quince_mobile_fn_method_account_note_delete(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_note_export_markdown(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_note_first_pictures(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -1645,7 +1831,62 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_note_open_locked(ulong @ptr,RustBuffer @guid,RustBuffer @password,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_note_password_hint(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      void uniffi_quince_mobile_fn_method_account_note_pin(ulong @ptr,RustBuffer @guid,sbyte @pinned,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     sbyte uniffi_quince_mobile_fn_method_account_note_refresh_from_icloud(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_note_remove_attachment(ulong @ptr,RustBuffer @guid,RustBuffer @id,RustBuffer @expectedText,RustBuffer @expectedSpans,RustBuffer @expectedModified,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_note_render_drawing_ink(ulong @ptr,RustBuffer @sourcePath,RustBuffer @destPath,sbyte @dark,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -1667,7 +1908,73 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     void uniffi_quince_mobile_fn_method_account_note_save_formatted(ulong @ptr,RustBuffer @guid,RustBuffer @expectedText,RustBuffer @expectedSpans,RustBuffer @expectedModified,RustBuffer @text,RustBuffer @formatting,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_note_table_cells(ulong @ptr,RustBuffer @id,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_note_table_write(ulong @ptr,RustBuffer @id,RustBuffer @change,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      RustBuffer uniffi_quince_mobile_fn_method_account_notes(ulong @ptr,RustBuffer @folderGuid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_notes_drain_outbox(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_notes_pull_only(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_notes_reconcile(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -1700,7 +2007,51 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_account_info(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ulong uniffi_quince_mobile_fn_method_account_open_push_watcher(ulong @ptr,RustBuffer @containers,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      void uniffi_quince_mobile_fn_method_account_outbox_discard(ulong @ptr,long @id,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     uint uniffi_quince_mobile_fn_method_account_outbox_pending_count(ulong @ptr,RustBuffer @service,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_outbox_pending_items(ulong @ptr,RustBuffer @service,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -1909,6 +2260,28 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     uint uniffi_quince_mobile_fn_method_account_reminder_clear_completed(ulong @ptr,RustBuffer @listGuid,RustBuffer @before,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     uint uniffi_quince_mobile_fn_method_account_reminder_count_completed(ulong @ptr,RustBuffer @listGuid,RustBuffer @before,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      RustBuffer uniffi_quince_mobile_fn_method_account_reminder_counts(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
     );
 
@@ -1931,6 +2304,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_create_with_options(ulong @ptr,RustBuffer @options,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      void uniffi_quince_mobile_fn_method_account_reminder_delete(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
     );
 
@@ -1942,7 +2326,84 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_delete_with_undo(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_detail(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     sbyte uniffi_quince_mobile_fn_method_account_reminder_download_attachment(ulong @ptr,RustBuffer @attachmentId,RustBuffer @destination,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_due_alarms(ulong @ptr,long @at,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_early_alert_set(ulong @ptr,RustBuffer @guid,RustBuffer @count,RustBuffer @unit,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      void uniffi_quince_mobile_fn_method_account_reminder_edit(ulong @ptr,RustBuffer @guid,RustBuffer @edit,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_extras(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_groups(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -1997,7 +2458,194 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     void uniffi_quince_mobile_fn_method_account_reminder_list_set_sorting(ulong @ptr,RustBuffer @listGuid,RustBuffer @sorting,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      RustBuffer uniffi_quince_mobile_fn_method_account_reminder_lists(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_mark_alarm_fired(ulong @ptr,RustBuffer @key,long @firesAt,long @at,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_marks(ulong @ptr,RustBuffer @guids,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_more(ulong @ptr,RustBuffer @guid,sbyte @fetchUrgent,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_next_alarm_after(ulong @ptr,long @at,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_reorder(ulong @ptr,RustBuffer @listGuid,RustBuffer @guid,RustBuffer @before,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_restore_deleted(ulong @ptr,RustBuffer @undoToken,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_section_create(ulong @ptr,RustBuffer @listGuid,RustBuffer @title,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_section_move(ulong @ptr,RustBuffer @listGuid,RustBuffer @guid,RustBuffer @section,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_section_rename(ulong @ptr,RustBuffer @guid,RustBuffer @title,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_sections(ulong @ptr,RustBuffer @listGuid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_set_repeat(ulong @ptr,RustBuffer @guid,RustBuffer @frequency,RustBuffer @interval,RustBuffer @endAt,RustBuffer @daysOfWeek,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_smart_lists(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_snooze(ulong @ptr,RustBuffer @guid,long @until,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_tag_add(ulong @ptr,RustBuffer @guid,RustBuffer @name,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_tag_remove(ulong @ptr,RustBuffer @guid,RustBuffer @name,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminder_tags(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -2019,7 +2667,29 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     void uniffi_quince_mobile_fn_method_account_reminder_url_set(ulong @ptr,RustBuffer @guid,RustBuffer @url,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      RustBuffer uniffi_quince_mobile_fn_method_account_reminders(ulong @ptr,RustBuffer @view,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminders_drain_outbox(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -2041,7 +2711,62 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminders_ending(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminders_in_smart_list(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminders_pull_only(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminders_search(ulong @ptr,RustBuffer @query,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      RustBuffer uniffi_quince_mobile_fn_method_account_reminders_sync(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_reminders_tagged(ulong @ptr,RustBuffer @name,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -2163,6 +2888,72 @@ static class _UniFFILib {
     public static extern
 #endif
      ulong uniffi_quince_mobile_fn_method_drivereader_size(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ulong uniffi_quince_mobile_fn_clone_pushwatcher(ulong @handle,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_free_pushwatcher(ulong @handle,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_pushwatcher_next_event(ulong @ptr,uint @timeoutMs,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_pushwatcher_set_presence(ulong @ptr,RustBuffer @presence,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_pushwatcher_stop(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_pushwatcher_wake(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -3273,6 +4064,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_add_file(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_note_attachment(
     );
 
@@ -3306,6 +4108,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_check_in_icloud(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_note_create(
     );
 
@@ -3317,7 +4130,51 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_create_formatted(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_create_subfolder(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_note_delete(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_export_markdown(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_first_pictures(
     );
 
     #if NET8_0_OR_GREATER
@@ -3383,7 +4240,62 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_open_locked(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_password_hint(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_note_pin(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_refresh_from_icloud(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_remove_attachment(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_render_drawing_ink(
     );
 
     #if NET8_0_OR_GREATER
@@ -3405,7 +4317,73 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_save_formatted(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_table_cells(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_table_write(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_notes(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_notes_drain_outbox(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_notes_pull_only(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_notes_reconcile(
     );
 
     #if NET8_0_OR_GREATER
@@ -3438,7 +4416,51 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_account_info(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_open_push_watcher(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_outbox_discard(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_outbox_pending_count(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_outbox_pending_items(
     );
 
     #if NET8_0_OR_GREATER
@@ -3647,6 +4669,28 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_clear_completed(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_count_completed(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_reminder_counts(
     );
 
@@ -3669,6 +4713,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_create_with_options(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_reminder_delete(
     );
 
@@ -3680,7 +4735,84 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_delete_with_undo(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_detail(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_download_attachment(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_due_alarms(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_early_alert_set(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_reminder_edit(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_extras(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_groups(
     );
 
     #if NET8_0_OR_GREATER
@@ -3735,7 +4867,194 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_list_set_sorting(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_reminder_lists(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_mark_alarm_fired(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_marks(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_more(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_next_alarm_after(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_reorder(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_restore_deleted(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_section_create(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_section_move(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_section_rename(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_sections(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_set_repeat(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_smart_lists(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_snooze(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_tag_add(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_tag_remove(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_tags(
     );
 
     #if NET8_0_OR_GREATER
@@ -3757,7 +5076,29 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_url_set(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_reminders(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminders_drain_outbox(
     );
 
     #if NET8_0_OR_GREATER
@@ -3779,7 +5120,62 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminders_ending(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminders_in_smart_list(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminders_pull_only(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminders_search(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_reminders_sync(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminders_tagged(
     );
 
     #if NET8_0_OR_GREATER
@@ -3846,6 +5242,50 @@ static class _UniFFILib {
     public static extern
 #endif
      ushort uniffi_quince_mobile_checksum_method_drivereader_size(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_pushwatcher_next_event(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_pushwatcher_set_presence(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_pushwatcher_stop(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_pushwatcher_wake(
     );
 
     #if NET8_0_OR_GREATER
@@ -4144,6 +5584,12 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_add_file();
+            if (checksum != 14918) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_add_file` checksum `14918`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_attachment();
             if (checksum != 16878) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_attachment` checksum `16878`, library returned `{checksum}`");
@@ -4162,15 +5608,45 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_check_in_icloud();
+            if (checksum != 55176) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_check_in_icloud` checksum `55176`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_create();
             if (checksum != 63418) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_create` checksum `63418`, library returned `{checksum}`");
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_create_formatted();
+            if (checksum != 24953) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_create_formatted` checksum `24953`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_create_subfolder();
+            if (checksum != 60073) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_create_subfolder` checksum `60073`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_delete();
             if (checksum != 33705) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_delete` checksum `33705`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_export_markdown();
+            if (checksum != 38706) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_export_markdown` checksum `38706`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_first_pictures();
+            if (checksum != 42918) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_first_pictures` checksum `42918`, library returned `{checksum}`");
             }
         }
         {
@@ -4204,9 +5680,39 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_open_locked();
+            if (checksum != 57734) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_open_locked` checksum `57734`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_password_hint();
+            if (checksum != 36918) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_password_hint` checksum `36918`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_pin();
             if (checksum != 38811) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_pin` checksum `38811`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_refresh_from_icloud();
+            if (checksum != 18665) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_refresh_from_icloud` checksum `18665`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_remove_attachment();
+            if (checksum != 9970) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_remove_attachment` checksum `9970`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_render_drawing_ink();
+            if (checksum != 59135) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_render_drawing_ink` checksum `59135`, library returned `{checksum}`");
             }
         }
         {
@@ -4216,9 +5722,45 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_save_formatted();
+            if (checksum != 3042) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_save_formatted` checksum `3042`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_table_cells();
+            if (checksum != 2664) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_table_cells` checksum `2664`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_table_write();
+            if (checksum != 27161) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_table_write` checksum `27161`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_notes();
             if (checksum != 61412) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_notes` checksum `61412`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_notes_drain_outbox();
+            if (checksum != 11014) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_notes_drain_outbox` checksum `11014`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_notes_pull_only();
+            if (checksum != 44233) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_notes_pull_only` checksum `44233`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_notes_reconcile();
+            if (checksum != 63361) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_notes_reconcile` checksum `63361`, library returned `{checksum}`");
             }
         }
         {
@@ -4234,9 +5776,33 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_account_info();
+            if (checksum != 31370) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_account_info` checksum `31370`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_open_push_watcher();
+            if (checksum != 53075) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_open_push_watcher` checksum `53075`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_outbox_discard();
             if (checksum != 11323) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_outbox_discard` checksum `11323`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_outbox_pending_count();
+            if (checksum != 8966) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_outbox_pending_count` checksum `8966`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_outbox_pending_items();
+            if (checksum != 17941) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_outbox_pending_items` checksum `17941`, library returned `{checksum}`");
             }
         }
         {
@@ -4348,6 +5914,18 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_clear_completed();
+            if (checksum != 40156) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_clear_completed` checksum `40156`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_count_completed();
+            if (checksum != 542) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_count_completed` checksum `542`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_counts();
             if (checksum != 18612) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_counts` checksum `18612`, library returned `{checksum}`");
@@ -4360,15 +5938,63 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_create_with_options();
+            if (checksum != 22646) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_create_with_options` checksum `22646`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_delete();
             if (checksum != 21408) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_delete` checksum `21408`, library returned `{checksum}`");
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_delete_with_undo();
+            if (checksum != 36649) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_delete_with_undo` checksum `36649`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_detail();
+            if (checksum != 7469) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_detail` checksum `7469`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_download_attachment();
+            if (checksum != 22469) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_download_attachment` checksum `22469`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_due_alarms();
+            if (checksum != 32364) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_due_alarms` checksum `32364`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_early_alert_set();
+            if (checksum != 58116) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_early_alert_set` checksum `58116`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_edit();
             if (checksum != 52664) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_edit` checksum `52664`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_extras();
+            if (checksum != 55050) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_extras` checksum `55050`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_groups();
+            if (checksum != 36572) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_groups` checksum `36572`, library returned `{checksum}`");
             }
         }
         {
@@ -4396,9 +6022,111 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_list_set_sorting();
+            if (checksum != 45875) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_list_set_sorting` checksum `45875`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_lists();
             if (checksum != 2950) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_lists` checksum `2950`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_mark_alarm_fired();
+            if (checksum != 65245) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_mark_alarm_fired` checksum `65245`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_marks();
+            if (checksum != 9579) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_marks` checksum `9579`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_more();
+            if (checksum != 28972) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_more` checksum `28972`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_next_alarm_after();
+            if (checksum != 58167) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_next_alarm_after` checksum `58167`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_reorder();
+            if (checksum != 27942) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_reorder` checksum `27942`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_restore_deleted();
+            if (checksum != 53831) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_restore_deleted` checksum `53831`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_section_create();
+            if (checksum != 23872) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_section_create` checksum `23872`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_section_move();
+            if (checksum != 16599) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_section_move` checksum `16599`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_section_rename();
+            if (checksum != 32005) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_section_rename` checksum `32005`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_sections();
+            if (checksum != 33946) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_sections` checksum `33946`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_set_repeat();
+            if (checksum != 34127) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_set_repeat` checksum `34127`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_smart_lists();
+            if (checksum != 17818) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_smart_lists` checksum `17818`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_snooze();
+            if (checksum != 13167) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_snooze` checksum `13167`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_tag_add();
+            if (checksum != 34850) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_tag_add` checksum `34850`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_tag_remove();
+            if (checksum != 21875) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_tag_remove` checksum `21875`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_tags();
+            if (checksum != 61871) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_tags` checksum `61871`, library returned `{checksum}`");
             }
         }
         {
@@ -4408,9 +6136,21 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_url_set();
+            if (checksum != 38562) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_url_set` checksum `38562`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminders();
             if (checksum != 9943) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminders` checksum `9943`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminders_drain_outbox();
+            if (checksum != 43598) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminders_drain_outbox` checksum `43598`, library returned `{checksum}`");
             }
         }
         {
@@ -4420,9 +6160,39 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminders_ending();
+            if (checksum != 630) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminders_ending` checksum `630`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminders_in_smart_list();
+            if (checksum != 57970) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminders_in_smart_list` checksum `57970`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminders_pull_only();
+            if (checksum != 22620) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminders_pull_only` checksum `22620`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminders_search();
+            if (checksum != 25676) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminders_search` checksum `25676`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminders_sync();
             if (checksum != 11) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminders_sync` checksum `11`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminders_tagged();
+            if (checksum != 36582) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminders_tagged` checksum `36582`, library returned `{checksum}`");
             }
         }
         {
@@ -4459,6 +6229,30 @@ static class _UniFFILib {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_drivereader_size();
             if (checksum != 30781) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_drivereader_size` checksum `30781`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_pushwatcher_next_event();
+            if (checksum != 57232) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_pushwatcher_next_event` checksum `57232`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_pushwatcher_set_presence();
+            if (checksum != 63017) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_pushwatcher_set_presence` checksum `63017`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_pushwatcher_stop();
+            if (checksum != 20161) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_pushwatcher_stop` checksum `20161`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_pushwatcher_wake();
+            if (checksum != 2053) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_pushwatcher_wake` checksum `2053`, library returned `{checksum}`");
             }
         }
         {
@@ -4904,6 +6698,11 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     NDoc Note(string @guid);
     /// <summary>
+    /// Upload a file and insert its reference into an existing iCloud note, updating local SQLite immediately.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    NAddedAttachment NoteAddFile(string @guid, string @path, string @base, uint @at);
+    /// <summary>
     /// What the attachment `id` in a note is. Kept in the library once known: an attachment
     /// never changes under its id, so a note opens on its pictures and cards at once, offline
     /// too, as the desktop's do.
@@ -4922,15 +6721,37 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     void NoteCheck(string @guid, uint @at, bool @checked);
     /// <summary>
+    /// Change one checklist paragraph, using the same cloud command as the desktop client.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void NoteCheckInIcloud(string @guid, uint @start, bool @checked, string @expectedLine);
+    /// <summary>
     /// A new note in `folder_guid` (Apple's own Notes folder when none): shown at once.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     string NoteCreate(string? @folderGuid, string @text);
     /// <summary>
+    /// Queue note creation and its initial formatting as one local transaction.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    string NoteCreateFormatted(string? @folder, string @text, NSpan[] @formatting);
+    /// <exception cref="EngineException"></exception>
+    void NoteCreateSubfolder(string @parent, string @title);
+    /// <summary>
     /// Deleted: to Recently Deleted, or from there for good, as Notes does it.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     void NoteDelete(string @guid);
+    /// <summary>
+    /// Export a cached note as Markdown. The result is a display/export representation.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    string NoteExportMarkdown(string @guid);
+    /// <summary>
+    /// Batch-indexed first picture/drawing/document-preview attachment ID for every note that has one.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    NFirstPicture[] NoteFirstPictures();
     /// <summary>
     /// A new folder at the top of Notes, made at Apple and read back, as the desktop makes one.
     /// </summary>
@@ -4958,10 +6779,32 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     void NoteMove(string @guid, string? @folderGuid);
     /// <summary>
+    /// Decrypted content is returned to the caller without updating the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    NOpenedNote NoteOpenLocked(string @guid, string @password);
+    /// <exception cref="EngineException"></exception>
+    string? NotePasswordHint(string @guid);
+    /// <summary>
     /// Pinned or unpinned.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     void NotePin(string @guid, bool @pinned);
+    /// <summary>
+    /// Re-read one note without waiting for it to occur in the Notes change feed.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    bool NoteRefreshFromIcloud(string @guid);
+    /// <summary>
+    /// Remove a single attachment reference using the same durable queue as formatted edits.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void NoteRemoveAttachment(string @guid, string @id, string @expectedText, NSpan[] @expectedSpans, long? @expectedModified);
+    /// <summary>
+    /// Render a downloaded Apple Notes drawing PNG into transparent light- or dark-theme ink PNG.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void NoteRenderDrawingInk(string @sourcePath, string @destPath, bool @dark);
     /// <summary>
     /// The note's text as edited here: shown at once, sent behind. Its formatting is carried
     /// over from what the text was, so every heading, checklist and link stays where it was.
@@ -4969,11 +6812,42 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     void NoteSave(string @guid, string @text);
     /// <summary>
+    /// Save a formatted document using the current cached document as the merge base.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void NoteSaveFormatted(string @guid, string @expectedText, NSpan[] @expectedSpans, long? @expectedModified, string @text, NSpan[] @formatting);
+    /// <summary>
+    /// Returns cached table cells or retrieves, caches raw Apple payload, and decodes the table record.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    string[][]? NoteTableCells(string @id);
+    /// <summary>
+    /// Writes an existing table directly to iCloud, caches Apple's raw payload, and returns the resulting cells.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    string[][] NoteTableWrite(string @id, NTableChange @change);
+    /// <summary>
     /// The notes in a folder, or in all but Recently Deleted (`None`): pinned first, then the
     /// most recently changed, as Notes lists them.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     NItem[] Notes(string? @folderGuid);
+    /// <summary>
+    /// Upload queued local Notes changes to iCloud without running a full cloud pull.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    NSync NotesDrainOutbox();
+    /// <summary>
+    /// Pull incremental Notes changes from iCloud and replay any pending local edits on top.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    NSync NotesPullOnly();
+    /// <summary>
+    /// Upload pending Notes edits and run a full zone reconciliation against iCloud so any
+    /// missed deletions (including locked note tombstones) are pruned immediately.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    NSync NotesReconcile();
     /// <summary>
     /// The changes made here sent to Apple, oldest first, then Apple's Notes read and laid
     /// under whatever is still on its way, as the desktop does it.
@@ -4986,10 +6860,29 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     NItem[] SearchNotes(string @query);
     /// <summary>
+    /// Signed-in account metadata and standing from the current iCloud session.
+    /// </summary>
+    RAccountInfo AccountInfo();
+    /// <summary>
+    /// Start a real-time CloudKit Web Push + lightweight fallback polling watcher for the requested containers.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    PushWatcher OpenPushWatcher(string[] @containers);
+    /// <summary>
     /// A refused change let go of: Apple's version stands, and comes back on the next sync.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     void OutboxDiscard(long @id);
+    /// <summary>
+    /// Count of pending local outbox changes for one service (`"notes"` / `"reminders"`), or all when `None`.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    uint OutboxPendingCount(string? @service);
+    /// <summary>
+    /// Detailed pending local outbox changes for one service or all services, oldest first.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RPendingChange[] OutboxPendingItems(string? @service);
     /// <summary>
     /// Every change Apple turned down, oldest first.
     /// </summary>
@@ -5100,6 +6993,16 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     PSync PhotosSync();
     /// <summary>
+    /// Atomically clear completed reminders in a list (uncapped) and queue deletions for iCloud.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    uint ReminderClearCompleted(string @listGuid, long? @before);
+    /// <summary>
+    /// Count completed reminders in a list (uncapped), optionally completed before `before` (Unix seconds).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    uint ReminderCountCompleted(string @listGuid, long? @before);
+    /// <summary>
     /// How many are in Today, Scheduled, Flagged, All and Completed.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -5110,15 +7013,55 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     string ReminderCreate(string @listGuid, string @title, long? @dueAt, bool @allDay);
     /// <summary>
+    /// Create a reminder with optional flag, priority, notes, and parent subtask atomically.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    string ReminderCreateWithOptions(RCreateOptions @options);
+    /// <summary>
     /// Deleted here, with its subtasks.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     void ReminderDelete(string @guid);
     /// <summary>
+    /// Queue deletion of a reminder (and its subtasks) and return a JSON undo token for restore.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    string ReminderDeleteWithUndo(string @guid);
+    /// <summary>
+    /// One reminder's tags, link, early alerts, and image attachment IDs.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RDetail ReminderDetail(string @guid);
+    /// <summary>
+    /// Download a reminder image attachment from iCloud to a local destination path.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    bool ReminderDownloadAttachment(string @attachmentId, string @destination);
+    /// <summary>
+    /// Local alarms due at or before `at` (Unix seconds), including repeating, early, snoozed, and all-day 9:00 AM alerts.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RDueAlarm[] ReminderDueAlarms(long @at);
+    /// <summary>
+    /// Set or clear a reminder's early alert (unit: 0 min, 1 hr, 2 days, 3 weeks, 4 months).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderEarlyAlertSet(string @guid, long? @count, long? @unit);
+    /// <summary>
     /// A reminder changed here: shown at once, sent behind.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     void ReminderEdit(string @guid, REdit @edit);
+    /// <summary>
+    /// Tags per open reminder and item counts for custom smart lists in a single read.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RExtras ReminderExtras();
+    /// <summary>
+    /// Sidebar list groups (folders of reminder lists), in Apple's order.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RGroup[] ReminderGroups();
     /// <summary>
     /// A list's colour, by Apple's name for it (red, orange, yellow, green, lightBlue, blue,
     /// indigo, pink, purple, brown, gray, rose), set at Apple and read back.
@@ -5141,31 +7084,151 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     void ReminderListRename(string @guid, string @title);
     /// <summary>
+    /// Persist a reminder list's Sort By order locally and queue write-back to iCloud.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderListSetSorting(string @listGuid, string @sorting);
+    /// <summary>
     /// The reminder lists, in Apple's order, with how many are open in each.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     RList[] ReminderLists();
+    /// <summary>
+    /// Record that an alarm has fired so it will not ring again for the same fire moment.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderMarkAlarmFired(string @key, long @firesAt, long @at);
+    /// <summary>
+    /// Fast local-only row metadata chips (repeat weekdays, cached Urgent, place, messaging, URL).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RMarks[] ReminderMarks(string[] @guids);
+    /// <summary>
+    /// Detailed repeat rule, time zone, location trigger, messaging person, and Urgent alarm state.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RMore ReminderMore(string @guid, bool @fetchUrgent);
+    /// <summary>
+    /// Next alarm fire timestamp strictly after `at` (Unix seconds), for single-timer wake scheduling.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    long? ReminderNextAlarmAfter(long @at);
+    /// <summary>
+    /// Move a reminder before another reminder (or to the end when `before` is None) in manual order.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderReorder(string @listGuid, string @guid, string? @before);
+    /// <summary>
+    /// Restore a previously deleted reminder (and its subtasks) using the token returned by `reminder_delete_with_undo`.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderRestoreDeleted(string @undoToken);
+    /// <summary>
+    /// Create a section inside a reminder list in iCloud and store it locally.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RSection ReminderSectionCreate(string @listGuid, string @title);
+    /// <summary>
+    /// Move a reminder into a section of its list (or out of all sections when `section` is None).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderSectionMove(string @listGuid, string @guid, string? @section);
+    /// <summary>
+    /// Rename a section in iCloud and refresh the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderSectionRename(string @guid, string @title);
+    /// <summary>
+    /// Sections inside a reminder list.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RSection[] ReminderSections(string @listGuid);
+    /// <summary>
+    /// Set or clear a reminder's repeat rule (frequency, interval, optional end date & weekdays) in iCloud.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderSetRepeat(string @guid, long? @frequency, long? @interval, long? @endAt, long[] @daysOfWeek);
+    /// <summary>
+    /// Built-in and custom smart lists stored on the account.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RSmartList[] ReminderSmartLists();
+    /// <summary>
+    /// Snooze a reminder locally until `until` (Unix seconds).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderSnooze(string @guid, long @until);
+    /// <summary>
+    /// Add a hashtag to a reminder in iCloud and refresh the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderTagAdd(string @guid, string @name);
+    /// <summary>
+    /// Remove a hashtag from a reminder in iCloud and refresh the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderTagRemove(string @guid, string @name);
+    /// <summary>
+    /// Every tag on the account with open reminder counts.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RTagCount[] ReminderTags();
     /// <summary>
     /// Ticked or unticked here. A repeating one ticked moves on to its next date.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     void ReminderTick(string @guid, bool @done);
     /// <summary>
+    /// Set or clear a reminder's URL link in iCloud and refresh the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderUrlSet(string @guid, string? @url);
+    /// <summary>
     /// The reminders a list or one of Reminders' own lists shows.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     RItem[] Reminders(RView @view);
+    /// <summary>
+    /// Upload queued local Reminders changes to iCloud without running a full cloud pull.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RSync RemindersDrainOutbox();
     /// <summary>
     /// Open reminders due from `from` to `to` (Unix seconds): what the phone sets alerts for.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     RItem[] RemindersDueBetween(long @from, long @to);
     /// <summary>
+    /// Repeating reminders whose next tick ends their series (End Repeat On Date).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    string[] RemindersEnding();
+    /// <summary>
+    /// Reminders matching a custom smart list, plus any unrecognised filter clauses.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RSmartListContents RemindersInSmartList(string @guid);
+    /// <summary>
+    /// Pull incremental Reminders changes from iCloud and replay any pending local edits on top.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RSync RemindersPullOnly();
+    /// <summary>
+    /// Full-text search across all reminders in the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RItem[] RemindersSearch(string @query);
+    /// <summary>
     /// The changes made here sent to Apple, oldest first, then Apple's Reminders read and laid
     /// under whatever is still on its way, as the desktop does it.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     RSync RemindersSync();
+    /// <summary>
+    /// Open reminders carrying a specific tag.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    RItem[] RemindersTagged(string @name);
     /// <summary>
     /// Changes made on the phone not yet at Apple, said before signing out so nothing unsent goes
     /// without the person knowing: every one waiting or refused in the engine's queue, except
@@ -5785,6 +7848,18 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Upload a file and insert its reference into an existing iCloud note, updating local SQLite immediately.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public NAddedAttachment NoteAddFile(string @guid, string @path, string @base, uint @at) {
+        return CallWithPointer(thisPtr => FfiConverterTypeNAddedAttachment.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_add_file(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterString.INSTANCE.Lower(@path), FfiConverterString.INSTANCE.Lower(@base), FfiConverterUInt32.INSTANCE.Lower(@at), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
     /// What the attachment `id` in a note is. Kept in the library once known: an attachment
     /// never changes under its id, so a note opens on its pictures and cards at once, offline
     /// too, as the desktop's do.
@@ -5826,6 +7901,19 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Change one checklist paragraph, using the same cloud command as the desktop client.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void NoteCheckInIcloud(string @guid, uint @start, bool @checked, string @expectedLine) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_check_in_icloud(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterUInt32.INSTANCE.Lower(@start), FfiConverterBoolean.INSTANCE.Lower(@checked), FfiConverterString.INSTANCE.Lower(@expectedLine), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
     /// A new note in `folder_guid` (Apple's own Notes folder when none): shown at once.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -5835,6 +7923,28 @@ internal class Account : IAccount, IDisposable {
     _UniFFILib.uniffi_quince_mobile_fn_method_account_note_create(thisPtr, FfiConverterOptionalString.INSTANCE.Lower(@folderGuid), FfiConverterString.INSTANCE.Lower(@text), ref _status)
 )));
     }
+    
+    
+    /// <summary>
+    /// Queue note creation and its initial formatting as one local transaction.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public string NoteCreateFormatted(string? @folder, string @text, NSpan[] @formatting) {
+        return CallWithPointer(thisPtr => FfiConverterString.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_create_formatted(thisPtr, FfiConverterOptionalString.INSTANCE.Lower(@folder), FfiConverterString.INSTANCE.Lower(@text), FfiConverterSequenceTypeNSpan.INSTANCE.Lower(@formatting), ref _status)
+)));
+    }
+    
+    
+    /// <exception cref="EngineException"></exception>
+    public void NoteCreateSubfolder(string @parent, string @title) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_create_subfolder(thisPtr, FfiConverterString.INSTANCE.Lower(@parent), FfiConverterString.INSTANCE.Lower(@title), ref _status)
+));
+    }
+    
     
     
     /// <summary>
@@ -5848,6 +7958,30 @@ internal class Account : IAccount, IDisposable {
 ));
     }
     
+    
+    
+    /// <summary>
+    /// Export a cached note as Markdown. The result is a display/export representation.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public string NoteExportMarkdown(string @guid) {
+        return CallWithPointer(thisPtr => FfiConverterString.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_export_markdown(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Batch-indexed first picture/drawing/document-preview attachment ID for every note that has one.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public NFirstPicture[] NoteFirstPictures() {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeNFirstPicture.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_first_pictures(thisPtr,  ref _status)
+)));
+    }
     
     
     /// <summary>
@@ -5916,6 +8050,27 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Decrypted content is returned to the caller without updating the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public NOpenedNote NoteOpenLocked(string @guid, string @password) {
+        return CallWithPointer(thisPtr => FfiConverterTypeNOpenedNote.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_open_locked(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterString.INSTANCE.Lower(@password), ref _status)
+)));
+    }
+    
+    
+    /// <exception cref="EngineException"></exception>
+    public string? NotePasswordHint(string @guid) {
+        return CallWithPointer(thisPtr => FfiConverterOptionalString.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_password_hint(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
     /// Pinned or unpinned.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -5923,6 +8078,44 @@ internal class Account : IAccount, IDisposable {
         CallWithPointer(thisPtr =>
     _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
     _UniFFILib.uniffi_quince_mobile_fn_method_account_note_pin(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterBoolean.INSTANCE.Lower(@pinned), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Re-read one note without waiting for it to occur in the Notes change feed.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public bool NoteRefreshFromIcloud(string @guid) {
+        return CallWithPointer(thisPtr => FfiConverterBoolean.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_refresh_from_icloud(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Remove a single attachment reference using the same durable queue as formatted edits.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void NoteRemoveAttachment(string @guid, string @id, string @expectedText, NSpan[] @expectedSpans, long? @expectedModified) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_remove_attachment(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterString.INSTANCE.Lower(@id), FfiConverterString.INSTANCE.Lower(@expectedText), FfiConverterSequenceTypeNSpan.INSTANCE.Lower(@expectedSpans), FfiConverterOptionalInt64.INSTANCE.Lower(@expectedModified), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Render a downloaded Apple Notes drawing PNG into transparent light- or dark-theme ink PNG.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void NoteRenderDrawingInk(string @sourcePath, string @destPath, bool @dark) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_render_drawing_ink(thisPtr, FfiConverterString.INSTANCE.Lower(@sourcePath), FfiConverterString.INSTANCE.Lower(@destPath), FfiConverterBoolean.INSTANCE.Lower(@dark), ref _status)
 ));
     }
     
@@ -5943,6 +8136,43 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Save a formatted document using the current cached document as the merge base.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void NoteSaveFormatted(string @guid, string @expectedText, NSpan[] @expectedSpans, long? @expectedModified, string @text, NSpan[] @formatting) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_save_formatted(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterString.INSTANCE.Lower(@expectedText), FfiConverterSequenceTypeNSpan.INSTANCE.Lower(@expectedSpans), FfiConverterOptionalInt64.INSTANCE.Lower(@expectedModified), FfiConverterString.INSTANCE.Lower(@text), FfiConverterSequenceTypeNSpan.INSTANCE.Lower(@formatting), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Returns cached table cells or retrieves, caches raw Apple payload, and decodes the table record.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public string[][]? NoteTableCells(string @id) {
+        return CallWithPointer(thisPtr => FfiConverterOptionalSequenceSequenceString.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_table_cells(thisPtr, FfiConverterString.INSTANCE.Lower(@id), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Writes an existing table directly to iCloud, caches Apple's raw payload, and returns the resulting cells.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public string[][] NoteTableWrite(string @id, NTableChange @change) {
+        return CallWithPointer(thisPtr => FfiConverterSequenceSequenceString.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_table_write(thisPtr, FfiConverterString.INSTANCE.Lower(@id), FfiConverterTypeNTableChange.INSTANCE.Lower(@change), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
     /// The notes in a folder, or in all but Recently Deleted (`None`): pinned first, then the
     /// most recently changed, as Notes lists them.
     /// </summary>
@@ -5951,6 +8181,43 @@ internal class Account : IAccount, IDisposable {
         return CallWithPointer(thisPtr => FfiConverterSequenceTypeNItem.INSTANCE.Lift(
     _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
     _UniFFILib.uniffi_quince_mobile_fn_method_account_notes(thisPtr, FfiConverterOptionalString.INSTANCE.Lower(@folderGuid), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Upload queued local Notes changes to iCloud without running a full cloud pull.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public NSync NotesDrainOutbox() {
+        return CallWithPointer(thisPtr => FfiConverterTypeNSync.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_notes_drain_outbox(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Pull incremental Notes changes from iCloud and replay any pending local edits on top.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public NSync NotesPullOnly() {
+        return CallWithPointer(thisPtr => FfiConverterTypeNSync.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_notes_pull_only(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Upload pending Notes edits and run a full zone reconciliation against iCloud so any
+    /// missed deletions (including locked note tombstones) are pruned immediately.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public NSync NotesReconcile() {
+        return CallWithPointer(thisPtr => FfiConverterTypeNSync.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_notes_reconcile(thisPtr,  ref _status)
 )));
     }
     
@@ -5981,6 +8248,29 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Signed-in account metadata and standing from the current iCloud session.
+    /// </summary>
+    public RAccountInfo AccountInfo() {
+        return CallWithPointer(thisPtr => FfiConverterTypeRAccountInfo.INSTANCE.Lift(
+    _UniffiHelpers.RustCall( (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_account_info(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Start a real-time CloudKit Web Push + lightweight fallback polling watcher for the requested containers.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public PushWatcher OpenPushWatcher(string[] @containers) {
+        return CallWithPointer(thisPtr => FfiConverterTypePushWatcher.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_open_push_watcher(thisPtr, FfiConverterSequenceString.INSTANCE.Lower(@containers), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
     /// A refused change let go of: Apple's version stands, and comes back on the next sync.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -5991,6 +8281,30 @@ internal class Account : IAccount, IDisposable {
 ));
     }
     
+    
+    
+    /// <summary>
+    /// Count of pending local outbox changes for one service (`"notes"` / `"reminders"`), or all when `None`.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public uint OutboxPendingCount(string? @service) {
+        return CallWithPointer(thisPtr => FfiConverterUInt32.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_outbox_pending_count(thisPtr, FfiConverterOptionalString.INSTANCE.Lower(@service), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Detailed pending local outbox changes for one service or all services, oldest first.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RPendingChange[] OutboxPendingItems(string? @service) {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeRPendingChange.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_outbox_pending_items(thisPtr, FfiConverterOptionalString.INSTANCE.Lower(@service), ref _status)
+)));
+    }
     
     
     /// <summary>
@@ -6230,6 +8544,30 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Atomically clear completed reminders in a list (uncapped) and queue deletions for iCloud.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public uint ReminderClearCompleted(string @listGuid, long? @before) {
+        return CallWithPointer(thisPtr => FfiConverterUInt32.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_clear_completed(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), FfiConverterOptionalInt64.INSTANCE.Lower(@before), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Count completed reminders in a list (uncapped), optionally completed before `before` (Unix seconds).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public uint ReminderCountCompleted(string @listGuid, long? @before) {
+        return CallWithPointer(thisPtr => FfiConverterUInt32.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_count_completed(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), FfiConverterOptionalInt64.INSTANCE.Lower(@before), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
     /// How many are in Today, Scheduled, Flagged, All and Completed.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -6254,6 +8592,18 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Create a reminder with optional flag, priority, notes, and parent subtask atomically.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public string ReminderCreateWithOptions(RCreateOptions @options) {
+        return CallWithPointer(thisPtr => FfiConverterString.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_create_with_options(thisPtr, FfiConverterTypeRCreateOptions.INSTANCE.Lower(@options), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
     /// Deleted here, with its subtasks.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -6261,6 +8611,67 @@ internal class Account : IAccount, IDisposable {
         CallWithPointer(thisPtr =>
     _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
     _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_delete(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Queue deletion of a reminder (and its subtasks) and return a JSON undo token for restore.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public string ReminderDeleteWithUndo(string @guid) {
+        return CallWithPointer(thisPtr => FfiConverterString.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_delete_with_undo(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// One reminder's tags, link, early alerts, and image attachment IDs.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RDetail ReminderDetail(string @guid) {
+        return CallWithPointer(thisPtr => FfiConverterTypeRDetail.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_detail(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Download a reminder image attachment from iCloud to a local destination path.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public bool ReminderDownloadAttachment(string @attachmentId, string @destination) {
+        return CallWithPointer(thisPtr => FfiConverterBoolean.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_download_attachment(thisPtr, FfiConverterString.INSTANCE.Lower(@attachmentId), FfiConverterString.INSTANCE.Lower(@destination), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Local alarms due at or before `at` (Unix seconds), including repeating, early, snoozed, and all-day 9:00 AM alerts.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RDueAlarm[] ReminderDueAlarms(long @at) {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeRDueAlarm.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_due_alarms(thisPtr, FfiConverterInt64.INSTANCE.Lower(@at), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Set or clear a reminder's early alert (unit: 0 min, 1 hr, 2 days, 3 weeks, 4 months).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderEarlyAlertSet(string @guid, long? @count, long? @unit) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_early_alert_set(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterOptionalInt64.INSTANCE.Lower(@count), FfiConverterOptionalInt64.INSTANCE.Lower(@unit), ref _status)
 ));
     }
     
@@ -6277,6 +8688,30 @@ internal class Account : IAccount, IDisposable {
 ));
     }
     
+    
+    
+    /// <summary>
+    /// Tags per open reminder and item counts for custom smart lists in a single read.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RExtras ReminderExtras() {
+        return CallWithPointer(thisPtr => FfiConverterTypeRExtras.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_extras(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Sidebar list groups (folders of reminder lists), in Apple's order.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RGroup[] ReminderGroups() {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeRGroup.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_groups(thisPtr,  ref _status)
+)));
+    }
     
     
     /// <summary>
@@ -6333,6 +8768,19 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Persist a reminder list's Sort By order locally and queue write-back to iCloud.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderListSetSorting(string @listGuid, string @sorting) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_list_set_sorting(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), FfiConverterString.INSTANCE.Lower(@sorting), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
     /// The reminder lists, in Apple's order, with how many are open in each.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -6340,6 +8788,207 @@ internal class Account : IAccount, IDisposable {
         return CallWithPointer(thisPtr => FfiConverterSequenceTypeRList.INSTANCE.Lift(
     _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
     _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_lists(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Record that an alarm has fired so it will not ring again for the same fire moment.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderMarkAlarmFired(string @key, long @firesAt, long @at) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_mark_alarm_fired(thisPtr, FfiConverterString.INSTANCE.Lower(@key), FfiConverterInt64.INSTANCE.Lower(@firesAt), FfiConverterInt64.INSTANCE.Lower(@at), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Fast local-only row metadata chips (repeat weekdays, cached Urgent, place, messaging, URL).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RMarks[] ReminderMarks(string[] @guids) {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeRMarks.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_marks(thisPtr, FfiConverterSequenceString.INSTANCE.Lower(@guids), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Detailed repeat rule, time zone, location trigger, messaging person, and Urgent alarm state.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RMore ReminderMore(string @guid, bool @fetchUrgent) {
+        return CallWithPointer(thisPtr => FfiConverterTypeRMore.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_more(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterBoolean.INSTANCE.Lower(@fetchUrgent), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Next alarm fire timestamp strictly after `at` (Unix seconds), for single-timer wake scheduling.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public long? ReminderNextAlarmAfter(long @at) {
+        return CallWithPointer(thisPtr => FfiConverterOptionalInt64.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_next_alarm_after(thisPtr, FfiConverterInt64.INSTANCE.Lower(@at), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Move a reminder before another reminder (or to the end when `before` is None) in manual order.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderReorder(string @listGuid, string @guid, string? @before) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_reorder(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), FfiConverterString.INSTANCE.Lower(@guid), FfiConverterOptionalString.INSTANCE.Lower(@before), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Restore a previously deleted reminder (and its subtasks) using the token returned by `reminder_delete_with_undo`.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderRestoreDeleted(string @undoToken) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_restore_deleted(thisPtr, FfiConverterString.INSTANCE.Lower(@undoToken), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Create a section inside a reminder list in iCloud and store it locally.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RSection ReminderSectionCreate(string @listGuid, string @title) {
+        return CallWithPointer(thisPtr => FfiConverterTypeRSection.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_section_create(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), FfiConverterString.INSTANCE.Lower(@title), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Move a reminder into a section of its list (or out of all sections when `section` is None).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderSectionMove(string @listGuid, string @guid, string? @section) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_section_move(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), FfiConverterString.INSTANCE.Lower(@guid), FfiConverterOptionalString.INSTANCE.Lower(@section), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Rename a section in iCloud and refresh the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderSectionRename(string @guid, string @title) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_section_rename(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterString.INSTANCE.Lower(@title), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Sections inside a reminder list.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RSection[] ReminderSections(string @listGuid) {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeRSection.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_sections(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Set or clear a reminder's repeat rule (frequency, interval, optional end date & weekdays) in iCloud.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderSetRepeat(string @guid, long? @frequency, long? @interval, long? @endAt, long[] @daysOfWeek) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_set_repeat(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterOptionalInt64.INSTANCE.Lower(@frequency), FfiConverterOptionalInt64.INSTANCE.Lower(@interval), FfiConverterOptionalInt64.INSTANCE.Lower(@endAt), FfiConverterSequenceInt64.INSTANCE.Lower(@daysOfWeek), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Built-in and custom smart lists stored on the account.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RSmartList[] ReminderSmartLists() {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeRSmartList.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_smart_lists(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Snooze a reminder locally until `until` (Unix seconds).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderSnooze(string @guid, long @until) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_snooze(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterInt64.INSTANCE.Lower(@until), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Add a hashtag to a reminder in iCloud and refresh the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderTagAdd(string @guid, string @name) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_tag_add(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterString.INSTANCE.Lower(@name), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Remove a hashtag from a reminder in iCloud and refresh the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderTagRemove(string @guid, string @name) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_tag_remove(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterString.INSTANCE.Lower(@name), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Every tag on the account with open reminder counts.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RTagCount[] ReminderTags() {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeRTagCount.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_tags(thisPtr,  ref _status)
 )));
     }
     
@@ -6358,6 +9007,19 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Set or clear a reminder's URL link in iCloud and refresh the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderUrlSet(string @guid, string? @url) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_url_set(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterOptionalString.INSTANCE.Lower(@url), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
     /// The reminders a list or one of Reminders' own lists shows.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -6365,6 +9027,18 @@ internal class Account : IAccount, IDisposable {
         return CallWithPointer(thisPtr => FfiConverterSequenceTypeRItem.INSTANCE.Lift(
     _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
     _UniFFILib.uniffi_quince_mobile_fn_method_account_reminders(thisPtr, FfiConverterTypeRView.INSTANCE.Lower(@view), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Upload queued local Reminders changes to iCloud without running a full cloud pull.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RSync RemindersDrainOutbox() {
+        return CallWithPointer(thisPtr => FfiConverterTypeRSync.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminders_drain_outbox(thisPtr,  ref _status)
 )));
     }
     
@@ -6382,6 +9056,54 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Repeating reminders whose next tick ends their series (End Repeat On Date).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public string[] RemindersEnding() {
+        return CallWithPointer(thisPtr => FfiConverterSequenceString.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminders_ending(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Reminders matching a custom smart list, plus any unrecognised filter clauses.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RSmartListContents RemindersInSmartList(string @guid) {
+        return CallWithPointer(thisPtr => FfiConverterTypeRSmartListContents.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminders_in_smart_list(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Pull incremental Reminders changes from iCloud and replay any pending local edits on top.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RSync RemindersPullOnly() {
+        return CallWithPointer(thisPtr => FfiConverterTypeRSync.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminders_pull_only(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Full-text search across all reminders in the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RItem[] RemindersSearch(string @query) {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeRItem.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminders_search(thisPtr, FfiConverterString.INSTANCE.Lower(@query), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
     /// The changes made here sent to Apple, oldest first, then Apple's Reminders read and laid
     /// under whatever is still on its way, as the desktop does it.
     /// </summary>
@@ -6390,6 +9112,18 @@ internal class Account : IAccount, IDisposable {
         return CallWithPointer(thisPtr => FfiConverterTypeRSync.INSTANCE.Lift(
     _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
     _UniFFILib.uniffi_quince_mobile_fn_method_account_reminders_sync(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Open reminders carrying a specific tag.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public RItem[] RemindersTagged(string @name) {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeRItem.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminders_tagged(thisPtr, FfiConverterString.INSTANCE.Lower(@name), ref _status)
 )));
     }
     
@@ -6600,6 +9334,190 @@ class FfiConverterTypeDriveReader: FfiConverter<DriveReader, ulong> {
     }
 
     public override void Write(DriveReader value, BigEndianStream stream) {
+        stream.WriteULong(Lower(value));
+    }
+}
+
+
+
+internal interface IPushWatcher {
+    /// <summary>
+    /// Block up to `timeout_ms` for the next push/poll event.
+    /// </summary>
+    PushEvent NextEvent(uint @timeoutMs);
+    /// <summary>
+    /// Inform the fallback poller of the window's focus/visibility state.
+    /// </summary>
+    void SetPresence(WindowPresence @presence);
+    /// <summary>
+    /// Stop background Web Push & polling tasks immediately and unblock `next_event`.
+    /// </summary>
+    void Stop();
+    /// <summary>
+    /// Wake the live channel retry / fallback poller immediately (e.g., on focus or network return).
+    /// </summary>
+    void Wake();
+}
+internal class PushWatcher : IPushWatcher, IDisposable {
+    protected ulong pointer;
+    private int _wasDestroyed = 0;
+    private long _callCounter = 1;
+
+    public PushWatcher(ulong pointer) {
+        this.pointer = pointer;
+    }
+
+    ~PushWatcher() {
+        Destroy();
+    }
+
+    protected void FreeRustArcPtr() {
+        _UniffiHelpers.RustCall((ref UniffiRustCallStatus status) => {
+            _UniFFILib.uniffi_quince_mobile_fn_free_pushwatcher(this.pointer, ref status);
+        });
+    }
+
+    protected ulong CloneRustArcPtr() {
+        return _UniffiHelpers.RustCall((ref UniffiRustCallStatus status) => {
+            return _UniFFILib.uniffi_quince_mobile_fn_clone_pushwatcher(this.pointer, ref status);
+        });
+    }
+
+    public void Destroy()
+    {
+        // Only allow a single call to this method.
+        if (Interlocked.CompareExchange(ref _wasDestroyed, 1, 0) == 0)
+        {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (Interlocked.Decrement(ref _callCounter) == 0)
+            {
+                FreeRustArcPtr();
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        Destroy();
+        GC.SuppressFinalize(this); // Suppress finalization to avoid unnecessary GC overhead.
+    }
+
+    private void IncrementCallCounter() 
+    {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        long count;
+        do
+        {
+            count = Interlocked.Read(ref _callCounter);
+            if (count == 0L) throw new System.ObjectDisposedException(String.Format("'{0}' object has already been destroyed", this.GetType().Name));
+            if (count == long.MaxValue) throw new System.OverflowException(String.Format("'{0}' call counter would overflow", this.GetType().Name));
+
+        } while (Interlocked.CompareExchange(ref _callCounter, count + 1, count) != count);
+    }
+
+    private void DecrementCallCounter() 
+    {
+        // This decrement always matches the increment we performed above.
+        if (Interlocked.Decrement(ref _callCounter) == 0) {
+            FreeRustArcPtr();
+        }
+    }
+
+    internal void CallWithPointer(Action<ulong> action)
+    {
+        IncrementCallCounter();
+        try {
+            action(CloneRustArcPtr());
+        }
+        finally {
+            DecrementCallCounter();
+        }
+    }
+
+    internal T CallWithPointer<T>(Func<ulong, T> func)
+    {   
+        IncrementCallCounter();
+        try {
+            return func(CloneRustArcPtr());
+        }
+        finally {
+            DecrementCallCounter();
+        }
+    }
+
+    
+    /// <summary>
+    /// Block up to `timeout_ms` for the next push/poll event.
+    /// </summary>
+    public PushEvent NextEvent(uint @timeoutMs) {
+        return CallWithPointer(thisPtr => FfiConverterTypePushEvent.INSTANCE.Lift(
+    _UniffiHelpers.RustCall( (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_pushwatcher_next_event(thisPtr, FfiConverterUInt32.INSTANCE.Lower(@timeoutMs), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Inform the fallback poller of the window's focus/visibility state.
+    /// </summary>
+    public void SetPresence(WindowPresence @presence) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCall( (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_pushwatcher_set_presence(thisPtr, FfiConverterTypeWindowPresence.INSTANCE.Lower(@presence), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Stop background Web Push & polling tasks immediately and unblock `next_event`.
+    /// </summary>
+    public void Stop() {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCall( (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_pushwatcher_stop(thisPtr,  ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Wake the live channel retry / fallback poller immediately (e.g., on focus or network return).
+    /// </summary>
+    public void Wake() {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCall( (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_pushwatcher_wake(thisPtr,  ref _status)
+));
+    }
+    
+    
+    
+
+    
+}
+class FfiConverterTypePushWatcher: FfiConverter<PushWatcher, ulong> {
+    public static FfiConverterTypePushWatcher INSTANCE = new FfiConverterTypePushWatcher();
+
+
+    public override ulong Lower(PushWatcher value) {
+        return value.CallWithPointer(thisPtr => thisPtr);
+    }
+
+    public override PushWatcher Lift(ulong value) {
+        return new PushWatcher(value);
+    }
+
+    public override PushWatcher Read(BigEndianStream stream) {
+        return Lift(stream.ReadULong());
+    }
+
+    public override int AllocationSize(PushWatcher value) {
+        return 8;
+    }
+
+    public override void Write(PushWatcher value, BigEndianStream stream) {
         stream.WriteULong(Lower(value));
     }
 }
@@ -7636,12 +10554,46 @@ class FfiConverterTypeMethod: FfiConverterRustBuffer<Method> {
 
 
 
+internal record NAddedAttachment (
+    string Id, 
+    string Uti, 
+    ulong Offset
+) {
+}
+
+class FfiConverterTypeNAddedAttachment: FfiConverterRustBuffer<NAddedAttachment> {
+    public static FfiConverterTypeNAddedAttachment INSTANCE = new FfiConverterTypeNAddedAttachment();
+
+    public override NAddedAttachment Read(BigEndianStream stream) {
+        return new NAddedAttachment(
+            Id: FfiConverterString.INSTANCE.Read(stream),
+            Uti: FfiConverterString.INSTANCE.Read(stream),
+            Offset: FfiConverterUInt64.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(NAddedAttachment value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Id)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Uti)
+            + FfiConverterUInt64.INSTANCE.AllocationSize(value.Offset);
+    }
+
+    public override void Write(NAddedAttachment value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Id, stream);
+            FfiConverterString.INSTANCE.Write(value.Uti, stream);
+            FfiConverterUInt64.INSTANCE.Write(value.Offset, stream);
+    }
+}
+
+
+
 /// <summary>
 /// An attachment in a note, as the phone shows it: a picture drawn in the note, anything else
 /// (a PDF, a scan, a file) a card that opens in the app the phone uses for it.
 /// </summary>
 /// <param name="Kind">
-/// `image`, `drawing`, `table`, `document`, `audio`, `video`, `inline` or `file`.
+/// `image`, `drawing`, `table`, `document`, `audio`, `video`, `inline`, `link` or `file`.
 /// </param>
 /// <param name="Name">
 /// Its own name, made a plain file name (never a path); one from its id when it has none.
@@ -7653,12 +10605,15 @@ class FfiConverterTypeMethod: FfiConverterRustBuffer<Method> {
 /// Whether Apple keeps a picture of it to draw in its place.
 /// </param>
 /// <param name="Title">
-/// A tag or a mention: the words it stands for, drawn as text.
+/// A tag or a mention: the words it stands for, drawn as text. A link: its page's title.
+/// </param>
+/// <param name="Url">
+/// A link's web address (`http` or `https`), opened in the phone's browser.
 /// </param>
 internal record NAttachment (
     string Id, 
     /// <summary>
-    /// `image`, `drawing`, `table`, `document`, `audio`, `video`, `inline` or `file`.
+    /// `image`, `drawing`, `table`, `document`, `audio`, `video`, `inline`, `link` or `file`.
     /// </summary>
     string Kind, 
     /// <summary>
@@ -7675,9 +10630,15 @@ internal record NAttachment (
     /// </summary>
     bool HasPreview, 
     /// <summary>
-    /// A tag or a mention: the words it stands for, drawn as text.
+    /// A tag or a mention: the words it stands for, drawn as text. A link: its page's title.
     /// </summary>
-    string? Title
+    string? Title, 
+    /// <summary>
+    /// A link's web address (`http` or `https`), opened in the phone's browser.
+    /// </summary>
+    string? Url, 
+    long? Width, 
+    long? Height
 ) {
 }
 
@@ -7692,7 +10653,10 @@ class FfiConverterTypeNAttachment: FfiConverterRustBuffer<NAttachment> {
             Uti: FfiConverterString.INSTANCE.Read(stream),
             Size: FfiConverterOptionalInt64.INSTANCE.Read(stream),
             HasPreview: FfiConverterBoolean.INSTANCE.Read(stream),
-            Title: FfiConverterOptionalString.INSTANCE.Read(stream)
+            Title: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Url: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Width: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            Height: FfiConverterOptionalInt64.INSTANCE.Read(stream)
         );
     }
 
@@ -7704,7 +10668,10 @@ class FfiConverterTypeNAttachment: FfiConverterRustBuffer<NAttachment> {
             + FfiConverterString.INSTANCE.AllocationSize(value.Uti)
             + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.Size)
             + FfiConverterBoolean.INSTANCE.AllocationSize(value.HasPreview)
-            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Title);
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Title)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Url)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.Width)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.Height);
     }
 
     public override void Write(NAttachment value, BigEndianStream stream) {
@@ -7715,6 +10682,9 @@ class FfiConverterTypeNAttachment: FfiConverterRustBuffer<NAttachment> {
             FfiConverterOptionalInt64.INSTANCE.Write(value.Size, stream);
             FfiConverterBoolean.INSTANCE.Write(value.HasPreview, stream);
             FfiConverterOptionalString.INSTANCE.Write(value.Title, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Url, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.Width, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.Height, stream);
     }
 }
 
@@ -7744,7 +10714,9 @@ internal record NDoc (
     /// <summary>
     /// When it last changed (Unix seconds), shown above it.
     /// </summary>
-    long? ModifiedAt
+    long? ModifiedAt, 
+    long? CreatedAt, 
+    string? SharedBy
 ) {
 }
 
@@ -7761,7 +10733,9 @@ class FfiConverterTypeNDoc: FfiConverterRustBuffer<NDoc> {
             Pinned: FfiConverterBoolean.INSTANCE.Read(stream),
             Locked: FfiConverterBoolean.INSTANCE.Read(stream),
             Editable: FfiConverterBoolean.INSTANCE.Read(stream),
-            ModifiedAt: FfiConverterOptionalInt64.INSTANCE.Read(stream)
+            ModifiedAt: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            CreatedAt: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            SharedBy: FfiConverterOptionalString.INSTANCE.Read(stream)
         );
     }
 
@@ -7775,7 +10749,9 @@ class FfiConverterTypeNDoc: FfiConverterRustBuffer<NDoc> {
             + FfiConverterBoolean.INSTANCE.AllocationSize(value.Pinned)
             + FfiConverterBoolean.INSTANCE.AllocationSize(value.Locked)
             + FfiConverterBoolean.INSTANCE.AllocationSize(value.Editable)
-            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.ModifiedAt);
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.ModifiedAt)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.CreatedAt)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.SharedBy);
     }
 
     public override void Write(NDoc value, BigEndianStream stream) {
@@ -7788,6 +10764,38 @@ class FfiConverterTypeNDoc: FfiConverterRustBuffer<NDoc> {
             FfiConverterBoolean.INSTANCE.Write(value.Locked, stream);
             FfiConverterBoolean.INSTANCE.Write(value.Editable, stream);
             FfiConverterOptionalInt64.INSTANCE.Write(value.ModifiedAt, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.CreatedAt, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.SharedBy, stream);
+    }
+}
+
+
+
+internal record NFirstPicture (
+    string NoteGuid, 
+    string AttachmentId
+) {
+}
+
+class FfiConverterTypeNFirstPicture: FfiConverterRustBuffer<NFirstPicture> {
+    public static FfiConverterTypeNFirstPicture INSTANCE = new FfiConverterTypeNFirstPicture();
+
+    public override NFirstPicture Read(BigEndianStream stream) {
+        return new NFirstPicture(
+            NoteGuid: FfiConverterString.INSTANCE.Read(stream),
+            AttachmentId: FfiConverterString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(NFirstPicture value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.NoteGuid)
+            + FfiConverterString.INSTANCE.AllocationSize(value.AttachmentId);
+    }
+
+    public override void Write(NFirstPicture value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.NoteGuid, stream);
+            FfiConverterString.INSTANCE.Write(value.AttachmentId, stream);
     }
 }
 
@@ -7807,7 +10815,8 @@ internal record NFolder (
     /// <summary>
     /// Recently Deleted: notes waiting to be purged, shown on their own.
     /// </summary>
-    bool Trash
+    bool Trash, 
+    string? SharedBy
 ) {
 }
 
@@ -7820,7 +10829,8 @@ class FfiConverterTypeNFolder: FfiConverterRustBuffer<NFolder> {
             Title: FfiConverterString.INSTANCE.Read(stream),
             ParentGuid: FfiConverterOptionalString.INSTANCE.Read(stream),
             Count: FfiConverterUInt32.INSTANCE.Read(stream),
-            Trash: FfiConverterBoolean.INSTANCE.Read(stream)
+            Trash: FfiConverterBoolean.INSTANCE.Read(stream),
+            SharedBy: FfiConverterOptionalString.INSTANCE.Read(stream)
         );
     }
 
@@ -7830,7 +10840,8 @@ class FfiConverterTypeNFolder: FfiConverterRustBuffer<NFolder> {
             + FfiConverterString.INSTANCE.AllocationSize(value.Title)
             + FfiConverterOptionalString.INSTANCE.AllocationSize(value.ParentGuid)
             + FfiConverterUInt32.INSTANCE.AllocationSize(value.Count)
-            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Trash);
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Trash)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.SharedBy);
     }
 
     public override void Write(NFolder value, BigEndianStream stream) {
@@ -7839,6 +10850,7 @@ class FfiConverterTypeNFolder: FfiConverterRustBuffer<NFolder> {
             FfiConverterOptionalString.INSTANCE.Write(value.ParentGuid, stream);
             FfiConverterUInt32.INSTANCE.Write(value.Count, stream);
             FfiConverterBoolean.INSTANCE.Write(value.Trash, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.SharedBy, stream);
     }
 }
 
@@ -7860,7 +10872,9 @@ internal record NItem (
     /// </summary>
     long? ModifiedAt, 
     bool Pinned, 
-    bool Locked
+    bool Locked, 
+    long? CreatedAt, 
+    string? SharedBy
 ) {
 }
 
@@ -7875,7 +10889,9 @@ class FfiConverterTypeNItem: FfiConverterRustBuffer<NItem> {
             Snippet: FfiConverterOptionalString.INSTANCE.Read(stream),
             ModifiedAt: FfiConverterOptionalInt64.INSTANCE.Read(stream),
             Pinned: FfiConverterBoolean.INSTANCE.Read(stream),
-            Locked: FfiConverterBoolean.INSTANCE.Read(stream)
+            Locked: FfiConverterBoolean.INSTANCE.Read(stream),
+            CreatedAt: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            SharedBy: FfiConverterOptionalString.INSTANCE.Read(stream)
         );
     }
 
@@ -7887,7 +10903,9 @@ class FfiConverterTypeNItem: FfiConverterRustBuffer<NItem> {
             + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Snippet)
             + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.ModifiedAt)
             + FfiConverterBoolean.INSTANCE.AllocationSize(value.Pinned)
-            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Locked);
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Locked)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.CreatedAt)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.SharedBy);
     }
 
     public override void Write(NItem value, BigEndianStream stream) {
@@ -7898,6 +10916,38 @@ class FfiConverterTypeNItem: FfiConverterRustBuffer<NItem> {
             FfiConverterOptionalInt64.INSTANCE.Write(value.ModifiedAt, stream);
             FfiConverterBoolean.INSTANCE.Write(value.Pinned, stream);
             FfiConverterBoolean.INSTANCE.Write(value.Locked, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.CreatedAt, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.SharedBy, stream);
+    }
+}
+
+
+
+internal record NOpenedNote (
+    string Text, 
+    NSpan[] Spans
+) {
+}
+
+class FfiConverterTypeNOpenedNote: FfiConverterRustBuffer<NOpenedNote> {
+    public static FfiConverterTypeNOpenedNote INSTANCE = new FfiConverterTypeNOpenedNote();
+
+    public override NOpenedNote Read(BigEndianStream stream) {
+        return new NOpenedNote(
+            Text: FfiConverterString.INSTANCE.Read(stream),
+            Spans: FfiConverterSequenceTypeNSpan.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(NOpenedNote value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Text)
+            + FfiConverterSequenceTypeNSpan.INSTANCE.AllocationSize(value.Spans);
+    }
+
+    public override void Write(NOpenedNote value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Text, stream);
+            FfiConverterSequenceTypeNSpan.INSTANCE.Write(value.Spans, stream);
     }
 }
 
@@ -7939,7 +10989,8 @@ internal record NSpan (
     /// <summary>
     /// Notes' text colour: 1 purple, 2 pink, 3 orange, 4 mint, 5 blue.
     /// </summary>
-    uint? Emphasis
+    uint? Emphasis, 
+    uint? ListStart
 ) {
 }
 
@@ -7960,7 +11011,8 @@ class FfiConverterTypeNSpan: FfiConverterRustBuffer<NSpan> {
             Link: FfiConverterOptionalString.INSTANCE.Read(stream),
             Attachment: FfiConverterOptionalString.INSTANCE.Read(stream),
             Quote: FfiConverterBoolean.INSTANCE.Read(stream),
-            Emphasis: FfiConverterOptionalUInt32.INSTANCE.Read(stream)
+            Emphasis: FfiConverterOptionalUInt32.INSTANCE.Read(stream),
+            ListStart: FfiConverterOptionalUInt32.INSTANCE.Read(stream)
         );
     }
 
@@ -7978,7 +11030,8 @@ class FfiConverterTypeNSpan: FfiConverterRustBuffer<NSpan> {
             + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Link)
             + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Attachment)
             + FfiConverterBoolean.INSTANCE.AllocationSize(value.Quote)
-            + FfiConverterOptionalUInt32.INSTANCE.AllocationSize(value.Emphasis);
+            + FfiConverterOptionalUInt32.INSTANCE.AllocationSize(value.Emphasis)
+            + FfiConverterOptionalUInt32.INSTANCE.AllocationSize(value.ListStart);
     }
 
     public override void Write(NSpan value, BigEndianStream stream) {
@@ -7995,6 +11048,7 @@ class FfiConverterTypeNSpan: FfiConverterRustBuffer<NSpan> {
             FfiConverterOptionalString.INSTANCE.Write(value.Attachment, stream);
             FfiConverterBoolean.INSTANCE.Write(value.Quote, stream);
             FfiConverterOptionalUInt32.INSTANCE.Write(value.Emphasis, stream);
+            FfiConverterOptionalUInt32.INSTANCE.Write(value.ListStart, stream);
     }
 }
 
@@ -8769,6 +11823,56 @@ class FfiConverterTypePhotoRef: FfiConverterRustBuffer<PhotoRef> {
 
 
 
+internal record RAccountInfo (
+    string? AppleId, 
+    string? AccountName, 
+    string? AccountEmail, 
+    string? AccountTag, 
+    string WebOrigin, 
+    bool IsRegional, 
+    string Standing
+) {
+}
+
+class FfiConverterTypeRAccountInfo: FfiConverterRustBuffer<RAccountInfo> {
+    public static FfiConverterTypeRAccountInfo INSTANCE = new FfiConverterTypeRAccountInfo();
+
+    public override RAccountInfo Read(BigEndianStream stream) {
+        return new RAccountInfo(
+            AppleId: FfiConverterOptionalString.INSTANCE.Read(stream),
+            AccountName: FfiConverterOptionalString.INSTANCE.Read(stream),
+            AccountEmail: FfiConverterOptionalString.INSTANCE.Read(stream),
+            AccountTag: FfiConverterOptionalString.INSTANCE.Read(stream),
+            WebOrigin: FfiConverterString.INSTANCE.Read(stream),
+            IsRegional: FfiConverterBoolean.INSTANCE.Read(stream),
+            Standing: FfiConverterString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RAccountInfo value) {
+        return 0
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.AppleId)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.AccountName)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.AccountEmail)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.AccountTag)
+            + FfiConverterString.INSTANCE.AllocationSize(value.WebOrigin)
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.IsRegional)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Standing);
+    }
+
+    public override void Write(RAccountInfo value, BigEndianStream stream) {
+            FfiConverterOptionalString.INSTANCE.Write(value.AppleId, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.AccountName, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.AccountEmail, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.AccountTag, stream);
+            FfiConverterString.INSTANCE.Write(value.WebOrigin, stream);
+            FfiConverterBoolean.INSTANCE.Write(value.IsRegional, stream);
+            FfiConverterString.INSTANCE.Write(value.Standing, stream);
+    }
+}
+
+
+
 /// <summary>
 /// How many are in each of Reminders' own lists.
 /// </summary>
@@ -8814,6 +11918,220 @@ class FfiConverterTypeRCounts: FfiConverterRustBuffer<RCounts> {
 
 
 
+internal record RCreateOptions (
+    string ListGuid, 
+    string Title, 
+    long? DueAt, 
+    bool AllDay, 
+    bool Flagged, 
+    long? Priority, 
+    string? Notes, 
+    string? ParentGuid
+) {
+}
+
+class FfiConverterTypeRCreateOptions: FfiConverterRustBuffer<RCreateOptions> {
+    public static FfiConverterTypeRCreateOptions INSTANCE = new FfiConverterTypeRCreateOptions();
+
+    public override RCreateOptions Read(BigEndianStream stream) {
+        return new RCreateOptions(
+            ListGuid: FfiConverterString.INSTANCE.Read(stream),
+            Title: FfiConverterString.INSTANCE.Read(stream),
+            DueAt: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            AllDay: FfiConverterBoolean.INSTANCE.Read(stream),
+            Flagged: FfiConverterBoolean.INSTANCE.Read(stream),
+            Priority: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            Notes: FfiConverterOptionalString.INSTANCE.Read(stream),
+            ParentGuid: FfiConverterOptionalString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RCreateOptions value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.ListGuid)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Title)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.DueAt)
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.AllDay)
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Flagged)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.Priority)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Notes)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.ParentGuid);
+    }
+
+    public override void Write(RCreateOptions value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.ListGuid, stream);
+            FfiConverterString.INSTANCE.Write(value.Title, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.DueAt, stream);
+            FfiConverterBoolean.INSTANCE.Write(value.AllDay, stream);
+            FfiConverterBoolean.INSTANCE.Write(value.Flagged, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.Priority, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Notes, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.ParentGuid, stream);
+    }
+}
+
+
+
+internal record RCustomCount (
+    string ListGuid, 
+    uint Count
+) {
+}
+
+class FfiConverterTypeRCustomCount: FfiConverterRustBuffer<RCustomCount> {
+    public static FfiConverterTypeRCustomCount INSTANCE = new FfiConverterTypeRCustomCount();
+
+    public override RCustomCount Read(BigEndianStream stream) {
+        return new RCustomCount(
+            ListGuid: FfiConverterString.INSTANCE.Read(stream),
+            Count: FfiConverterUInt32.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RCustomCount value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.ListGuid)
+            + FfiConverterUInt32.INSTANCE.AllocationSize(value.Count);
+    }
+
+    public override void Write(RCustomCount value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.ListGuid, stream);
+            FfiConverterUInt32.INSTANCE.Write(value.Count, stream);
+    }
+}
+
+
+
+internal record RDetail (
+    string Guid, 
+    string[] Tags, 
+    string? Url, 
+    REarlyAlert[] EarlyAlerts, 
+    uint OtherAttachments, 
+    string[] Images
+) {
+}
+
+class FfiConverterTypeRDetail: FfiConverterRustBuffer<RDetail> {
+    public static FfiConverterTypeRDetail INSTANCE = new FfiConverterTypeRDetail();
+
+    public override RDetail Read(BigEndianStream stream) {
+        return new RDetail(
+            Guid: FfiConverterString.INSTANCE.Read(stream),
+            Tags: FfiConverterSequenceString.INSTANCE.Read(stream),
+            Url: FfiConverterOptionalString.INSTANCE.Read(stream),
+            EarlyAlerts: FfiConverterSequenceTypeREarlyAlert.INSTANCE.Read(stream),
+            OtherAttachments: FfiConverterUInt32.INSTANCE.Read(stream),
+            Images: FfiConverterSequenceString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RDetail value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Guid)
+            + FfiConverterSequenceString.INSTANCE.AllocationSize(value.Tags)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Url)
+            + FfiConverterSequenceTypeREarlyAlert.INSTANCE.AllocationSize(value.EarlyAlerts)
+            + FfiConverterUInt32.INSTANCE.AllocationSize(value.OtherAttachments)
+            + FfiConverterSequenceString.INSTANCE.AllocationSize(value.Images);
+    }
+
+    public override void Write(RDetail value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Guid, stream);
+            FfiConverterSequenceString.INSTANCE.Write(value.Tags, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Url, stream);
+            FfiConverterSequenceTypeREarlyAlert.INSTANCE.Write(value.EarlyAlerts, stream);
+            FfiConverterUInt32.INSTANCE.Write(value.OtherAttachments, stream);
+            FfiConverterSequenceString.INSTANCE.Write(value.Images, stream);
+    }
+}
+
+
+
+internal record RDueAlarm (
+    string Key, 
+    string ReminderGuid, 
+    string ListGuid, 
+    string Title, 
+    string? Notes, 
+    string? ListTitle, 
+    long FiresAt
+) {
+}
+
+class FfiConverterTypeRDueAlarm: FfiConverterRustBuffer<RDueAlarm> {
+    public static FfiConverterTypeRDueAlarm INSTANCE = new FfiConverterTypeRDueAlarm();
+
+    public override RDueAlarm Read(BigEndianStream stream) {
+        return new RDueAlarm(
+            Key: FfiConverterString.INSTANCE.Read(stream),
+            ReminderGuid: FfiConverterString.INSTANCE.Read(stream),
+            ListGuid: FfiConverterString.INSTANCE.Read(stream),
+            Title: FfiConverterString.INSTANCE.Read(stream),
+            Notes: FfiConverterOptionalString.INSTANCE.Read(stream),
+            ListTitle: FfiConverterOptionalString.INSTANCE.Read(stream),
+            FiresAt: FfiConverterInt64.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RDueAlarm value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Key)
+            + FfiConverterString.INSTANCE.AllocationSize(value.ReminderGuid)
+            + FfiConverterString.INSTANCE.AllocationSize(value.ListGuid)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Title)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Notes)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.ListTitle)
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.FiresAt);
+    }
+
+    public override void Write(RDueAlarm value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Key, stream);
+            FfiConverterString.INSTANCE.Write(value.ReminderGuid, stream);
+            FfiConverterString.INSTANCE.Write(value.ListGuid, stream);
+            FfiConverterString.INSTANCE.Write(value.Title, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Notes, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.ListTitle, stream);
+            FfiConverterInt64.INSTANCE.Write(value.FiresAt, stream);
+    }
+}
+
+
+
+internal record REarlyAlert (
+    string Id, 
+    long Count, 
+    long Unit
+) {
+}
+
+class FfiConverterTypeREarlyAlert: FfiConverterRustBuffer<REarlyAlert> {
+    public static FfiConverterTypeREarlyAlert INSTANCE = new FfiConverterTypeREarlyAlert();
+
+    public override REarlyAlert Read(BigEndianStream stream) {
+        return new REarlyAlert(
+            Id: FfiConverterString.INSTANCE.Read(stream),
+            Count: FfiConverterInt64.INSTANCE.Read(stream),
+            Unit: FfiConverterInt64.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(REarlyAlert value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Id)
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.Count)
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.Unit);
+    }
+
+    public override void Write(REarlyAlert value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Id, stream);
+            FfiConverterInt64.INSTANCE.Write(value.Count, stream);
+            FfiConverterInt64.INSTANCE.Write(value.Unit, stream);
+    }
+}
+
+
+
 /// <summary>
 /// An edit: each field given is changed, each left out stays. `clear_notes` and `clear_due`
 /// take the notes or the date away.
@@ -8827,7 +12145,9 @@ internal record REdit (
     bool ClearDue, 
     bool? Flagged, 
     long? Priority, 
-    string? ListGuid
+    string? ListGuid, 
+    string? ParentGuid, 
+    bool ClearParent
 ) {
 }
 
@@ -8844,7 +12164,9 @@ class FfiConverterTypeREdit: FfiConverterRustBuffer<REdit> {
             ClearDue: FfiConverterBoolean.INSTANCE.Read(stream),
             Flagged: FfiConverterOptionalBoolean.INSTANCE.Read(stream),
             Priority: FfiConverterOptionalInt64.INSTANCE.Read(stream),
-            ListGuid: FfiConverterOptionalString.INSTANCE.Read(stream)
+            ListGuid: FfiConverterOptionalString.INSTANCE.Read(stream),
+            ParentGuid: FfiConverterOptionalString.INSTANCE.Read(stream),
+            ClearParent: FfiConverterBoolean.INSTANCE.Read(stream)
         );
     }
 
@@ -8858,7 +12180,9 @@ class FfiConverterTypeREdit: FfiConverterRustBuffer<REdit> {
             + FfiConverterBoolean.INSTANCE.AllocationSize(value.ClearDue)
             + FfiConverterOptionalBoolean.INSTANCE.AllocationSize(value.Flagged)
             + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.Priority)
-            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.ListGuid);
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.ListGuid)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.ParentGuid)
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.ClearParent);
     }
 
     public override void Write(REdit value, BigEndianStream stream) {
@@ -8871,6 +12195,72 @@ class FfiConverterTypeREdit: FfiConverterRustBuffer<REdit> {
             FfiConverterOptionalBoolean.INSTANCE.Write(value.Flagged, stream);
             FfiConverterOptionalInt64.INSTANCE.Write(value.Priority, stream);
             FfiConverterOptionalString.INSTANCE.Write(value.ListGuid, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.ParentGuid, stream);
+            FfiConverterBoolean.INSTANCE.Write(value.ClearParent, stream);
+    }
+}
+
+
+
+internal record RExtras (
+    RTagEntry[] TagsByReminder, 
+    RCustomCount[] CustomCounts
+) {
+}
+
+class FfiConverterTypeRExtras: FfiConverterRustBuffer<RExtras> {
+    public static FfiConverterTypeRExtras INSTANCE = new FfiConverterTypeRExtras();
+
+    public override RExtras Read(BigEndianStream stream) {
+        return new RExtras(
+            TagsByReminder: FfiConverterSequenceTypeRTagEntry.INSTANCE.Read(stream),
+            CustomCounts: FfiConverterSequenceTypeRCustomCount.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RExtras value) {
+        return 0
+            + FfiConverterSequenceTypeRTagEntry.INSTANCE.AllocationSize(value.TagsByReminder)
+            + FfiConverterSequenceTypeRCustomCount.INSTANCE.AllocationSize(value.CustomCounts);
+    }
+
+    public override void Write(RExtras value, BigEndianStream stream) {
+            FfiConverterSequenceTypeRTagEntry.INSTANCE.Write(value.TagsByReminder, stream);
+            FfiConverterSequenceTypeRCustomCount.INSTANCE.Write(value.CustomCounts, stream);
+    }
+}
+
+
+
+internal record RGroup (
+    string Guid, 
+    string Title, 
+    long SortOrder
+) {
+}
+
+class FfiConverterTypeRGroup: FfiConverterRustBuffer<RGroup> {
+    public static FfiConverterTypeRGroup INSTANCE = new FfiConverterTypeRGroup();
+
+    public override RGroup Read(BigEndianStream stream) {
+        return new RGroup(
+            Guid: FfiConverterString.INSTANCE.Read(stream),
+            Title: FfiConverterString.INSTANCE.Read(stream),
+            SortOrder: FfiConverterInt64.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RGroup value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Guid)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Title)
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.SortOrder);
+    }
+
+    public override void Write(RGroup value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Guid, stream);
+            FfiConverterString.INSTANCE.Write(value.Title, stream);
+            FfiConverterInt64.INSTANCE.Write(value.SortOrder, stream);
     }
 }
 
@@ -8902,7 +12292,11 @@ internal record RItem (
     long Priority, 
     long? CompletedAt, 
     string? ParentGuid, 
-    bool Repeats
+    bool Repeats, 
+    long? RecurFrequency, 
+    long? RecurInterval, 
+    string? Timezone, 
+    string? SectionGuid
 ) {
 }
 
@@ -8921,7 +12315,11 @@ class FfiConverterTypeRItem: FfiConverterRustBuffer<RItem> {
             Priority: FfiConverterInt64.INSTANCE.Read(stream),
             CompletedAt: FfiConverterOptionalInt64.INSTANCE.Read(stream),
             ParentGuid: FfiConverterOptionalString.INSTANCE.Read(stream),
-            Repeats: FfiConverterBoolean.INSTANCE.Read(stream)
+            Repeats: FfiConverterBoolean.INSTANCE.Read(stream),
+            RecurFrequency: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            RecurInterval: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            Timezone: FfiConverterOptionalString.INSTANCE.Read(stream),
+            SectionGuid: FfiConverterOptionalString.INSTANCE.Read(stream)
         );
     }
 
@@ -8937,7 +12335,11 @@ class FfiConverterTypeRItem: FfiConverterRustBuffer<RItem> {
             + FfiConverterInt64.INSTANCE.AllocationSize(value.Priority)
             + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.CompletedAt)
             + FfiConverterOptionalString.INSTANCE.AllocationSize(value.ParentGuid)
-            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Repeats);
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Repeats)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.RecurFrequency)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.RecurInterval)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Timezone)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.SectionGuid);
     }
 
     public override void Write(RItem value, BigEndianStream stream) {
@@ -8952,6 +12354,10 @@ class FfiConverterTypeRItem: FfiConverterRustBuffer<RItem> {
             FfiConverterOptionalInt64.INSTANCE.Write(value.CompletedAt, stream);
             FfiConverterOptionalString.INSTANCE.Write(value.ParentGuid, stream);
             FfiConverterBoolean.INSTANCE.Write(value.Repeats, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.RecurFrequency, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.RecurInterval, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Timezone, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.SectionGuid, stream);
     }
 }
 
@@ -8970,7 +12376,12 @@ internal record RList (
     /// `#rrggbb`, or none for Apple's default.
     /// </summary>
     string? Colour, 
-    uint Open
+    uint Open, 
+    string? Emblem, 
+    string? GroupGuid, 
+    bool Pinned, 
+    long? PinnedAt, 
+    string? Sorting
 ) {
 }
 
@@ -8982,7 +12393,12 @@ class FfiConverterTypeRList: FfiConverterRustBuffer<RList> {
             Guid: FfiConverterString.INSTANCE.Read(stream),
             Title: FfiConverterString.INSTANCE.Read(stream),
             Colour: FfiConverterOptionalString.INSTANCE.Read(stream),
-            Open: FfiConverterUInt32.INSTANCE.Read(stream)
+            Open: FfiConverterUInt32.INSTANCE.Read(stream),
+            Emblem: FfiConverterOptionalString.INSTANCE.Read(stream),
+            GroupGuid: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Pinned: FfiConverterBoolean.INSTANCE.Read(stream),
+            PinnedAt: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            Sorting: FfiConverterOptionalString.INSTANCE.Read(stream)
         );
     }
 
@@ -8991,7 +12407,12 @@ class FfiConverterTypeRList: FfiConverterRustBuffer<RList> {
             + FfiConverterString.INSTANCE.AllocationSize(value.Guid)
             + FfiConverterString.INSTANCE.AllocationSize(value.Title)
             + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Colour)
-            + FfiConverterUInt32.INSTANCE.AllocationSize(value.Open);
+            + FfiConverterUInt32.INSTANCE.AllocationSize(value.Open)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Emblem)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.GroupGuid)
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Pinned)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.PinnedAt)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Sorting);
     }
 
     public override void Write(RList value, BigEndianStream stream) {
@@ -8999,6 +12420,377 @@ class FfiConverterTypeRList: FfiConverterRustBuffer<RList> {
             FfiConverterString.INSTANCE.Write(value.Title, stream);
             FfiConverterOptionalString.INSTANCE.Write(value.Colour, stream);
             FfiConverterUInt32.INSTANCE.Write(value.Open, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Emblem, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.GroupGuid, stream);
+            FfiConverterBoolean.INSTANCE.Write(value.Pinned, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.PinnedAt, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Sorting, stream);
+    }
+}
+
+
+
+internal record RMarks (
+    string Guid, 
+    long[] DaysOfWeek, 
+    bool Urgent, 
+    RPlaceAlarm? Location, 
+    string? Messaging, 
+    string? Url
+) {
+}
+
+class FfiConverterTypeRMarks: FfiConverterRustBuffer<RMarks> {
+    public static FfiConverterTypeRMarks INSTANCE = new FfiConverterTypeRMarks();
+
+    public override RMarks Read(BigEndianStream stream) {
+        return new RMarks(
+            Guid: FfiConverterString.INSTANCE.Read(stream),
+            DaysOfWeek: FfiConverterSequenceInt64.INSTANCE.Read(stream),
+            Urgent: FfiConverterBoolean.INSTANCE.Read(stream),
+            Location: FfiConverterOptionalTypeRPlaceAlarm.INSTANCE.Read(stream),
+            Messaging: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Url: FfiConverterOptionalString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RMarks value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Guid)
+            + FfiConverterSequenceInt64.INSTANCE.AllocationSize(value.DaysOfWeek)
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Urgent)
+            + FfiConverterOptionalTypeRPlaceAlarm.INSTANCE.AllocationSize(value.Location)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Messaging)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Url);
+    }
+
+    public override void Write(RMarks value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Guid, stream);
+            FfiConverterSequenceInt64.INSTANCE.Write(value.DaysOfWeek, stream);
+            FfiConverterBoolean.INSTANCE.Write(value.Urgent, stream);
+            FfiConverterOptionalTypeRPlaceAlarm.INSTANCE.Write(value.Location, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Messaging, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Url, stream);
+    }
+}
+
+
+
+internal record RMessagingPerson (
+    string? Name, 
+    string[] Handles
+) {
+}
+
+class FfiConverterTypeRMessagingPerson: FfiConverterRustBuffer<RMessagingPerson> {
+    public static FfiConverterTypeRMessagingPerson INSTANCE = new FfiConverterTypeRMessagingPerson();
+
+    public override RMessagingPerson Read(BigEndianStream stream) {
+        return new RMessagingPerson(
+            Name: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Handles: FfiConverterSequenceString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RMessagingPerson value) {
+        return 0
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Name)
+            + FfiConverterSequenceString.INSTANCE.AllocationSize(value.Handles);
+    }
+
+    public override void Write(RMessagingPerson value, BigEndianStream stream) {
+            FfiConverterOptionalString.INSTANCE.Write(value.Name, stream);
+            FfiConverterSequenceString.INSTANCE.Write(value.Handles, stream);
+    }
+}
+
+
+
+internal record RMore (
+    string Guid, 
+    RRepeatRule? Repeat, 
+    string? TimeZone, 
+    bool? Urgent, 
+    RPlaceAlarm? Location, 
+    RMessagingPerson? Messaging
+) {
+}
+
+class FfiConverterTypeRMore: FfiConverterRustBuffer<RMore> {
+    public static FfiConverterTypeRMore INSTANCE = new FfiConverterTypeRMore();
+
+    public override RMore Read(BigEndianStream stream) {
+        return new RMore(
+            Guid: FfiConverterString.INSTANCE.Read(stream),
+            Repeat: FfiConverterOptionalTypeRRepeatRule.INSTANCE.Read(stream),
+            TimeZone: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Urgent: FfiConverterOptionalBoolean.INSTANCE.Read(stream),
+            Location: FfiConverterOptionalTypeRPlaceAlarm.INSTANCE.Read(stream),
+            Messaging: FfiConverterOptionalTypeRMessagingPerson.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RMore value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Guid)
+            + FfiConverterOptionalTypeRRepeatRule.INSTANCE.AllocationSize(value.Repeat)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.TimeZone)
+            + FfiConverterOptionalBoolean.INSTANCE.AllocationSize(value.Urgent)
+            + FfiConverterOptionalTypeRPlaceAlarm.INSTANCE.AllocationSize(value.Location)
+            + FfiConverterOptionalTypeRMessagingPerson.INSTANCE.AllocationSize(value.Messaging);
+    }
+
+    public override void Write(RMore value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Guid, stream);
+            FfiConverterOptionalTypeRRepeatRule.INSTANCE.Write(value.Repeat, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.TimeZone, stream);
+            FfiConverterOptionalBoolean.INSTANCE.Write(value.Urgent, stream);
+            FfiConverterOptionalTypeRPlaceAlarm.INSTANCE.Write(value.Location, stream);
+            FfiConverterOptionalTypeRMessagingPerson.INSTANCE.Write(value.Messaging, stream);
+    }
+}
+
+
+
+internal record RPendingChange (
+    long Id, 
+    string Service, 
+    string Record, 
+    string Kind, 
+    string What, 
+    long Tries
+) {
+}
+
+class FfiConverterTypeRPendingChange: FfiConverterRustBuffer<RPendingChange> {
+    public static FfiConverterTypeRPendingChange INSTANCE = new FfiConverterTypeRPendingChange();
+
+    public override RPendingChange Read(BigEndianStream stream) {
+        return new RPendingChange(
+            Id: FfiConverterInt64.INSTANCE.Read(stream),
+            Service: FfiConverterString.INSTANCE.Read(stream),
+            Record: FfiConverterString.INSTANCE.Read(stream),
+            Kind: FfiConverterString.INSTANCE.Read(stream),
+            What: FfiConverterString.INSTANCE.Read(stream),
+            Tries: FfiConverterInt64.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RPendingChange value) {
+        return 0
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.Id)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Service)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Record)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Kind)
+            + FfiConverterString.INSTANCE.AllocationSize(value.What)
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.Tries);
+    }
+
+    public override void Write(RPendingChange value, BigEndianStream stream) {
+            FfiConverterInt64.INSTANCE.Write(value.Id, stream);
+            FfiConverterString.INSTANCE.Write(value.Service, stream);
+            FfiConverterString.INSTANCE.Write(value.Record, stream);
+            FfiConverterString.INSTANCE.Write(value.Kind, stream);
+            FfiConverterString.INSTANCE.Write(value.What, stream);
+            FfiConverterInt64.INSTANCE.Write(value.Tries, stream);
+    }
+}
+
+
+
+internal record RPlaceAlarm (
+    string? Title, 
+    string? Proximity, 
+    string Kind
+) {
+}
+
+class FfiConverterTypeRPlaceAlarm: FfiConverterRustBuffer<RPlaceAlarm> {
+    public static FfiConverterTypeRPlaceAlarm INSTANCE = new FfiConverterTypeRPlaceAlarm();
+
+    public override RPlaceAlarm Read(BigEndianStream stream) {
+        return new RPlaceAlarm(
+            Title: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Proximity: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Kind: FfiConverterString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RPlaceAlarm value) {
+        return 0
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Title)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Proximity)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Kind);
+    }
+
+    public override void Write(RPlaceAlarm value, BigEndianStream stream) {
+            FfiConverterOptionalString.INSTANCE.Write(value.Title, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Proximity, stream);
+            FfiConverterString.INSTANCE.Write(value.Kind, stream);
+    }
+}
+
+
+
+internal record RRepeatRule (
+    long Frequency, 
+    long Interval, 
+    long? EndAt, 
+    long OccurrenceCount, 
+    long[] DaysOfWeek, 
+    string[] Other
+) {
+}
+
+class FfiConverterTypeRRepeatRule: FfiConverterRustBuffer<RRepeatRule> {
+    public static FfiConverterTypeRRepeatRule INSTANCE = new FfiConverterTypeRRepeatRule();
+
+    public override RRepeatRule Read(BigEndianStream stream) {
+        return new RRepeatRule(
+            Frequency: FfiConverterInt64.INSTANCE.Read(stream),
+            Interval: FfiConverterInt64.INSTANCE.Read(stream),
+            EndAt: FfiConverterOptionalInt64.INSTANCE.Read(stream),
+            OccurrenceCount: FfiConverterInt64.INSTANCE.Read(stream),
+            DaysOfWeek: FfiConverterSequenceInt64.INSTANCE.Read(stream),
+            Other: FfiConverterSequenceString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RRepeatRule value) {
+        return 0
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.Frequency)
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.Interval)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.EndAt)
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.OccurrenceCount)
+            + FfiConverterSequenceInt64.INSTANCE.AllocationSize(value.DaysOfWeek)
+            + FfiConverterSequenceString.INSTANCE.AllocationSize(value.Other);
+    }
+
+    public override void Write(RRepeatRule value, BigEndianStream stream) {
+            FfiConverterInt64.INSTANCE.Write(value.Frequency, stream);
+            FfiConverterInt64.INSTANCE.Write(value.Interval, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.EndAt, stream);
+            FfiConverterInt64.INSTANCE.Write(value.OccurrenceCount, stream);
+            FfiConverterSequenceInt64.INSTANCE.Write(value.DaysOfWeek, stream);
+            FfiConverterSequenceString.INSTANCE.Write(value.Other, stream);
+    }
+}
+
+
+
+internal record RSection (
+    string Guid, 
+    string ListGuid, 
+    string Title, 
+    long? CreatedAt
+) {
+}
+
+class FfiConverterTypeRSection: FfiConverterRustBuffer<RSection> {
+    public static FfiConverterTypeRSection INSTANCE = new FfiConverterTypeRSection();
+
+    public override RSection Read(BigEndianStream stream) {
+        return new RSection(
+            Guid: FfiConverterString.INSTANCE.Read(stream),
+            ListGuid: FfiConverterString.INSTANCE.Read(stream),
+            Title: FfiConverterString.INSTANCE.Read(stream),
+            CreatedAt: FfiConverterOptionalInt64.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RSection value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Guid)
+            + FfiConverterString.INSTANCE.AllocationSize(value.ListGuid)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Title)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.CreatedAt);
+    }
+
+    public override void Write(RSection value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Guid, stream);
+            FfiConverterString.INSTANCE.Write(value.ListGuid, stream);
+            FfiConverterString.INSTANCE.Write(value.Title, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.CreatedAt, stream);
+    }
+}
+
+
+
+internal record RSmartList (
+    string Guid, 
+    string Kind, 
+    string? Title, 
+    string? Colour, 
+    string? Emblem, 
+    bool Pinned, 
+    string? Sorting
+) {
+}
+
+class FfiConverterTypeRSmartList: FfiConverterRustBuffer<RSmartList> {
+    public static FfiConverterTypeRSmartList INSTANCE = new FfiConverterTypeRSmartList();
+
+    public override RSmartList Read(BigEndianStream stream) {
+        return new RSmartList(
+            Guid: FfiConverterString.INSTANCE.Read(stream),
+            Kind: FfiConverterString.INSTANCE.Read(stream),
+            Title: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Colour: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Emblem: FfiConverterOptionalString.INSTANCE.Read(stream),
+            Pinned: FfiConverterBoolean.INSTANCE.Read(stream),
+            Sorting: FfiConverterOptionalString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RSmartList value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Guid)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Kind)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Title)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Colour)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Emblem)
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Pinned)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Sorting);
+    }
+
+    public override void Write(RSmartList value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Guid, stream);
+            FfiConverterString.INSTANCE.Write(value.Kind, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Title, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Colour, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Emblem, stream);
+            FfiConverterBoolean.INSTANCE.Write(value.Pinned, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Sorting, stream);
+    }
+}
+
+
+
+internal record RSmartListContents (
+    RItem[] Reminders, 
+    string[] Unknown
+) {
+}
+
+class FfiConverterTypeRSmartListContents: FfiConverterRustBuffer<RSmartListContents> {
+    public static FfiConverterTypeRSmartListContents INSTANCE = new FfiConverterTypeRSmartListContents();
+
+    public override RSmartListContents Read(BigEndianStream stream) {
+        return new RSmartListContents(
+            Reminders: FfiConverterSequenceTypeRItem.INSTANCE.Read(stream),
+            Unknown: FfiConverterSequenceString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RSmartListContents value) {
+        return 0
+            + FfiConverterSequenceTypeRItem.INSTANCE.AllocationSize(value.Reminders)
+            + FfiConverterSequenceString.INSTANCE.AllocationSize(value.Unknown);
+    }
+
+    public override void Write(RSmartListContents value, BigEndianStream stream) {
+            FfiConverterSequenceTypeRItem.INSTANCE.Write(value.Reminders, stream);
+            FfiConverterSequenceString.INSTANCE.Write(value.Unknown, stream);
     }
 }
 
@@ -9070,6 +12862,66 @@ class FfiConverterTypeRSync: FfiConverterRustBuffer<RSync> {
             FfiConverterUInt32.INSTANCE.Write(value.Waiting, stream);
             FfiConverterSequenceString.INSTANCE.Write(value.Refused, stream);
             FfiConverterBoolean.INSTANCE.Write(value.Paused, stream);
+    }
+}
+
+
+
+internal record RTagCount (
+    string Name, 
+    uint Open
+) {
+}
+
+class FfiConverterTypeRTagCount: FfiConverterRustBuffer<RTagCount> {
+    public static FfiConverterTypeRTagCount INSTANCE = new FfiConverterTypeRTagCount();
+
+    public override RTagCount Read(BigEndianStream stream) {
+        return new RTagCount(
+            Name: FfiConverterString.INSTANCE.Read(stream),
+            Open: FfiConverterUInt32.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RTagCount value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Name)
+            + FfiConverterUInt32.INSTANCE.AllocationSize(value.Open);
+    }
+
+    public override void Write(RTagCount value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Name, stream);
+            FfiConverterUInt32.INSTANCE.Write(value.Open, stream);
+    }
+}
+
+
+
+internal record RTagEntry (
+    string ReminderGuid, 
+    string[] Tags
+) {
+}
+
+class FfiConverterTypeRTagEntry: FfiConverterRustBuffer<RTagEntry> {
+    public static FfiConverterTypeRTagEntry INSTANCE = new FfiConverterTypeRTagEntry();
+
+    public override RTagEntry Read(BigEndianStream stream) {
+        return new RTagEntry(
+            ReminderGuid: FfiConverterString.INSTANCE.Read(stream),
+            Tags: FfiConverterSequenceString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(RTagEntry value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.ReminderGuid)
+            + FfiConverterSequenceString.INSTANCE.AllocationSize(value.Tags);
+    }
+
+    public override void Write(RTagEntry value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.ReminderGuid, stream);
+            FfiConverterSequenceString.INSTANCE.Write(value.Tags, stream);
     }
 }
 
@@ -9353,7 +13205,16 @@ internal enum DataState: int {
     /// <summary>
     /// "Access iCloud Data on the Web" is off: nothing opens until it is on.
     /// </summary>
-    WebAccessOff
+    WebAccessOff,
+    /// <summary>
+    /// New iCloud terms to agree to at icloud.com (`termsUpdateNeeded`): Apple opens only part
+    /// of a web session until then, and every service fails (#5, #374). Clears by itself.
+    /// </summary>
+    Terms,
+    /// <summary>
+    /// The Apple Account to finish at icloud.com (`isRepairNeeded`): the same, for that.
+    /// </summary>
+    Repair
 }
 
 class FfiConverterTypeDataState: FfiConverterRustBuffer<DataState> {
@@ -9367,6 +13228,8 @@ class FfiConverterTypeDataState: FfiConverterRustBuffer<DataState> {
             case 3: return DataState.Needed;
             case 4: return DataState.NotSent;
             case 5: return DataState.WebAccessOff;
+            case 6: return DataState.Terms;
+            case 7: return DataState.Repair;
             default: throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeDataState.Read()", value));
         }
     }
@@ -9382,6 +13245,8 @@ class FfiConverterTypeDataState: FfiConverterRustBuffer<DataState> {
             case DataState.Needed: stream.WriteInt(3); break;
             case DataState.NotSent: stream.WriteInt(4); break;
             case DataState.WebAccessOff: stream.WriteInt(5); break;
+            case DataState.Terms: stream.WriteInt(6); break;
+            case DataState.Repair: stream.WriteInt(7); break;
             default: throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeDataState.Write()", value));
         }
     }
@@ -9497,6 +13362,105 @@ class FfiConverterTypeNPart: FfiConverterRustBuffer<NPart> {
             case NPart.File: stream.WriteInt(1); break;
             case NPart.Picture: stream.WriteInt(2); break;
             default: throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeNPart.Write()", value));
+        }
+    }
+}
+
+
+
+
+
+
+
+internal record NTableChange {
+    
+    public record SetCell (
+        uint Row,
+        uint Column,
+        string Text
+    ) : NTableChange {}
+    
+    public record InsertLine (
+        bool Column,
+        uint Index
+    ) : NTableChange {}
+    
+    public record RemoveLine (
+        bool Column,
+        uint Index
+    ) : NTableChange {}
+    
+
+    
+}
+
+class FfiConverterTypeNTableChange : FfiConverterRustBuffer<NTableChange>{
+    public static FfiConverterRustBuffer<NTableChange> INSTANCE = new FfiConverterTypeNTableChange();
+
+    public override NTableChange Read(BigEndianStream stream) {
+        var value = stream.ReadInt();
+        switch (value) {
+            case 1:
+                return new NTableChange.SetCell(
+                    FfiConverterUInt32.INSTANCE.Read(stream),
+                    FfiConverterUInt32.INSTANCE.Read(stream),
+                    FfiConverterString.INSTANCE.Read(stream)
+                );
+            case 2:
+                return new NTableChange.InsertLine(
+                    FfiConverterBoolean.INSTANCE.Read(stream),
+                    FfiConverterUInt32.INSTANCE.Read(stream)
+                );
+            case 3:
+                return new NTableChange.RemoveLine(
+                    FfiConverterBoolean.INSTANCE.Read(stream),
+                    FfiConverterUInt32.INSTANCE.Read(stream)
+                );
+            default:
+                throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeNTableChange.Read()", value));
+        }
+    }
+
+    public override int AllocationSize(NTableChange value) {
+        switch (value) {
+            case NTableChange.SetCell variant_value:
+                return 4
+                    + FfiConverterUInt32.INSTANCE.AllocationSize(variant_value.Row)
+                    + FfiConverterUInt32.INSTANCE.AllocationSize(variant_value.Column)
+                    + FfiConverterString.INSTANCE.AllocationSize(variant_value.Text);
+            case NTableChange.InsertLine variant_value:
+                return 4
+                    + FfiConverterBoolean.INSTANCE.AllocationSize(variant_value.Column)
+                    + FfiConverterUInt32.INSTANCE.AllocationSize(variant_value.Index);
+            case NTableChange.RemoveLine variant_value:
+                return 4
+                    + FfiConverterBoolean.INSTANCE.AllocationSize(variant_value.Column)
+                    + FfiConverterUInt32.INSTANCE.AllocationSize(variant_value.Index);
+            default:
+                throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeNTableChange.AllocationSize()", value));
+        }
+    }
+
+    public override void Write(NTableChange value, BigEndianStream stream) {
+        switch (value) {
+            case NTableChange.SetCell variant_value:
+                stream.WriteInt(1);
+                FfiConverterUInt32.INSTANCE.Write(variant_value.Row, stream);
+                FfiConverterUInt32.INSTANCE.Write(variant_value.Column, stream);
+                FfiConverterString.INSTANCE.Write(variant_value.Text, stream);
+                break;
+            case NTableChange.InsertLine variant_value:
+                stream.WriteInt(2);
+                FfiConverterBoolean.INSTANCE.Write(variant_value.Column, stream);
+                FfiConverterUInt32.INSTANCE.Write(variant_value.Index, stream);
+                break;
+            case NTableChange.RemoveLine variant_value:
+                stream.WriteInt(3);
+                FfiConverterBoolean.INSTANCE.Write(variant_value.Column, stream);
+                FfiConverterUInt32.INSTANCE.Write(variant_value.Index, stream);
+                break;
+            default:
+                throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeNTableChange.Write()", value));
         }
     }
 }
@@ -10079,6 +14043,118 @@ class FfiConverterTypePhotoEdit : FfiConverterRustBuffer<PhotoEdit>{
 
 
 
+internal record PushEvent {
+    
+    public record Changed (
+        string Service
+    ) : PushEvent {}
+    
+    public record ChannelUp: PushEvent {}
+    
+    
+    public record ChannelDown (
+        string Reason
+    ) : PushEvent {}
+    
+    public record ReauthRequired: PushEvent {}
+    
+    
+    public record Timeout: PushEvent {}
+    
+    
+    public record Stopped: PushEvent {}
+    
+    
+
+    
+}
+
+class FfiConverterTypePushEvent : FfiConverterRustBuffer<PushEvent>{
+    public static FfiConverterRustBuffer<PushEvent> INSTANCE = new FfiConverterTypePushEvent();
+
+    public override PushEvent Read(BigEndianStream stream) {
+        var value = stream.ReadInt();
+        switch (value) {
+            case 1:
+                return new PushEvent.Changed(
+                    FfiConverterString.INSTANCE.Read(stream)
+                );
+            case 2:
+                return new PushEvent.ChannelUp(
+                );
+            case 3:
+                return new PushEvent.ChannelDown(
+                    FfiConverterString.INSTANCE.Read(stream)
+                );
+            case 4:
+                return new PushEvent.ReauthRequired(
+                );
+            case 5:
+                return new PushEvent.Timeout(
+                );
+            case 6:
+                return new PushEvent.Stopped(
+                );
+            default:
+                throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypePushEvent.Read()", value));
+        }
+    }
+
+    public override int AllocationSize(PushEvent value) {
+        switch (value) {
+            case PushEvent.Changed variant_value:
+                return 4
+                    + FfiConverterString.INSTANCE.AllocationSize(variant_value.Service);
+            case PushEvent.ChannelUp variant_value:
+                return 4;
+            case PushEvent.ChannelDown variant_value:
+                return 4
+                    + FfiConverterString.INSTANCE.AllocationSize(variant_value.Reason);
+            case PushEvent.ReauthRequired variant_value:
+                return 4;
+            case PushEvent.Timeout variant_value:
+                return 4;
+            case PushEvent.Stopped variant_value:
+                return 4;
+            default:
+                throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypePushEvent.AllocationSize()", value));
+        }
+    }
+
+    public override void Write(PushEvent value, BigEndianStream stream) {
+        switch (value) {
+            case PushEvent.Changed variant_value:
+                stream.WriteInt(1);
+                FfiConverterString.INSTANCE.Write(variant_value.Service, stream);
+                break;
+            case PushEvent.ChannelUp variant_value:
+                stream.WriteInt(2);
+                break;
+            case PushEvent.ChannelDown variant_value:
+                stream.WriteInt(3);
+                FfiConverterString.INSTANCE.Write(variant_value.Reason, stream);
+                break;
+            case PushEvent.ReauthRequired variant_value:
+                stream.WriteInt(4);
+                break;
+            case PushEvent.Timeout variant_value:
+                stream.WriteInt(5);
+                break;
+            case PushEvent.Stopped variant_value:
+                stream.WriteInt(6);
+                break;
+            default:
+                throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypePushEvent.Write()", value));
+        }
+    }
+}
+
+
+
+
+
+
+
 /// <summary>
 /// Which reminders: a list's, or one of Reminders' own lists.
 /// </summary>
@@ -10512,6 +14588,45 @@ class FfiConverterTypeSignIn: FfiConverterRustBuffer<SignIn> {
 
 
 
+internal enum WindowPresence: int {
+    Focused,
+    Open,
+    Hidden
+}
+
+class FfiConverterTypeWindowPresence: FfiConverterRustBuffer<WindowPresence> {
+    public static FfiConverterTypeWindowPresence INSTANCE = new FfiConverterTypeWindowPresence();
+
+    public override WindowPresence Read(BigEndianStream stream) {
+        var value = stream.ReadInt();
+        switch (value) {
+            case 1: return WindowPresence.Focused;
+            case 2: return WindowPresence.Open;
+            case 3: return WindowPresence.Hidden;
+            default: throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeWindowPresence.Read()", value));
+        }
+    }
+
+    public override int AllocationSize(WindowPresence value) {
+        return 4;
+    }
+
+    public override void Write(WindowPresence value, BigEndianStream stream) {
+        switch (value) {
+            case WindowPresence.Focused: stream.WriteInt(1); break;
+            case WindowPresence.Open: stream.WriteInt(2); break;
+            case WindowPresence.Hidden: stream.WriteInt(3); break;
+            default: throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeWindowPresence.Write()", value));
+        }
+    }
+}
+
+
+
+
+
+
+
 /// <summary>
 /// How sending a held file went.
 /// </summary>
@@ -10916,6 +15031,99 @@ class FfiConverterOptionalTypePhotoRef: FfiConverterRustBuffer<PhotoRef?> {
 
 
 
+class FfiConverterOptionalTypeRMessagingPerson: FfiConverterRustBuffer<RMessagingPerson?> {
+    public static FfiConverterOptionalTypeRMessagingPerson INSTANCE = new FfiConverterOptionalTypeRMessagingPerson();
+
+    public override RMessagingPerson? Read(BigEndianStream stream) {
+        if (stream.ReadByte() == 0) {
+            return null;
+        }
+        return FfiConverterTypeRMessagingPerson.INSTANCE.Read(stream);
+    }
+
+    public override int AllocationSize(RMessagingPerson? value) {
+        if (value == null) {
+            return 1;
+        } else {
+            return 1 + FfiConverterTypeRMessagingPerson.INSTANCE.AllocationSize((RMessagingPerson)value);
+        }
+    }
+
+    public override void Write(RMessagingPerson? value, BigEndianStream stream) {
+        if (value == null) {
+            stream.WriteByte(0);
+        } else {
+            stream.WriteByte(1);
+            FfiConverterTypeRMessagingPerson.INSTANCE.Write((RMessagingPerson)value, stream);
+        }
+    }
+}
+
+
+
+
+class FfiConverterOptionalTypeRPlaceAlarm: FfiConverterRustBuffer<RPlaceAlarm?> {
+    public static FfiConverterOptionalTypeRPlaceAlarm INSTANCE = new FfiConverterOptionalTypeRPlaceAlarm();
+
+    public override RPlaceAlarm? Read(BigEndianStream stream) {
+        if (stream.ReadByte() == 0) {
+            return null;
+        }
+        return FfiConverterTypeRPlaceAlarm.INSTANCE.Read(stream);
+    }
+
+    public override int AllocationSize(RPlaceAlarm? value) {
+        if (value == null) {
+            return 1;
+        } else {
+            return 1 + FfiConverterTypeRPlaceAlarm.INSTANCE.AllocationSize((RPlaceAlarm)value);
+        }
+    }
+
+    public override void Write(RPlaceAlarm? value, BigEndianStream stream) {
+        if (value == null) {
+            stream.WriteByte(0);
+        } else {
+            stream.WriteByte(1);
+            FfiConverterTypeRPlaceAlarm.INSTANCE.Write((RPlaceAlarm)value, stream);
+        }
+    }
+}
+
+
+
+
+class FfiConverterOptionalTypeRRepeatRule: FfiConverterRustBuffer<RRepeatRule?> {
+    public static FfiConverterOptionalTypeRRepeatRule INSTANCE = new FfiConverterOptionalTypeRRepeatRule();
+
+    public override RRepeatRule? Read(BigEndianStream stream) {
+        if (stream.ReadByte() == 0) {
+            return null;
+        }
+        return FfiConverterTypeRRepeatRule.INSTANCE.Read(stream);
+    }
+
+    public override int AllocationSize(RRepeatRule? value) {
+        if (value == null) {
+            return 1;
+        } else {
+            return 1 + FfiConverterTypeRRepeatRule.INSTANCE.AllocationSize((RRepeatRule)value);
+        }
+    }
+
+    public override void Write(RRepeatRule? value, BigEndianStream stream) {
+        if (value == null) {
+            stream.WriteByte(0);
+        } else {
+            stream.WriteByte(1);
+            FfiConverterTypeRRepeatRule.INSTANCE.Write((RRepeatRule)value, stream);
+        }
+    }
+}
+
+
+
+
 class FfiConverterOptionalTypeRepeat: FfiConverterRustBuffer<Repeat?> {
     public static FfiConverterOptionalTypeRepeat INSTANCE = new FfiConverterOptionalTypeRepeat();
 
@@ -11002,6 +15210,37 @@ class FfiConverterOptionalSequenceTypeAddress: FfiConverterRustBuffer<Address[]?
         } else {
             stream.WriteByte(1);
             FfiConverterSequenceTypeAddress.INSTANCE.Write((Address[])value, stream);
+        }
+    }
+}
+
+
+
+
+class FfiConverterOptionalSequenceSequenceString: FfiConverterRustBuffer<string[][]?> {
+    public static FfiConverterOptionalSequenceSequenceString INSTANCE = new FfiConverterOptionalSequenceSequenceString();
+
+    public override string[][]? Read(BigEndianStream stream) {
+        if (stream.ReadByte() == 0) {
+            return null;
+        }
+        return FfiConverterSequenceSequenceString.INSTANCE.Read(stream);
+    }
+
+    public override int AllocationSize(string[][]? value) {
+        if (value == null) {
+            return 1;
+        } else {
+            return 1 + FfiConverterSequenceSequenceString.INSTANCE.AllocationSize((string[][])value);
+        }
+    }
+
+    public override void Write(string[][]? value, BigEndianStream stream) {
+        if (value == null) {
+            stream.WriteByte(0);
+        } else {
+            stream.WriteByte(1);
+            FfiConverterSequenceSequenceString.INSTANCE.Write((string[][])value, stream);
         }
     }
 }
@@ -11469,6 +15708,52 @@ class FfiConverterSequenceTypeMethod: FfiConverterRustBuffer<Method[]> {
 
 
 
+class FfiConverterSequenceTypeNFirstPicture: FfiConverterRustBuffer<NFirstPicture[]> {
+    public static FfiConverterSequenceTypeNFirstPicture INSTANCE = new FfiConverterSequenceTypeNFirstPicture();
+
+    public override NFirstPicture[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new NFirstPicture[length];
+        var readFn = FfiConverterTypeNFirstPicture.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(NFirstPicture[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeNFirstPicture.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(NFirstPicture[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeNFirstPicture.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
 class FfiConverterSequenceTypeNFolder: FfiConverterRustBuffer<NFolder[]> {
     public static FfiConverterSequenceTypeNFolder INSTANCE = new FfiConverterSequenceTypeNFolder();
 
@@ -11883,6 +16168,190 @@ class FfiConverterSequenceTypePhoneEvent: FfiConverterRustBuffer<PhoneEvent[]> {
 
 
 
+class FfiConverterSequenceTypeRCustomCount: FfiConverterRustBuffer<RCustomCount[]> {
+    public static FfiConverterSequenceTypeRCustomCount INSTANCE = new FfiConverterSequenceTypeRCustomCount();
+
+    public override RCustomCount[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new RCustomCount[length];
+        var readFn = FfiConverterTypeRCustomCount.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(RCustomCount[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeRCustomCount.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(RCustomCount[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeRCustomCount.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeRDueAlarm: FfiConverterRustBuffer<RDueAlarm[]> {
+    public static FfiConverterSequenceTypeRDueAlarm INSTANCE = new FfiConverterSequenceTypeRDueAlarm();
+
+    public override RDueAlarm[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new RDueAlarm[length];
+        var readFn = FfiConverterTypeRDueAlarm.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(RDueAlarm[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeRDueAlarm.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(RDueAlarm[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeRDueAlarm.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeREarlyAlert: FfiConverterRustBuffer<REarlyAlert[]> {
+    public static FfiConverterSequenceTypeREarlyAlert INSTANCE = new FfiConverterSequenceTypeREarlyAlert();
+
+    public override REarlyAlert[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new REarlyAlert[length];
+        var readFn = FfiConverterTypeREarlyAlert.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(REarlyAlert[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeREarlyAlert.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(REarlyAlert[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeREarlyAlert.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeRGroup: FfiConverterRustBuffer<RGroup[]> {
+    public static FfiConverterSequenceTypeRGroup INSTANCE = new FfiConverterSequenceTypeRGroup();
+
+    public override RGroup[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new RGroup[length];
+        var readFn = FfiConverterTypeRGroup.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(RGroup[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeRGroup.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(RGroup[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeRGroup.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
 class FfiConverterSequenceTypeRItem: FfiConverterRustBuffer<RItem[]> {
     public static FfiConverterSequenceTypeRItem INSTANCE = new FfiConverterSequenceTypeRItem();
 
@@ -11968,6 +16437,282 @@ class FfiConverterSequenceTypeRList: FfiConverterRustBuffer<RList[]> {
 
         stream.WriteInt(value.Length);
         var writerFn = FfiConverterTypeRList.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeRMarks: FfiConverterRustBuffer<RMarks[]> {
+    public static FfiConverterSequenceTypeRMarks INSTANCE = new FfiConverterSequenceTypeRMarks();
+
+    public override RMarks[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new RMarks[length];
+        var readFn = FfiConverterTypeRMarks.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(RMarks[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeRMarks.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(RMarks[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeRMarks.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeRPendingChange: FfiConverterRustBuffer<RPendingChange[]> {
+    public static FfiConverterSequenceTypeRPendingChange INSTANCE = new FfiConverterSequenceTypeRPendingChange();
+
+    public override RPendingChange[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new RPendingChange[length];
+        var readFn = FfiConverterTypeRPendingChange.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(RPendingChange[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeRPendingChange.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(RPendingChange[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeRPendingChange.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeRSection: FfiConverterRustBuffer<RSection[]> {
+    public static FfiConverterSequenceTypeRSection INSTANCE = new FfiConverterSequenceTypeRSection();
+
+    public override RSection[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new RSection[length];
+        var readFn = FfiConverterTypeRSection.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(RSection[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeRSection.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(RSection[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeRSection.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeRSmartList: FfiConverterRustBuffer<RSmartList[]> {
+    public static FfiConverterSequenceTypeRSmartList INSTANCE = new FfiConverterSequenceTypeRSmartList();
+
+    public override RSmartList[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new RSmartList[length];
+        var readFn = FfiConverterTypeRSmartList.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(RSmartList[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeRSmartList.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(RSmartList[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeRSmartList.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeRTagCount: FfiConverterRustBuffer<RTagCount[]> {
+    public static FfiConverterSequenceTypeRTagCount INSTANCE = new FfiConverterSequenceTypeRTagCount();
+
+    public override RTagCount[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new RTagCount[length];
+        var readFn = FfiConverterTypeRTagCount.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(RTagCount[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeRTagCount.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(RTagCount[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeRTagCount.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeRTagEntry: FfiConverterRustBuffer<RTagEntry[]> {
+    public static FfiConverterSequenceTypeRTagEntry INSTANCE = new FfiConverterSequenceTypeRTagEntry();
+
+    public override RTagEntry[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new RTagEntry[length];
+        var readFn = FfiConverterTypeRTagEntry.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(RTagEntry[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeRTagEntry.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(RTagEntry[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeRTagEntry.INSTANCE.Write;
         value.ForEach(item => writerFn(item, stream));
     }
 }
@@ -12106,6 +16851,52 @@ class FfiConverterSequenceTypePhoneList: FfiConverterRustBuffer<PhoneList[]> {
 
         stream.WriteInt(value.Length);
         var writerFn = FfiConverterTypePhoneList.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceSequenceString: FfiConverterRustBuffer<string[][]> {
+    public static FfiConverterSequenceSequenceString INSTANCE = new FfiConverterSequenceSequenceString();
+
+    public override string[][]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new string[length][];
+        var readFn = FfiConverterSequenceString.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(string[][]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterSequenceString.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(string[][] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterSequenceString.INSTANCE.Write;
         value.ForEach(item => writerFn(item, stream));
     }
 }
