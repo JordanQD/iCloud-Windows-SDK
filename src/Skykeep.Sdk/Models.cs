@@ -66,7 +66,6 @@ public sealed record ReminderItem(string Id, string ListId, string Title, string
     public long? RecurInterval { get; init; }
     public string? TimeZone { get; init; }
     public string? SectionId { get; init; }
-    public long? CreatedUnixSeconds { get; init; }
 }
 public sealed record ReminderCounts(uint Today, uint Scheduled, uint Flagged, uint All, uint Completed);
 
