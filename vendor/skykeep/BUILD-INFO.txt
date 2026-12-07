@@ -1,7 +1,10 @@
-Skykeep version: v0.1.46
-Skykeep commit: 295949025d49891203b4a2ee45dffe6392171da4
+Skykeep version: v0.1.60
+Skykeep commit: 744573428a8e1b713921158a806e672cd9e10431
 Target: x86_64-pc-windows-msvc
 Binding generator: v0.12.0+v0.32.0
+Windows Notes extension: 1
+Windows Reminders extension: 1
+Windows Sync extension: 1
 rustc 1.98.1 (48a229cea 2026-09-01)
 cargo 1.98.1 (797e8a9bc 2026-08-05)
 Managed-only compatibility patch: RView.Completed -> RView.CompletedOnly

@@ -69,6 +69,7 @@ mod windows_selected_note_tests {
             records: vec![record],
             token: Some("tok-1".into()),
             incremental: false,
+            shared: None,
         };
         let (folders, notes, token) = apply_cloudkit(&mut library, fetch).unwrap();
         assert_eq!((folders, notes, token.as_deref()), (0, 1, Some("tok-1")));
@@ -95,6 +96,7 @@ mod windows_selected_note_tests {
             records: vec![initial],
             token: Some("tok-1".into()),
             incremental: false,
+            shared: None,
         }).unwrap();
         assert!(library.note("LOCKED-1").unwrap().is_some());
 
@@ -109,6 +111,7 @@ mod windows_selected_note_tests {
             records: vec![marked],
             token: Some("tok-2".into()),
             incremental: true,
+            shared: None,
         }).unwrap();
         assert!(library.note("LOCKED-1").unwrap().is_none());
     }
@@ -128,6 +131,7 @@ mod windows_selected_note_tests {
             records: vec![initial],
             token: Some("tok-1".into()),
             incremental: false,
+            shared: None,
         }).unwrap();
         assert!(library.note("LOCKED-2").unwrap().is_some());
 
@@ -139,6 +143,7 @@ mod windows_selected_note_tests {
             records: vec![tombstone],
             token: Some("tok-2".into()),
             incremental: true,
+            shared: None,
         }).unwrap();
         assert!(library.note("LOCKED-2").unwrap().is_none());
     }
@@ -158,6 +163,7 @@ mod windows_selected_note_tests {
             records: vec![initial],
             token: Some("tok-1".into()),
             incremental: false,
+            shared: None,
         }).unwrap();
 
         let user_specific = serde_json::json!({
@@ -172,7 +178,53 @@ mod windows_selected_note_tests {
             records: vec![user_specific],
             token: Some("tok-2".into()),
             incremental: true,
+            shared: None,
         }).unwrap();
         assert!(library.note("LOCKED-3").unwrap().is_none());
+    }
+
+    #[test]
+    fn locked_note_unlock_accepts_string_float_and_12_byte_iv() {
+        use aes_gcm::aead::consts::U12;
+        use aes_gcm::aead::{generic_array::GenericArray, AeadInPlace, KeyInit};
+        use base64::{engine::general_purpose::STANDARD as B64, Engine};
+
+        let document = B64
+            .decode(crate::ckdocument::text_to_base64("Secret 12-byte IV"))
+            .unwrap();
+        let salt = b"0123456789abcdef".to_vec();
+        let iterations: u32 = 2000;
+        let mut kek = [0u8; 16];
+        pbkdf2::pbkdf2_hmac::<sha2::Sha256>(b"hunter2", &salt, iterations, &mut kek);
+        let note_key: [u8; 16] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+        let mut wrapped = [0u8; 24];
+        aes_kw::KekAes128::from(kek).wrap(&note_key, &mut wrapped).unwrap();
+        let iv = b"twelve-bytes".to_vec();
+        let mut body = document.clone();
+        let tag = aes_gcm::AesGcm::<aes::Aes128, U12>::new_from_slice(&note_key)
+            .unwrap()
+            .encrypt_in_place_detached(GenericArray::from_slice(&iv), b"", &mut body)
+            .unwrap();
+
+        for iter_value in [
+            serde_json::json!("2000"),
+            serde_json::json!(2000.0),
+            serde_json::json!(B64.encode(2000_u32.to_be_bytes())),
+        ] {
+            let record = serde_json::json!({
+                "recordName": "LOCKED-12",
+                "recordType": "PasswordProtectedNote",
+                "fields": {
+                    "CryptoSalt": { "type": "BYTES", "value": B64.encode(&salt) },
+                    "CryptoIterationCount": { "type": "INT64", "value": iter_value },
+                    "CryptoWrappedKey": { "type": "BYTES", "value": B64.encode(wrapped) },
+                    "CryptoInitializationVector": { "type": "BYTES", "value": B64.encode(&iv) },
+                    "CryptoTag": { "type": "BYTES", "value": B64.encode(tag) },
+                    "TextDataEncrypted": { "type": "ENCRYPTED_BYTES", "value": B64.encode(&body) },
+                }
+            });
+            let opened = locked::unlock(&record, "hunter2").unwrap();
+            assert_eq!(opened.body, "Secret 12-byte IV");
+        }
     }
 }

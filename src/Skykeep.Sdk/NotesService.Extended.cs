@@ -146,6 +146,28 @@ public sealed partial class NotesService
         return client.WriteAsync(account => account.NoteCreateSubfolder(parentFolderId, title));
     }
 
+    /// <summary>Returns the first picture, drawing, or document-preview attachment ID for every note that has one.</summary>
+    public Task<IReadOnlyDictionary<string, string>> GetFirstPicturesAsync() =>
+        client.ReadAsync<IReadOnlyDictionary<string, string>>(account =>
+            account.NoteFirstPictures().ToDictionary(
+                entry => entry.NoteGuid,
+                entry => entry.AttachmentId,
+                StringComparer.Ordinal));
+
+    /// <summary>Renders a downloaded Apple Notes drawing PNG into a transparent light- or dark-theme ink PNG.</summary>
+    public Task RenderDrawingInkAsync(string sourcePath, string destinationPath, bool darkMode)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sourcePath);
+        ArgumentException.ThrowIfNullOrWhiteSpace(destinationPath);
+        string src = Path.GetFullPath(sourcePath);
+        string dst = Path.GetFullPath(destinationPath);
+        return client.ReadAsync(account =>
+        {
+            account.NoteRenderDrawingInk(src, dst, darkMode);
+            return true;
+        });
+    }
+
     private Task<NoteTable> WriteTableAsync(string id, NTableChange change)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);

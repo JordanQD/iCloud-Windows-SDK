@@ -6,28 +6,211 @@ $notes = [IO.File]::ReadAllText($source).Replace([string][char]13 + [char]10, [s
 $lf = [char]10
 
 function Replace-Once([string] $text, [string] $before, [string] $after) {
-    if ([regex]::Matches($text, [regex]::Escape($before)).Count -ne 1) {
-        throw "Unexpected upstream Notes source near '$before'."
+    $b = $before.Replace([string][char]13 + [char]10, [string][char]10)
+    $a = $after.Replace([string][char]13 + [char]10, [string][char]10)
+    if ([regex]::Matches($text, [regex]::Escape($b)).Count -ne 1) {
+        throw "Unexpected upstream Notes source near '$b'."
     }
-    $text.Replace($before, $after)
+    $text.Replace($b, $a)
 }
+
+# 1. Extend quince-mobile/src/notes.rs structs & mappers for Windows SDK 0.1.60-win.1
+$notes = Replace-Once $notes @'
+pub struct NFolder {
+    pub guid: String,
+    pub title: String,
+    pub parent_guid: Option<String>,
+    pub count: u32,
+    /// Recently Deleted: notes waiting to be purged, shown on their own.
+    pub trash: bool,
+}
+'@ @'
+pub struct NFolder {
+    pub guid: String,
+    pub title: String,
+    pub parent_guid: Option<String>,
+    pub count: u32,
+    /// Recently Deleted: notes waiting to be purged, shown on their own.
+    pub trash: bool,
+    pub shared_by: Option<String>,
+}
+'@
+
+$notes = Replace-Once $notes @'
+pub struct NItem {
+    pub guid: String,
+    pub folder_guid: Option<String>,
+    pub title: String,
+    pub snippet: Option<String>,
+    /// Unix seconds.
+    pub modified_at: Option<i64>,
+    pub pinned: bool,
+    pub locked: bool,
+}
+'@ @'
+pub struct NItem {
+    pub guid: String,
+    pub folder_guid: Option<String>,
+    pub title: String,
+    pub snippet: Option<String>,
+    /// Unix seconds.
+    pub modified_at: Option<i64>,
+    pub pinned: bool,
+    pub locked: bool,
+    pub created_at: Option<i64>,
+    pub shared_by: Option<String>,
+}
+'@
 
 $notes = Replace-Once $notes "#[derive(uniffi::Record)]$($lf)pub struct NSpan" "#[derive(uniffi::Record, PartialEq)]$($lf)pub struct NSpan"
 $notes = Replace-Once $notes "    pub emphasis: Option<u32>,$($lf)}" "    pub emphasis: Option<u32>,$($lf)    pub list_start: Option<u32>,$($lf)}"
+
+$notes = Replace-Once $notes @'
+pub struct NDoc {
+    pub guid: String,
+    pub folder_guid: Option<String>,
+    pub title: String,
+    pub text: String,
+    pub spans: Vec<NSpan>,
+    pub pinned: bool,
+    pub locked: bool,
+    /// False for a note this app can show but not yet change safely; shown read only.
+    pub editable: bool,
+    /// When it last changed (Unix seconds), shown above it.
+    pub modified_at: Option<i64>,
+}
+'@ @'
+pub struct NDoc {
+    pub guid: String,
+    pub folder_guid: Option<String>,
+    pub title: String,
+    pub text: String,
+    pub spans: Vec<NSpan>,
+    pub pinned: bool,
+    pub locked: bool,
+    /// False for a note this app can show but not yet change safely; shown read only.
+    pub editable: bool,
+    /// When it last changed (Unix seconds), shown above it.
+    pub modified_at: Option<i64>,
+    pub created_at: Option<i64>,
+    pub shared_by: Option<String>,
+}
+'@
+
 $notes = Replace-Once $notes '                emphasis: r.emphasis.map(count),' "                emphasis: r.emphasis.map(count),$($lf)                list_start: r.start.map(count),"
+
+$notes = Replace-Once $notes @'
+fn item(n: quince_core::notes::Note) -> NItem {
+    NItem {
+        guid: n.guid,
+        folder_guid: n.folder_guid,
+        title: n.title,
+        snippet: n.snippet,
+        modified_at: n.modified_at,
+        pinned: n.pinned,
+        locked: n.locked,
+    }
+}
+'@ @'
+fn item(n: quince_core::notes::Note) -> NItem {
+    NItem {
+        guid: n.guid,
+        folder_guid: n.folder_guid,
+        title: n.title,
+        snippet: n.snippet,
+        modified_at: n.modified_at,
+        pinned: n.pinned,
+        locked: n.locked,
+        created_at: n.created_at,
+        shared_by: n.shared_by,
+    }
+}
+'@
+
+$notes = Replace-Once $notes @'
+    /// A link's web address (`http` or `https`), opened in the phone's browser.
+    pub url: Option<String>,
+}
+'@ @'
+    /// A link's web address (`http` or `https`), opened in the phone's browser.
+    pub url: Option<String>,
+    pub width: Option<i64>,
+    pub height: Option<i64>,
+}
+'@
+
+$notes = Replace-Once $notes @'
+            title: text("title").map(str::to_string),
+            url: text("url").map(str::to_string),
+            id,
+        })
+'@ @'
+            title: text("title").map(str::to_string),
+            url: text("url").map(str::to_string),
+            width: info.get("width").and_then(serde_json::Value::as_i64),
+            height: info.get("height").and_then(serde_json::Value::as_i64),
+            id,
+        })
+'@
+
+$notes = Replace-Once $notes @'
+                    trash: f.is_trash(),
+                    guid: f.guid,
+                    title: f.title,
+                    parent_guid: f.parent_guid,
+                })
+'@ @'
+                    trash: f.is_trash(),
+                    guid: f.guid,
+                    title: f.title,
+                    parent_guid: f.parent_guid,
+                    shared_by: f.shared_by,
+                })
+'@
+
+$notes = Replace-Once $notes @'
+                locked: n.locked,
+                editable: n.editable && !n.locked,
+                modified_at: n.modified_at,
+            })
+'@ @'
+                locked: n.locked,
+                editable: n.editable && !n.locked,
+                modified_at: n.modified_at,
+                created_at: n.created_at,
+                shared_by: n.shared_by,
+            })
+'@
+
 $notes = Replace-Once $notes "#[cfg(test)]$($lf)mod tests {" ('include!("windows_notes.rs");' + $lf + $lf + "#[cfg(test)]$($lf)mod tests {")
 [IO.File]::WriteAllText($source, $notes, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows_notes.rs') -Destination (Join-Path (Split-Path $source) 'windows_notes.rs')
 
+# 2. Patch quince-icloud/src/notes.rs (v0.1.60 Read / read_records / store_read) for locked notes & tombstones
 $cloudNotes = Join-Path $UpstreamDirectory 'crates/quince-icloud/src/notes.rs'
 $cloud = [IO.File]::ReadAllText($cloudNotes).Replace([string][char]13 + [char]10, [string][char]10)
-$cloud = Replace-Once $cloud @'
-    // Apple names this record type outright, so locking is something we read rather than guess.
-    let mut locked_notes: std::collections::HashSet<String> = std::collections::HashSet::new();
 
-    // Tables found in this pass: id and cells (None when gone or unreadable).
-    let mut tables: Vec<(String, Option<Vec<Vec<String>>>)> = Vec::new();
-    for record in &records {
+$cloud = Replace-Once $cloud @'
+    /// Apple names this record type outright, so locking is something we read rather than
+    /// guess.
+    locked_notes: std::collections::HashSet<String>,
+    /// Tables found in this pass: id and Apple's data for it (None when gone).
+    tables: Vec<(String, Option<String>)>,
+}
+'@ @'
+    /// Apple names this record type outright, so locking is something we read rather than
+    /// guess.
+    locked_notes: std::collections::HashSet<String>,
+    tombstone_targets: std::collections::HashSet<String>,
+    /// Tables found in this pass: id and Apple's data for it (None when gone).
+    tables: Vec<(String, Option<String>)>,
+}
+'@
+
+$cloud = Replace-Once $cloud @'
+fn read_records(records: &[Value]) -> Read {
+    let mut out = Read::default();
+    for record in records {
         let removed = record
             .get("deleted")
             .and_then(Value::as_bool)
@@ -43,20 +226,42 @@ $cloud = Replace-Once $cloud @'
                     // A tombstone does not say what it was: a folder's name is tried as a
                     // folder too — removing one this library does not have does nothing — or
                     // a folder deleted on a phone stayed in the sidebar here for good.
-                    gone_folders.push(name.clone());
-                    gone.push(name);
+                    out.gone_folders.push(name.clone());
+                    out.gone.push(name);
                 }
             }
             continue;
         };
-'@.Replace([string][char]13 + [char]10, [string][char]10) @'
-    // Apple names this record type outright, so locking is something we read rather than guess.
-    let mut locked_notes: std::collections::HashSet<String> = std::collections::HashSet::new();
-    let mut tombstone_targets: std::collections::HashSet<String> = std::collections::HashSet::new();
 
-    // Tables found in this pass: id and cells (None when gone or unreadable).
-    let mut tables: Vec<(String, Option<Vec<Vec<String>>>)> = Vec::new();
-    for record in &records {
+        match kind.as_str() {
+            "Note" => {
+                let Some(name) = field::record_name(record) else {
+                    continue;
+                };
+                if removed {
+                    out.gone.push(name);
+                } else {
+                    // A document Apple wrote is worth keeping the shape of. A note created
+                    // here is built from it, because one built from nothing shows on a phone
+                    // as an empty note. Noticed during sync rather than fetched on demand:
+                    // notes sit far enough into the zone walk that the first page of a hundred
+                    // and thirty-nine records held none of them.
+                    if out.template.is_none()
+                        && record.pointer(&format!("/fields/{FROM_ASSET}")).is_none()
+                    {
+                        out.template = record
+                            .pointer("/fields/TextDataEncrypted/value")
+                            .and_then(Value::as_str)
+                            .filter(|d| crate::ckdocument::has_merge_records(d))
+                            .map(ToString::to_string);
+                    }
+                    out.notes.extend(note_from_record(record));
+                }
+            }
+'@ @'
+fn read_records(records: &[Value]) -> Read {
+    let mut out = Read::default();
+    for record in records {
         let flag_set = |name: &str| {
             field::flag(record, name)
                 || record
@@ -78,55 +283,30 @@ $cloud = Replace-Once $cloud @'
             if removed {
                 if let Some(name) = field::record_name(record) {
                     if let Some(target) = tombstone_note_target(&name) {
-                        tombstone_targets.insert(target);
+                        out.tombstone_targets.insert(target);
                     }
                     // A tombstone does not say what it was: a folder's name is tried as a
                     // folder too — removing one this library does not have does nothing — or
                     // a folder deleted on a phone stayed in the sidebar here for good.
-                    gone_folders.push(name.clone());
-                    gone.push(name);
+                    out.gone_folders.push(name.clone());
+                    out.gone.push(name);
                 }
             }
             continue;
         };
-'@.Replace([string][char]13 + [char]10, [string][char]10)
-$cloud = Replace-Once $cloud @'
-            "Note" => {
-                let Some(name) = field::record_name(record) else {
-                    continue;
-                };
-                if removed {
-                    gone.push(name);
-                } else {
-                    // A document Apple wrote is worth keeping the shape of. A note created
-                    // here is built from it, because one built from nothing shows on a phone
-                    // as an empty note. Noticed during sync rather than fetched on demand:
-                    // notes sit far enough into the zone walk that the first page of a hundred
-                    // and thirty-nine records held none of them.
-                    if template.is_none()
-                        && record.pointer(&format!("/fields/{FROM_ASSET}")).is_none()
-                    {
-                        template = record
-                            .pointer("/fields/TextDataEncrypted/value")
-                            .and_then(Value::as_str)
-                            .filter(|d| crate::ckdocument::has_merge_records(d))
-                            .map(ToString::to_string);
-                    }
-                    notes.extend(note_from_record(record));
-                }
-            }
-'@.Replace([string][char]13 + [char]10, [string][char]10) @'
+
+        match kind.as_str() {
             "Note" | "PasswordProtectedNote" => {
                 let Some(name) = field::record_name(record) else {
                     continue;
                 };
                 if removed {
-                    gone.push(name);
+                    out.gone.push(name);
                 } else {
                     let sealed = kind == "PasswordProtectedNote"
                         || locked::is_sealed(record);
                     if sealed {
-                        locked_notes.insert(name.clone());
+                        out.locked_notes.insert(name.clone());
                     }
                     // A document Apple wrote is worth keeping the shape of. A note created
                     // here is built from it, because one built from nothing shows on a phone
@@ -134,10 +314,10 @@ $cloud = Replace-Once $cloud @'
                     // notes sit far enough into the zone walk that the first page of a hundred
                     // and thirty-nine records held none of them.
                     if !sealed
-                        && template.is_none()
+                        && out.template.is_none()
                         && record.pointer(&format!("/fields/{FROM_ASSET}")).is_none()
                     {
-                        template = record
+                        out.template = record
                             .pointer("/fields/TextDataEncrypted/value")
                             .and_then(Value::as_str)
                             .filter(|d| crate::ckdocument::has_merge_records(d))
@@ -148,20 +328,35 @@ $cloud = Replace-Once $cloud @'
                             note.locked = true;
                             note.editable = false;
                         }
-                        notes.push(note);
+                        out.notes.push(note);
                     }
                 }
             }
-'@.Replace([string][char]13 + [char]10, [string][char]10)
+'@
+
 $cloud = Replace-Once $cloud @'
             "Note_UserSpecific" | "PasswordProtectedNote_UserSpecific" => {
                 if let Some(target) = field::reference(record, "Note") {
-'@.Replace([string][char]13 + [char]10, [string][char]10) @'
+'@ @'
             "Note_UserSpecific" | "PasswordProtectedNote_UserSpecific" => {
                 if let Some(target) = field::reference(record, "Note")
                     .or_else(|| field::reference(record, "PasswordProtectedNote"))
                 {
-'@.Replace([string][char]13 + [char]10, [string][char]10)
+'@
+
+$cloud = Replace-Once $cloud @'
+        pins,
+        locked_notes,
+        tables,
+    } = read;
+'@ @'
+        pins,
+        locked_notes,
+        tombstone_targets,
+        tables,
+    } = read;
+'@
+
 $cloud = Replace-Once $cloud '    let in_pass: std::collections::HashSet<String> = notes.iter().map(|n| n.guid.clone()).collect();' @'
     let in_pass: std::collections::HashSet<String> = notes.iter().map(|n| n.guid.clone()).collect();
     for target in tombstone_targets {
@@ -169,14 +364,107 @@ $cloud = Replace-Once $cloud '    let in_pass: std::collections::HashSet<String>
             gone.push(target);
         }
     }
-'@.Replace([string][char]13 + [char]10, [string][char]10)
+'@
+
 $cloud = Replace-Once $cloud '.filter(|r| r["recordType"] == "Note")' '.filter(|r| matches!(r["recordType"].as_str(), Some("Note" | "PasswordProtectedNote")))'
 $cloud += $lf + 'include!("windows_checklist_sync.rs");' + $lf
 [IO.File]::WriteAllText($cloudNotes, $cloud, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows_checklist_sync.rs') -Destination (Join-Path (Split-Path $cloudNotes) 'windows_checklist_sync.rs')
 
+# 3. Patch quince-icloud/src/notes_locked.rs: parse CryptoIterationCount across CloudKit encodings, support 12/16-byte IV, and emit safe diagnostics
 $lockedNotes = Join-Path $UpstreamDirectory 'crates/quince-icloud/src/notes_locked.rs'
 $locked = [IO.File]::ReadAllText($lockedNotes).Replace([string][char]13 + [char]10, [string][char]10)
+
+$locked = Replace-Once $locked @'
+fn number_of(record: &Value, name: &str) -> Option<i64> {
+    [format!("{name}Encrypted"), name.to_string()]
+        .iter()
+        .find_map(|k| record.pointer(&format!("/fields/{k}/value"))?.as_i64())
+}
+'@ @'
+fn parse_number_value(v: &Value) -> Option<i64> {
+    if let Some(n) = v.as_i64() {
+        return Some(n);
+    }
+    if let Some(n) = v.as_u64() {
+        return i64::try_from(n).ok();
+    }
+    if let Some(f) = v.as_f64() {
+        if f.is_finite() && f.fract() == 0.0 && f >= 0.0 && f <= i64::MAX as f64 {
+            return Some(f as i64);
+        }
+    }
+    if let Some(s) = v.as_str() {
+        let trimmed = s.trim();
+        if let Ok(n) = trimmed.parse::<i64>() {
+            return Some(n);
+        }
+        if let Ok(bytes) = B64.decode(trimmed) {
+            if let Ok(text) = std::str::from_utf8(&bytes) {
+                if let Ok(n) = text.trim().parse::<i64>() {
+                    return Some(n);
+                }
+            }
+            if bytes.len() == 4 {
+                let le = i64::from(u32::from_le_bytes(bytes[..4].try_into().ok()?));
+                let be = i64::from(u32::from_be_bytes(bytes[..4].try_into().ok()?));
+                if (1..=i64::from(MOST_ITERATIONS)).contains(&be) {
+                    return Some(be);
+                }
+                if (1..=i64::from(MOST_ITERATIONS)).contains(&le) {
+                    return Some(le);
+                }
+            }
+            if bytes.len() == 8 {
+                let le = u64::from_le_bytes(bytes[..8].try_into().ok()?);
+                let be = u64::from_be_bytes(bytes[..8].try_into().ok()?);
+                if (1..=u64::from(MOST_ITERATIONS)).contains(&be) {
+                    return i64::try_from(be).ok();
+                }
+                if (1..=u64::from(MOST_ITERATIONS)).contains(&le) {
+                    return i64::try_from(le).ok();
+                }
+            }
+        }
+    }
+    None
+}
+
+fn number_of(record: &Value, name: &str) -> Option<i64> {
+    [format!("{name}Encrypted"), name.to_string()]
+        .iter()
+        .find_map(|k| {
+            let val = record.pointer(&format!("/fields/{k}/value"))?;
+            parse_number_value(val)
+        })
+}
+
+fn field_shape(record: &Value, name: &str) -> String {
+    for key in [format!("{name}Encrypted"), name.to_string()] {
+        if let Some(field) = record.pointer(&format!("/fields/{key}")) {
+            let ftype = field.get("type").and_then(Value::as_str).unwrap_or("?");
+            let vkind = match field.get("value") {
+                Some(Value::Number(n)) => format!("number({n})"),
+                Some(Value::String(s)) => {
+                    if let Ok(b) = B64.decode(s.trim()) {
+                        format!("string(len={},b64_bytes={})", s.len(), b.len())
+                    } else {
+                        format!("string(len={})", s.len())
+                    }
+                }
+                Some(Value::Null) => "null".to_string(),
+                Some(Value::Bool(b)) => format!("bool({b})"),
+                Some(Value::Array(a)) => format!("array(len={})", a.len()),
+                Some(Value::Object(_)) => "object".to_string(),
+                None => "absent".to_string(),
+            };
+            return format!("{key}[type={ftype},value={vkind}]");
+        }
+    }
+    format!("{name}[absent]")
+}
+'@
+
 $locked = Replace-Once $locked @'
 pub fn sealed(record: &Value) -> Result<Sealed> {
     let not_here = || {
@@ -208,7 +496,7 @@ pub fn sealed(record: &Value) -> Result<Sealed> {
             .ok_or_else(not_here)?,
     })
 }
-'@.Replace([string][char]13 + [char]10, [string][char]10) @'
+'@ @'
 pub fn sealed(record: &Value) -> Result<Sealed> {
     let not_here = |missing: &str| {
         let mut keys: Vec<&str> = record
@@ -217,8 +505,9 @@ pub fn sealed(record: &Value) -> Result<Sealed> {
             .map(|m| m.keys().map(String::as_str).collect())
             .unwrap_or_default();
         keys.sort_unstable();
+        let shape = field_shape(record, missing);
         Error::Refused(format!(
-            "This note is locked in a way Skykeep can’t open — open it on an Apple device. (missing {missing}; fields: {})",
+            "This note is locked in a way Skykeep can’t open — open it on an Apple device. (missing {missing}: {shape}; fields: {})",
             keys.join(", ")
         ))
     };
@@ -246,5 +535,68 @@ pub fn sealed(record: &Value) -> Result<Sealed> {
             .ok_or_else(|| not_here(BODY))?,
     })
 }
-'@.Replace([string][char]13 + [char]10, [string][char]10)
+'@
+
+$locked = Replace-Once $locked @'
+pub fn decrypt(sealed: &Sealed, password: &str) -> Result<Vec<u8>> {
+    use aes_gcm::aead::consts::U16;
+    use aes_gcm::aead::{generic_array::GenericArray, AeadInPlace, KeyInit};
+    if sealed.iv.len() != 16 || sealed.tag.len() != 16 {
+        return Err(Error::Protocol(format!(
+            "a locked note's IV/tag were {}/{} bytes, not 16/16",
+            sealed.iv.len(),
+            sealed.tag.len()
+        )));
+    }
+    let mut key = note_key(sealed, password)?;
+    let nonce = GenericArray::from_slice(&sealed.iv);
+    let tag = GenericArray::from_slice(&sealed.tag);
+    let mut buffer = sealed.ciphertext.clone();
+    let opened = match key.len() {
+        16 => aes_gcm::AesGcm::<aes::Aes128, U16>::new_from_slice(&key)
+            .map_err(|_| wrong_password())?
+            .decrypt_in_place_detached(nonce, b"", &mut buffer, tag),
+        _ => aes_gcm::AesGcm::<aes::Aes256, U16>::new_from_slice(&key)
+            .map_err(|_| wrong_password())?
+            .decrypt_in_place_detached(nonce, b"", &mut buffer, tag),
+    };
+    key.fill(0);
+    opened.map_err(|_| wrong_password())?;
+    Ok(buffer)
+}
+'@ @'
+pub fn decrypt(sealed: &Sealed, password: &str) -> Result<Vec<u8>> {
+    use aes_gcm::aead::consts::{U12, U16};
+    use aes_gcm::aead::{generic_array::GenericArray, AeadInPlace, KeyInit};
+    if !matches!(sealed.iv.len(), 12 | 16) || sealed.tag.len() != 16 {
+        return Err(Error::Protocol(format!(
+            "a locked note's IV/tag were {}/{} bytes, not 12|16/16",
+            sealed.iv.len(),
+            sealed.tag.len()
+        )));
+    }
+    let mut key = note_key(sealed, password)?;
+    let tag = GenericArray::from_slice(&sealed.tag);
+    let mut buffer = sealed.ciphertext.clone();
+    let opened = match (key.len(), sealed.iv.len()) {
+        (16, 12) => aes_gcm::AesGcm::<aes::Aes128, U12>::new_from_slice(&key)
+            .map_err(|_| wrong_password())?
+            .decrypt_in_place_detached(GenericArray::from_slice(&sealed.iv), b"", &mut buffer, tag),
+        (16, 16) => aes_gcm::AesGcm::<aes::Aes128, U16>::new_from_slice(&key)
+            .map_err(|_| wrong_password())?
+            .decrypt_in_place_detached(GenericArray::from_slice(&sealed.iv), b"", &mut buffer, tag),
+        (_, 12) => aes_gcm::AesGcm::<aes::Aes256, U12>::new_from_slice(&key)
+            .map_err(|_| wrong_password())?
+            .decrypt_in_place_detached(GenericArray::from_slice(&sealed.iv), b"", &mut buffer, tag),
+        (_, 16) => aes_gcm::AesGcm::<aes::Aes256, U16>::new_from_slice(&key)
+            .map_err(|_| wrong_password())?
+            .decrypt_in_place_detached(GenericArray::from_slice(&sealed.iv), b"", &mut buffer, tag),
+        _ => unreachable!(),
+    };
+    key.fill(0);
+    opened.map_err(|_| wrong_password())?;
+    Ok(buffer)
+}
+'@
+
 [IO.File]::WriteAllText($lockedNotes, $locked, [Text.UTF8Encoding]::new($false))

@@ -13,6 +13,12 @@ pub struct NAddedAttachment {
     pub offset: u64,
 }
 
+#[derive(uniffi::Record, Debug, Clone, PartialEq, Eq)]
+pub struct NFirstPicture {
+    pub note_guid: String,
+    pub attachment_id: String,
+}
+
 #[derive(uniffi::Enum)]
 pub enum NTableChange {
     SetCell { row: u32, column: u32, text: String },
@@ -85,6 +91,33 @@ fn without_note_attachment(
     Ok((text, runs))
 }
 
+fn lay_attached_in_library(
+    library: &mut quince_core::Library,
+    guid: &str,
+    body: &str,
+    runs: &[Run],
+) -> quince_core::Result<()> {
+    let (title, snippet) = notes::title_and_snippet(body);
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(0));
+    library.atomically(|l| {
+        l.set_note_text(
+            guid,
+            body,
+            &title,
+            Some(snippet.as_str()).filter(|s| !s.is_empty()),
+        )?;
+        if !runs.is_empty() {
+            let json = serde_json::to_string(runs)
+                .map_err(|e| quince_core::Error::Io(std::io::Error::other(e.to_string())))?;
+            l.set_note_runs(guid, &json)?;
+        }
+        l.touch_note(guid, now)?;
+        shared::replay(l)
+    })
+}
+
 #[uniffi::export]
 impl Account {
     /// Queue note creation and its initial formatting as one local transaction.
@@ -146,7 +179,7 @@ impl Account {
         })
     }
 
-    /// Returns cached table cells or retrieves and decodes the table record.
+    /// Returns cached table cells or retrieves, caches raw Apple payload, and decodes the table record.
     pub fn note_table_cells(&self, id: String) -> Result<Option<Vec<Vec<String>>>, EngineError> {
         if let Some(cells) = self.with_notes(|l| Ok(table::stored(l, &id)))? {
             return Ok(Some(cells));
@@ -156,36 +189,37 @@ impl Account {
             ZoneClient::new(&http, &root, "com.apple.notes", params)
                 .lookup_record("Notes", &id).await
         }).map_err(failed)?;
-        let cells = record.as_ref()
+        let raw = record.as_ref()
             .and_then(|r| r.pointer("/fields/MergeableDataEncrypted/value"))
-            .and_then(serde_json::Value::as_str)
-            .and_then(table::cells_from_base64);
-        if let Some(cells) = &cells {
-            self.cache_table_cells(&id, cells)?;
+            .and_then(serde_json::Value::as_str);
+        let cells = raw.and_then(table::cells_from_base64);
+        if let (Some(raw), Some(_)) = (raw, &cells) {
+            self.cache_table_raw(&id, raw)?;
         }
         Ok(cells)
     }
 
-    /// Writes an existing table directly to iCloud and returns the resulting cells.
+    /// Writes an existing table directly to iCloud, caches Apple's raw payload, and returns the resulting cells.
     pub fn note_table_write(&self, id: String, change: NTableChange) -> Result<Vec<Vec<String>>, EngineError> {
         let (http, root, params) = self.notes_context()?;
-        let cells = runtime().block_on(async {
+        let raw = runtime().block_on(async {
             match change {
                 NTableChange::SetCell { row, column, text } =>
-                    notes::set_table_cell_cloudkit(
+                    notes::set_table_cell_cloudkit_raw(
                         &http, &root, params, &id, row as usize, column as usize, &text
                     ).await,
                 NTableChange::InsertLine { column, index } =>
-                    notes::add_table_line_cloudkit(&http, &root, params, &id, column, index as usize).await,
+                    notes::add_table_line_cloudkit_raw(&http, &root, params, &id, column, index as usize).await,
                 NTableChange::RemoveLine { column, index } =>
-                    notes::remove_table_line_cloudkit(&http, &root, params, &id, column, index as usize).await,
+                    notes::remove_table_line_cloudkit_raw(&http, &root, params, &id, column, index as usize).await,
             }
         }).map_err(failed)?;
-        let _ = self.cache_table_cells(&id, &cells);
-        Ok(cells)
+        let _ = self.cache_table_raw(&id, &raw);
+        table::cells_from_base64(&raw)
+            .ok_or_else(|| failed("Apple's updated table could not be read."))
     }
 
-    /// Upload a file and insert its reference into an existing iCloud note.
+    /// Upload a file and insert its reference into an existing iCloud note, updating local SQLite immediately.
     pub fn note_add_file(
         &self, guid: String, path: String, base: String, at: u32,
     ) -> Result<NAddedAttachment, EngineError> {
@@ -207,8 +241,8 @@ impl Account {
         let added = runtime().block_on(notes::attach::attach_file_cloudkit(
             &http, &uploads, &root, params, &guid, std::path::Path::new(&path), Some(&base), at.into(),
         )).map_err(failed)?;
-        // The remote write already succeeded; a refresh can also happen during the next sync.
-        let _ = self.notes_reread();
+        // Lay the updated text and formatting into SQLite immediately instead of blocking on a full Notes pass.
+        let _ = self.with_notes(|l| lay_attached_in_library(l, &guid, &added.body, &added.runs));
         Ok(NAddedAttachment { id: added.attachment, uti: added.uti, offset: added.offset })
     }
 
@@ -232,6 +266,36 @@ impl Account {
             let (text, runs) = without_note_attachment(body.clone(), base_runs.clone(), &id)?;
             shared::record_note_save(l, &guid, &text, Some(body), Some(runs), Some(base_runs))
         })
+    }
+
+    /// Batch-indexed first picture/drawing/document-preview attachment ID for every note that has one.
+    pub fn note_first_pictures(&self) -> Result<Vec<NFirstPicture>, EngineError> {
+        self.with_notes(|l| {
+            Ok(l.note_first_pictures()?
+                .into_iter()
+                .map(|(note_guid, attachment_id)| NFirstPicture { note_guid, attachment_id })
+                .collect())
+        })
+    }
+
+    /// Render a downloaded Apple Notes drawing PNG into transparent light- or dark-theme ink PNG.
+    pub fn note_render_drawing_ink(
+        &self,
+        source_path: String,
+        dest_path: String,
+        dark: bool,
+    ) -> Result<(), EngineError> {
+        let bytes = std::fs::read(&source_path).map_err(failed)?;
+        let rendered = quince_media::drawing_ink(&bytes, dark).map_err(failed)?;
+        let target = std::path::PathBuf::from(&dest_path);
+        if let Some(parent) = target.parent() {
+            if !parent.as_os_str().is_empty() {
+                std::fs::create_dir_all(parent).map_err(failed)?;
+            }
+        }
+        let partial = target.with_extension("part");
+        std::fs::write(&partial, &rendered).map_err(failed)?;
+        std::fs::rename(&partial, &target).map_err(failed)
     }
 
     /// Export a cached note as Markdown. The result is a display/export representation.
@@ -450,9 +514,8 @@ impl Account {
             .iter().any(|item| item.record == guid)))
     }
 
-    fn cache_table_cells(&self, id: &str, cells: &[Vec<String>]) -> Result<(), EngineError> {
-        let json = serde_json::to_string(cells).map_err(failed)?;
-        self.with_notes(|l| l.set_state(&table::state_key(id), &json))
+    fn cache_table_raw(&self, id: &str, raw_base64: &str) -> Result<(), EngineError> {
+        self.with_notes(|l| l.set_state(&table::state_key(id), raw_base64))
     }
 }
 
@@ -495,5 +558,36 @@ mod windows_notes_tests {
         assert!(rich_runs("x", gap).is_err());
         let line = [Run { length: 3, ..Run::default() }];
         assert!(rich_runs("x\r\n", spans(&line)).is_err());
+    }
+
+    #[test]
+    fn lay_attached_updates_body_runs_and_first_picture_index_immediately() {
+        let mut lib = quince_core::Library::in_memory().unwrap();
+        lib.put_notes(&[quince_core::notes::Note {
+            guid: "N1".into(),
+            folder_guid: None,
+            title: "Trip".into(),
+            snippet: None,
+            body: Some("Trip\n".into()),
+            locked: false,
+            pinned: false,
+            created_at: Some(1_700_000_000),
+            modified_at: Some(1_700_000_000),
+            editable: true,
+            etag: None,
+            runs: None,
+            shared_by: None,
+        }]).unwrap();
+        lib.set_state(
+            "notes.attachment.ATT1",
+            r#"{"id":"ATT1","uti":"public.jpeg","kind":"image","hasPreview":false}"#,
+        ).unwrap();
+        let runs = vec![
+            Run { length: 5, ..Run::default() },
+            Run { length: 1, attachment: Some("ATT1".into()), ..Run::default() },
+        ];
+        lay_attached_in_library(&mut lib, "N1", "Trip\n\u{fffc}", &runs).unwrap();
+        assert_eq!(lib.note_body("N1").unwrap().as_deref(), Some("Trip\n\u{fffc}"));
+        assert_eq!(lib.note_first_pictures().unwrap(), vec![("N1".into(), "ATT1".into())]);
     }
 }

@@ -52,7 +52,8 @@ try
         "CreateFormattedAsync", "SaveFormattedAsync", "GetTableAsync", "SetTableCellAsync",
         "InsertTableLineExperimentalAsync", "RemoveTableLineExperimentalAsync",
         "AddAttachmentAsync", "RemoveAttachmentAsync", "ExportMarkdownAsync", "GetNotePasswordHintAsync", "OpenLockedNoteAsync",
-        "CreateSubfolderAsync", "RefreshNoteFromCloudAsync", "SetChecklistItemInCloudAsync"
+        "CreateSubfolderAsync", "RefreshNoteFromCloudAsync", "SetChecklistItemInCloudAsync",
+        "GetFirstPicturesAsync", "RenderDrawingInkAsync"
     ];
     var hasExtendedNotes = args.Skip(1).Contains("notes-extended", StringComparer.Ordinal);
     if (extendedNotesApis.Any(name => (typeof(NotesService).GetMethod(name) is not null) != hasExtendedNotes))
@@ -64,7 +65,10 @@ try
         "GetDetailAsync", "GetMoreAsync", "GetMarksAsync", "GetTagsAsync", "GetRemindersByTagAsync",
         "GetExtrasAsync", "GetSmartListsAsync", "GetSmartListRemindersAsync", "DownloadAttachmentAsync",
         "SetRepeatAsync", "ReorderReminderAsync", "AddTagAsync", "RemoveTagAsync", "SetUrlAsync",
-        "SetEarlyAlertAsync", "CreateSectionAsync", "RenameSectionAsync", "MoveToSectionAsync"
+        "SetEarlyAlertAsync", "CreateSectionAsync", "RenameSectionAsync", "MoveToSectionAsync",
+        "SetListSortingAsync", "CountCompletedAsync", "ClearCompletedAsync",
+        "DeleteReminderWithUndoAsync", "RestoreDeletedReminderAsync",
+        "GetDueAlarmsAsync", "GetNextAlarmAfterAsync", "MarkAlarmFiredAsync", "SnoozeReminderAsync"
     ];
     var hasExtendedReminders = args.Skip(1).Contains("reminders-extended", StringComparer.Ordinal);
     if (extendedRemindersApis.Any(name => (typeof(RemindersService).GetMethod(name) is not null) != hasExtendedReminders))

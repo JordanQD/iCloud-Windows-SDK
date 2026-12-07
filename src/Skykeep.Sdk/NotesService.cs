@@ -16,8 +16,7 @@ public sealed partial class NotesService
         client.Sync.SyncNotesAsync(uploadPendingChanges);
 
     public Task<IReadOnlyList<NoteFolder>> GetFoldersAsync() => client.ReadAsync<IReadOnlyList<NoteFolder>>(
-        account => Array.AsReadOnly(Array.ConvertAll(account.NoteFolders(), folder =>
-            new NoteFolder(folder.Guid, folder.Title, folder.ParentGuid, folder.Count, folder.Trash))));
+        account => Array.AsReadOnly(Array.ConvertAll(account.NoteFolders(), MapFolder)));
 
     public Task<IReadOnlyList<NoteSummary>> GetNotesAsync(string? folderId = null) =>
         client.ReadAsync<IReadOnlyList<NoteSummary>>(account =>
@@ -36,10 +35,25 @@ public sealed partial class NotesService
         return client.ReadAsync(account => MapDocument(account.Note(id)));
     }
 
-    private static NoteDocument MapDocument(NDoc note) =>
-        new(note.Guid, note.FolderGuid, note.Title, note.Text,
+    private static NoteFolder MapFolder(NFolder folder)
+    {
+        var mapped = new NoteFolder(folder.Guid, folder.Title, folder.ParentGuid, folder.Count, folder.Trash);
+#if SKYKEEP_NOTES_EXTENDED
+        mapped = mapped with { SharedBy = folder.SharedBy };
+#endif
+        return mapped;
+    }
+
+    private static NoteDocument MapDocument(NDoc note)
+    {
+        var mapped = new NoteDocument(note.Guid, note.FolderGuid, note.Title, note.Text,
             Array.AsReadOnly(Array.ConvertAll(note.Spans, MapSpan)),
             note.Pinned, note.Locked, note.Editable, note.ModifiedAt);
+#if SKYKEEP_NOTES_EXTENDED
+        mapped = mapped with { CreatedUnixSeconds = note.CreatedAt, SharedBy = note.SharedBy };
+#endif
+        return mapped;
+    }
 
     private static NoteSpan MapSpan(NSpan span)
     {
@@ -57,8 +71,15 @@ public sealed partial class NotesService
         return client.ReadAsync(account =>
         {
             var attachment = account.NoteAttachment(id);
-            return new NoteAttachment(attachment.Id, attachment.Kind, attachment.Name, attachment.Uti,
-                attachment.Size, attachment.HasPreview, attachment.Title);
+            var mapped = new NoteAttachment(attachment.Id, attachment.Kind, attachment.Name, attachment.Uti,
+                attachment.Size, attachment.HasPreview, attachment.Title)
+            {
+                Url = attachment.Url,
+            };
+#if SKYKEEP_NOTES_EXTENDED
+            mapped = mapped with { Width = attachment.Width, Height = attachment.Height };
+#endif
+            return mapped;
         });
     }
 
@@ -140,6 +161,13 @@ public sealed partial class NotesService
         return client.WriteAsync(account => account.NoteFolderDelete(id));
     }
 
-    private static NoteSummary MapSummary(NItem note) => new(note.Guid, note.FolderGuid, note.Title,
-        note.Snippet, note.ModifiedAt, note.Pinned, note.Locked);
+    private static NoteSummary MapSummary(NItem note)
+    {
+        var mapped = new NoteSummary(note.Guid, note.FolderGuid, note.Title,
+            note.Snippet, note.ModifiedAt, note.Pinned, note.Locked);
+#if SKYKEEP_NOTES_EXTENDED
+        mapped = mapped with { CreatedUnixSeconds = note.CreatedAt, SharedBy = note.SharedBy };
+#endif
+        return mapped;
+    }
 }
