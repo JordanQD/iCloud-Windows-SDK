@@ -4,14 +4,14 @@
     <PlatformTarget>x64</PlatformTarget>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <SkykeepUpstreamVersion>0.1.60</SkykeepUpstreamVersion>
-    <SkykeepUpstreamCommit>744573428a8e1b713921158a806e672cd9e10431</SkykeepUpstreamCommit>
+    <SkykeepUpstreamVersion>0.2.1</SkykeepUpstreamVersion>
+    <SkykeepUpstreamCommit>f7ecee368a98ca344add669328dde044cfaa9141</SkykeepUpstreamCommit>
     <SkykeepArtifactsDirectory Condition="'$(SkykeepArtifactsDirectory)' == ''">$(MSBuildThisFileDirectory)vendor/skykeep</SkykeepArtifactsDirectory>
-    <SkykeepPackageVersion>0.1.60-win.1</SkykeepPackageVersion>
+    <SkykeepPackageVersion>0.2.1-win.1</SkykeepPackageVersion>
     <SkykeepExtendedNotes Condition="Exists('$(SkykeepArtifactsDirectory)/notes-extended')">true</SkykeepExtendedNotes>
     <SkykeepExtendedReminders Condition="Exists('$(SkykeepArtifactsDirectory)/reminders-extended')">true</SkykeepExtendedReminders>
     <SkykeepExtendedSync Condition="Exists('$(SkykeepArtifactsDirectory)/sync-extended')">true</SkykeepExtendedSync>
-    <SkykeepExtendedNotesPackageVersion>0.1.60-win.1</SkykeepExtendedNotesPackageVersion>
+    <SkykeepExtendedNotesPackageVersion>0.2.1-win.1</SkykeepExtendedNotesPackageVersion>
     <SkykeepPackageVersion Condition="'$(SkykeepExtendedNotes)' == 'true'">$(SkykeepExtendedNotesPackageVersion)</SkykeepPackageVersion>
   </PropertyGroup>
 </Project>

@@ -14,7 +14,7 @@ function Replace-Once([string] $text, [string] $before, [string] $after) {
     $text.Replace($b, $a)
 }
 
-# 1. Extend quince-mobile/src/notes.rs structs & mappers for Windows SDK 0.1.60-win.1
+# 1. Extend quince-mobile/src/notes.rs structs & mappers for Windows SDK 0.2.1-win.1
 $notes = Replace-Once $notes @'
 pub struct NFolder {
     pub guid: String,
@@ -182,11 +182,27 @@ $notes = Replace-Once $notes @'
             })
 '@
 
+$notes = Replace-Once $notes @'
+                locked: true,
+                editable: false,
+                modified_at: n.modified_at,
+            },
+        })
+'@ @'
+                locked: true,
+                editable: false,
+                modified_at: n.modified_at,
+                created_at: n.created_at,
+                shared_by: n.shared_by,
+            },
+        })
+'@
+
 $notes = Replace-Once $notes "#[cfg(test)]$($lf)mod tests {" ('include!("windows_notes.rs");' + $lf + $lf + "#[cfg(test)]$($lf)mod tests {")
 [IO.File]::WriteAllText($source, $notes, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows_notes.rs') -Destination (Join-Path (Split-Path $source) 'windows_notes.rs')
 
-# 2. Patch quince-icloud/src/notes.rs (v0.1.60 Read / read_records / store_read) for locked notes & tombstones
+# 2. Patch quince-icloud/src/notes.rs (v0.2.1 Read / read_records / store_read) for locked notes & tombstones
 $cloudNotes = Join-Path $UpstreamDirectory 'crates/quince-icloud/src/notes.rs'
 $cloud = [IO.File]::ReadAllText($cloudNotes).Replace([string][char]13 + [char]10, [string][char]10)
 
@@ -196,6 +212,8 @@ $cloud = Replace-Once $cloud @'
     locked_notes: std::collections::HashSet<String>,
     /// Tables found in this pass: id and Apple's data for it (None when gone).
     tables: Vec<(String, Option<String>)>,
+    /// Whom what this pass read reaches (sharing.rs).
+    sharing: SharingRead,
 }
 '@ @'
     /// Apple names this record type outright, so locking is something we read rather than
@@ -204,6 +222,8 @@ $cloud = Replace-Once $cloud @'
     tombstone_targets: std::collections::HashSet<String>,
     /// Tables found in this pass: id and Apple's data for it (None when gone).
     tables: Vec<(String, Option<String>)>,
+    /// Whom what this pass read reaches (sharing.rs).
+    sharing: SharingRead,
 }
 '@
 
@@ -227,6 +247,7 @@ fn read_records(records: &[Value]) -> Read {
                     // folder too — removing one this library does not have does nothing — or
                     // a folder deleted on a phone stayed in the sidebar here for good.
                     out.gone_folders.push(name.clone());
+                    out.sharing.gone.push(name.clone());
                     out.gone.push(name);
                 }
             }
@@ -255,7 +276,12 @@ fn read_records(records: &[Value]) -> Read {
                             .filter(|d| crate::ckdocument::has_merge_records(d))
                             .map(ToString::to_string);
                     }
-                    out.notes.extend(note_from_record(record));
+                    if let Some(note) = note_from_record(record) {
+                        out.sharing
+                            .notes
+                            .push((note.guid.clone(), share::kept(record)));
+                        out.notes.push(note);
+                    }
                 }
             }
 '@ @'
@@ -289,6 +315,7 @@ fn read_records(records: &[Value]) -> Read {
                     // folder too — removing one this library does not have does nothing — or
                     // a folder deleted on a phone stayed in the sidebar here for good.
                     out.gone_folders.push(name.clone());
+                    out.sharing.gone.push(name.clone());
                     out.gone.push(name);
                 }
             }
@@ -328,6 +355,9 @@ fn read_records(records: &[Value]) -> Read {
                             note.locked = true;
                             note.editable = false;
                         }
+                        out.sharing
+                            .notes
+                            .push((note.guid.clone(), share::kept(record)));
                         out.notes.push(note);
                     }
                 }
@@ -348,12 +378,14 @@ $cloud = Replace-Once $cloud @'
         pins,
         locked_notes,
         tables,
+        sharing: _,
     } = read;
 '@ @'
         pins,
         locked_notes,
         tombstone_targets,
         tables,
+        sharing: _,
     } = read;
 '@
 

@@ -11,8 +11,8 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 60
     env:
-      UPSTREAM_SHA: 744573428a8e1b713921158a806e672cd9e10431
-      UPSTREAM_VERSION: v0.1.60
+      UPSTREAM_SHA: f7ecee368a98ca344add669328dde044cfaa9141
+      UPSTREAM_VERSION: v0.2.1
       RUST_TARGET: x86_64-pc-windows-msvc
       BINDGEN_TAG: v0.12.0+v0.32.0
       CARGO_INCREMENTAL: '0'
@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: YashwanthKamireddi/Skykeep
-          ref: 744573428a8e1b713921158a806e672cd9e10431
+          ref: f7ecee368a98ca344add669328dde044cfaa9141
           path: upstream
           persist-credentials: false
           submodules: recursive
@@ -65,7 +65,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-x64-engine-v3-744573428a8e1b713921158a806e672cd9e10431-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
+          key: windows-x64-engine-v3-f7ecee368a98ca344add669328dde044cfaa9141-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
 
       - name: Build native engine only
         if: steps.engine-cache.outputs.cache-hit != 'true'
@@ -79,7 +79,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-x64-engine-v3-744573428a8e1b713921158a806e672cd9e10431-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
+          key: windows-x64-engine-v3-f7ecee368a98ca344add669328dde044cfaa9141-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
 
       - name: Restore compiled C# binding generator
         id: generator-cache
@@ -195,7 +195,7 @@ jobs:
                   m.ReturnType == typeof(string) && m.GetParameters().Length == 0);
           var version = (string?)method.Invoke(null, null);
           Console.WriteLine($"Native engine version: {version}");
-          if (version != "0.1.60") throw new Exception("Unexpected engine version");
+          if (version != "0.2.1") throw new Exception("Unexpected engine version");
           '@ | Set-Content sdk/smoke/Program.cs
           dotnet run --project sdk/smoke/Smoke.csproj -c Release
           if ($LASTEXITCODE -ne 0) { throw 'C# smoke test failed' }
@@ -217,7 +217,7 @@ jobs:
       - name: Upload experimental SDK
         uses: actions/upload-artifact@v6
         with:
-          name: skykeep-windows-sdk-x64-v0.1.60
+          name: skykeep-windows-sdk-x64-v0.2.1
           path: sdk/
           if-no-files-found: error
           retention-days: 14
