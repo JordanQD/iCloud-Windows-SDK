@@ -45,6 +45,22 @@ public sealed class AccountService
     /// <summary>SDK session hint. Read after initialization in a new process to check saved state.</summary>
     public Task<bool> HasSessionAsync() => client.WithAccountAsync(account => account.HasSession());
 
+    /// <summary>Attempts to resume a previously saved session without prompting for sign-in.</summary>
+    public Task<bool> ResumeSessionAsync() => client.WithAccountAsync(account =>
+    {
+        bool resumed = account.Resume();
+        if (resumed)
+            client.Route(SessionRoute.Library);
+        return resumed;
+    }, hideEngineReason: true);
+
+    /// <summary>Returns the signed-in account's display name, email, and Me contact card ID.</summary>
+    public Task<AccountProfileInfo> GetProfileAsync() => client.ReadAsync(account =>
+    {
+        var profile = account.AccountProfile();
+        return new AccountProfileInfo(profile.Name, profile.Email, profile.MeCard);
+    });
+
     public Task<VerificationOptions> GetVerificationOptionsAsync() => client.WithAccountAsync(account =>
     {
         var options = account.CodeOptions();

@@ -15,6 +15,7 @@ public sealed record VerificationOptions(ulong TrustedDevices, IReadOnlyList<Tru
 public sealed record ReadAccess(ReadAccessState State, IReadOnlyList<string> Services, string? Problem);
 public sealed record AccountInfo(string? AppleId, string? AccountName, string? AccountEmail,
     string? AccountTag, string WebOrigin, bool IsRegional, SessionStanding Standing);
+public sealed record AccountProfileInfo(string? Name, string? Email, string? MeCardId);
 public sealed record PendingChange(long Id, string Service, string RecordId, string Kind,
     string What, long Attempts);
 public sealed record PushNotification(PushEventKind Kind, string? Service = null, string? Reason = null);
@@ -42,6 +43,7 @@ public sealed record NoteDocument(string Id, string? FolderId, string Title, str
     public long? CreatedUnixSeconds { get; init; }
     public string? SharedBy { get; init; }
 }
+public sealed record NoteUnlockResult(bool Unlocked, NoteDocument? Document = null, string? PasswordHint = null);
 public sealed record NoteAttachment(string Id, string Kind, string Name, string Uti, long? Size,
     bool HasPreview, string? Title)
 {

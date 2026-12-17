@@ -35,6 +35,28 @@ public sealed partial class NotesService
         return client.ReadAsync(account => MapDocument(account.Note(id)));
     }
 
+    /// <summary>
+    /// Unlocks a password-protected note for reading in the current session. Pass <see langword="null"/> for
+    /// <paramref name="password"/> to try passwords already remembered in memory during this session.
+    /// </summary>
+    public Task<NoteUnlockResult> UnlockNoteAsync(string id, string? password = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return client.ReadAsync(account => account.NoteUnlock(id, password) switch
+        {
+            NUnlock.Opened opened => new NoteUnlockResult(true, MapDocument(opened.Doc)),
+            NUnlock.Password needed => new NoteUnlockResult(false, null, needed.Hint),
+            _ => throw new InvalidOperationException("Unexpected unlock response from engine.")
+        });
+    }
+
+    /// <summary>Wipes all remembered Notes passwords from memory and re-locks every locked note.</summary>
+    public Task LockAllNotesAsync() => client.ReadAsync(account =>
+    {
+        account.NotesLockNow();
+        return true;
+    });
+
     private static NoteFolder MapFolder(NFolder folder)
     {
         var mapped = new NoteFolder(folder.Guid, folder.Title, folder.ParentGuid, folder.Count, folder.Trash);

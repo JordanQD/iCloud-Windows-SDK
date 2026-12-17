@@ -1166,6 +1166,20 @@ static class _UniFFILib {
     
     
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     static _UniFFILib() {
         _UniFFILib.uniffiCheckContractApiVersion();
@@ -1644,6 +1658,61 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_keep_copies(ulong @ptr,RustBuffer @kind,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_keep_done(ulong @ptr,RustBuffer @kind,RustBuffer @item,RustBuffer @uri,long @size,RustBuffer @version,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_keep_forget(ulong @ptr,RustBuffer @kind,RustBuffer @items,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_keep_photos_count(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_keep_photos_due(ulong @ptr,uint @limit,RustBuffer @skip,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      RustBuffer uniffi_quince_mobile_fn_method_account_note(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
     );
 
@@ -1941,6 +2010,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     RustBuffer uniffi_quince_mobile_fn_method_account_note_unlock(ulong @ptr,RustBuffer @guid,RustBuffer @password,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      RustBuffer uniffi_quince_mobile_fn_method_account_notes(ulong @ptr,RustBuffer @folderGuid,ref UniffiRustCallStatus _uniffi_out_err
     );
 
@@ -1953,6 +2033,17 @@ static class _UniFFILib {
     public static extern
 #endif
      RustBuffer uniffi_quince_mobile_fn_method_account_notes_drain_outbox(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_notes_lock_now(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -4053,6 +4144,61 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_keep_copies(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_keep_done(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_keep_forget(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_keep_photos_count(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_keep_photos_due(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_note(
     );
 
@@ -4350,6 +4496,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_note_unlock(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_notes(
     );
 
@@ -4362,6 +4519,17 @@ static class _UniFFILib {
     public static extern
 #endif
      ushort uniffi_quince_mobile_checksum_method_account_notes_drain_outbox(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_notes_lock_now(
     );
 
     #if NET8_0_OR_GREATER
@@ -5578,6 +5746,36 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_keep_copies();
+            if (checksum != 62260) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_keep_copies` checksum `62260`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_keep_done();
+            if (checksum != 2837) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_keep_done` checksum `2837`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_keep_forget();
+            if (checksum != 49042) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_keep_forget` checksum `49042`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_keep_photos_count();
+            if (checksum != 27077) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_keep_photos_count` checksum `27077`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_keep_photos_due();
+            if (checksum != 12794) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_keep_photos_due` checksum `12794`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note();
             if (checksum != 61344) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note` checksum `61344`, library returned `{checksum}`");
@@ -5740,6 +5938,12 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_unlock();
+            if (checksum != 33930) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_unlock` checksum `33930`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_notes();
             if (checksum != 61412) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_notes` checksum `61412`, library returned `{checksum}`");
@@ -5749,6 +5953,12 @@ static class _UniFFILib {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_notes_drain_outbox();
             if (checksum != 11014) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_notes_drain_outbox` checksum `11014`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_notes_lock_now();
+            if (checksum != 5240) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_notes_lock_now` checksum `5240`, library returned `{checksum}`");
             }
         }
         {
@@ -6693,6 +6903,35 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     string[] DriveWritesWaiting();
     /// <summary>
+    /// Every copy recorded of `kind`.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    KCopy[] KeepCopies(KKind @kind);
+    /// <summary>
+    /// A copy made (or written again) at `uri`: recorded the moment it is whole, so it is never
+    /// made twice.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void KeepDone(KKind @kind, string @item, string @uri, long @size, string? @version);
+    /// <summary>
+    /// Copies let go of: made again on the next run (the setting turned on again after the
+    /// person removed some).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void KeepForget(KKind @kind, string[] @items);
+    /// <summary>
+    /// How many photos have a copy kept on the phone, of all there are to keep.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    KCount KeepPhotosCount();
+    /// <summary>
+    /// Up to `limit` photos with no copy kept on the phone, newest first (what was just taken is
+    /// kept soonest): the library's, the Shared Library's too, none hidden or in Recently
+    /// Deleted. `skip`: photos left for a later run.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    KPhoto[] KeepPhotosDue(uint @limit, string[] @skip);
+    /// <summary>
     /// A note opened, with its text and formatting.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -6827,6 +7066,15 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     string[][] NoteTableWrite(string @id, NTableChange @change);
     /// <summary>
+    /// A password-locked note opened with `password`, or with none, with a password that opened
+    /// a note earlier this session (asking Apple nothing when there is none). Its text is
+    /// fetched from Apple each time and never written to the library: a locked note's words
+    /// never reach the phone's storage. The password is kept in memory until
+    /// [`Account::notes_lock_now`] or signing out.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    NUnlock NoteUnlock(string @guid, string? @password);
+    /// <summary>
     /// The notes in a folder, or in all but Recently Deleted (`None`): pinned first, then the
     /// most recently changed, as Notes lists them.
     /// </summary>
@@ -6837,6 +7085,10 @@ internal interface IAccount {
     /// </summary>
     /// <exception cref="EngineException"></exception>
     NSync NotesDrainOutbox();
+    /// <summary>
+    /// Every locked note locked again: the passwords this session held are wiped.
+    /// </summary>
+    void NotesLockNow();
     /// <summary>
     /// Pull incremental Notes changes from iCloud and replay any pending local edits on top.
     /// </summary>
@@ -7836,6 +8088,72 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Every copy recorded of `kind`.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public KCopy[] KeepCopies(KKind @kind) {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeKCopy.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_keep_copies(thisPtr, FfiConverterTypeKKind.INSTANCE.Lower(@kind), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// A copy made (or written again) at `uri`: recorded the moment it is whole, so it is never
+    /// made twice.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void KeepDone(KKind @kind, string @item, string @uri, long @size, string? @version) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_keep_done(thisPtr, FfiConverterTypeKKind.INSTANCE.Lower(@kind), FfiConverterString.INSTANCE.Lower(@item), FfiConverterString.INSTANCE.Lower(@uri), FfiConverterInt64.INSTANCE.Lower(@size), FfiConverterOptionalString.INSTANCE.Lower(@version), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// Copies let go of: made again on the next run (the setting turned on again after the
+    /// person removed some).
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void KeepForget(KKind @kind, string[] @items) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_keep_forget(thisPtr, FfiConverterTypeKKind.INSTANCE.Lower(@kind), FfiConverterSequenceString.INSTANCE.Lower(@items), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
+    /// How many photos have a copy kept on the phone, of all there are to keep.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public KCount KeepPhotosCount() {
+        return CallWithPointer(thisPtr => FfiConverterTypeKCount.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_keep_photos_count(thisPtr,  ref _status)
+)));
+    }
+    
+    
+    /// <summary>
+    /// Up to `limit` photos with no copy kept on the phone, newest first (what was just taken is
+    /// kept soonest): the library's, the Shared Library's too, none hidden or in Recently
+    /// Deleted. `skip`: photos left for a later run.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public KPhoto[] KeepPhotosDue(uint @limit, string[] @skip) {
+        return CallWithPointer(thisPtr => FfiConverterSequenceTypeKPhoto.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_keep_photos_due(thisPtr, FfiConverterUInt32.INSTANCE.Lower(@limit), FfiConverterSequenceString.INSTANCE.Lower(@skip), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
     /// A note opened, with its text and formatting.
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -8173,6 +8491,22 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// A password-locked note opened with `password`, or with none, with a password that opened
+    /// a note earlier this session (asking Apple nothing when there is none). Its text is
+    /// fetched from Apple each time and never written to the library: a locked note's words
+    /// never reach the phone's storage. The password is kept in memory until
+    /// [`Account::notes_lock_now`] or signing out.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public NUnlock NoteUnlock(string @guid, string? @password) {
+        return CallWithPointer(thisPtr => FfiConverterTypeNUnlock.INSTANCE.Lift(
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_unlock(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterOptionalString.INSTANCE.Lower(@password), ref _status)
+)));
+    }
+    
+    
+    /// <summary>
     /// The notes in a folder, or in all but Recently Deleted (`None`): pinned first, then the
     /// most recently changed, as Notes lists them.
     /// </summary>
@@ -8195,6 +8529,18 @@ internal class Account : IAccount, IDisposable {
     _UniFFILib.uniffi_quince_mobile_fn_method_account_notes_drain_outbox(thisPtr,  ref _status)
 )));
     }
+    
+    
+    /// <summary>
+    /// Every locked note locked again: the passwords this session held are wiped.
+    /// </summary>
+    public void NotesLockNow() {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCall( (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_notes_lock_now(thisPtr,  ref _status)
+));
+    }
+    
     
     
     /// <summary>
@@ -10512,6 +10858,140 @@ class FfiConverterTypeEv: FfiConverterRustBuffer<Ev> {
             FfiConverterOptionalString.INSTANCE.Write(value.Notes, stream);
             FfiConverterOptionalString.INSTANCE.Write(value.Url, stream);
             FfiConverterOptionalString.INSTANCE.Write(value.Etag, stream);
+    }
+}
+
+
+
+/// <summary>
+/// One copy kept: what it is a copy of, where it is (its MediaStore address), and which
+/// version of it (a Drive file's etag).
+/// </summary>
+internal record KCopy (
+    string Item, 
+    string Uri, 
+    string? Version
+) {
+}
+
+class FfiConverterTypeKCopy: FfiConverterRustBuffer<KCopy> {
+    public static FfiConverterTypeKCopy INSTANCE = new FfiConverterTypeKCopy();
+
+    public override KCopy Read(BigEndianStream stream) {
+        return new KCopy(
+            Item: FfiConverterString.INSTANCE.Read(stream),
+            Uri: FfiConverterString.INSTANCE.Read(stream),
+            Version: FfiConverterOptionalString.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(KCopy value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Item)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Uri)
+            + FfiConverterOptionalString.INSTANCE.AllocationSize(value.Version);
+    }
+
+    public override void Write(KCopy value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Item, stream);
+            FfiConverterString.INSTANCE.Write(value.Uri, stream);
+            FfiConverterOptionalString.INSTANCE.Write(value.Version, stream);
+    }
+}
+
+
+
+/// <summary>
+/// How many photos have a copy kept on the phone, of how many there are to keep.
+/// </summary>
+internal record KCount (
+    ulong Kept, 
+    ulong Total
+) {
+}
+
+class FfiConverterTypeKCount: FfiConverterRustBuffer<KCount> {
+    public static FfiConverterTypeKCount INSTANCE = new FfiConverterTypeKCount();
+
+    public override KCount Read(BigEndianStream stream) {
+        return new KCount(
+            Kept: FfiConverterUInt64.INSTANCE.Read(stream),
+            Total: FfiConverterUInt64.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(KCount value) {
+        return 0
+            + FfiConverterUInt64.INSTANCE.AllocationSize(value.Kept)
+            + FfiConverterUInt64.INSTANCE.AllocationSize(value.Total);
+    }
+
+    public override void Write(KCount value, BigEndianStream stream) {
+            FfiConverterUInt64.INSTANCE.Write(value.Kept, stream);
+            FfiConverterUInt64.INSTANCE.Write(value.Total, stream);
+    }
+}
+
+
+
+/// <summary>
+/// A photo whose original is not kept on the phone yet.
+/// </summary>
+/// <param name="Name">
+/// The original's own name (`IMG_0001.HEIC`), or one made from its id and type.
+/// </param>
+/// <param name="TakenAt">
+/// When it was taken, Unix seconds.
+/// </param>
+/// <param name="Video">
+/// A film: kept beside the photos, in Android's list of videos.
+/// </param>
+internal record KPhoto (
+    string Id, 
+    /// <summary>
+    /// The original's own name (`IMG_0001.HEIC`), or one made from its id and type.
+    /// </summary>
+    string Name, 
+    /// <summary>
+    /// When it was taken, Unix seconds.
+    /// </summary>
+    long TakenAt, 
+    /// <summary>
+    /// A film: kept beside the photos, in Android's list of videos.
+    /// </summary>
+    bool Video, 
+    long? Size
+) {
+}
+
+class FfiConverterTypeKPhoto: FfiConverterRustBuffer<KPhoto> {
+    public static FfiConverterTypeKPhoto INSTANCE = new FfiConverterTypeKPhoto();
+
+    public override KPhoto Read(BigEndianStream stream) {
+        return new KPhoto(
+            Id: FfiConverterString.INSTANCE.Read(stream),
+            Name: FfiConverterString.INSTANCE.Read(stream),
+            TakenAt: FfiConverterInt64.INSTANCE.Read(stream),
+            Video: FfiConverterBoolean.INSTANCE.Read(stream),
+            Size: FfiConverterOptionalInt64.INSTANCE.Read(stream)
+        );
+    }
+
+    public override int AllocationSize(KPhoto value) {
+        return 0
+            + FfiConverterString.INSTANCE.AllocationSize(value.Id)
+            + FfiConverterString.INSTANCE.AllocationSize(value.Name)
+            + FfiConverterInt64.INSTANCE.AllocationSize(value.TakenAt)
+            + FfiConverterBoolean.INSTANCE.AllocationSize(value.Video)
+            + FfiConverterOptionalInt64.INSTANCE.AllocationSize(value.Size);
+    }
+
+    public override void Write(KPhoto value, BigEndianStream stream) {
+            FfiConverterString.INSTANCE.Write(value.Id, stream);
+            FfiConverterString.INSTANCE.Write(value.Name, stream);
+            FfiConverterInt64.INSTANCE.Write(value.TakenAt, stream);
+            FfiConverterBoolean.INSTANCE.Write(value.Video, stream);
+            FfiConverterOptionalInt64.INSTANCE.Write(value.Size, stream);
     }
 }
 
@@ -13328,6 +13808,45 @@ class FfiConverterTypeEngineError : FfiConverterRustBuffer<EngineException>, Cal
 
 
 /// <summary>
+/// Which copies: the photos', or iCloud Drive's.
+/// </summary>
+internal enum KKind: int {
+    Photos,
+    Drive
+}
+
+class FfiConverterTypeKKind: FfiConverterRustBuffer<KKind> {
+    public static FfiConverterTypeKKind INSTANCE = new FfiConverterTypeKKind();
+
+    public override KKind Read(BigEndianStream stream) {
+        var value = stream.ReadInt();
+        switch (value) {
+            case 1: return KKind.Photos;
+            case 2: return KKind.Drive;
+            default: throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeKKind.Read()", value));
+        }
+    }
+
+    public override int AllocationSize(KKind value) {
+        return 4;
+    }
+
+    public override void Write(KKind value, BigEndianStream stream) {
+        switch (value) {
+            case KKind.Photos: stream.WriteInt(1); break;
+            case KKind.Drive: stream.WriteInt(2); break;
+            default: throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeKKind.Write()", value));
+        }
+    }
+}
+
+
+
+
+
+
+
+/// <summary>
 /// Which of an attachment's files is wanted.
 /// </summary>
 internal enum NPart: int {
@@ -13461,6 +13980,84 @@ class FfiConverterTypeNTableChange : FfiConverterRustBuffer<NTableChange>{
                 break;
             default:
                 throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeNTableChange.Write()", value));
+        }
+    }
+}
+
+
+
+
+
+
+
+/// <summary>
+/// What opening a locked note came to.
+/// </summary>
+internal record NUnlock {
+    
+    /// <summary>
+    /// Opened, read only: its text and formatting, for the screen only (never stored).
+    /// </summary>
+    public record Opened (
+        NDoc Doc
+    ) : NUnlock {}
+    
+    /// <summary>
+    /// Its password is wanted: none was typed and none this session opens it, or the one typed
+    /// was wrong. After a wrong one, the hint left with the password, if any, as Notes shows it.
+    /// </summary>
+    public record Password (
+        string? Hint
+    ) : NUnlock {}
+    
+
+    
+}
+
+class FfiConverterTypeNUnlock : FfiConverterRustBuffer<NUnlock>{
+    public static FfiConverterRustBuffer<NUnlock> INSTANCE = new FfiConverterTypeNUnlock();
+
+    public override NUnlock Read(BigEndianStream stream) {
+        var value = stream.ReadInt();
+        switch (value) {
+            case 1:
+                return new NUnlock.Opened(
+                    FfiConverterTypeNDoc.INSTANCE.Read(stream)
+                );
+            case 2:
+                return new NUnlock.Password(
+                    FfiConverterOptionalString.INSTANCE.Read(stream)
+                );
+            default:
+                throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeNUnlock.Read()", value));
+        }
+    }
+
+    public override int AllocationSize(NUnlock value) {
+        switch (value) {
+            case NUnlock.Opened variant_value:
+                return 4
+                    + FfiConverterTypeNDoc.INSTANCE.AllocationSize(variant_value.Doc);
+            case NUnlock.Password variant_value:
+                return 4
+                    + FfiConverterOptionalString.INSTANCE.AllocationSize(variant_value.Hint);
+            default:
+                throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeNUnlock.AllocationSize()", value));
+        }
+    }
+
+    public override void Write(NUnlock value, BigEndianStream stream) {
+        switch (value) {
+            case NUnlock.Opened variant_value:
+                stream.WriteInt(1);
+                FfiConverterTypeNDoc.INSTANCE.Write(variant_value.Doc, stream);
+                break;
+            case NUnlock.Password variant_value:
+                stream.WriteInt(2);
+                FfiConverterOptionalString.INSTANCE.Write(variant_value.Hint, stream);
+                break;
+            default:
+                throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypeNUnlock.Write()", value));
         }
     }
 }
@@ -13652,13 +14249,15 @@ class FfiConverterTypePLibrary: FfiConverterRustBuffer<PLibrary> {
 
 
 /// <summary>
-/// Which picture of a photo: the grid's, the viewer's, the whole one for zooming, or its film.
+/// Which picture of a photo: the grid's, the viewer's, the whole one for zooming, its film, or
+/// the original file as it was taken (a copy kept where other apps see it, keep.rs).
 /// </summary>
 internal enum PSize: int {
     Thumb,
     Medium,
     Full,
-    Video
+    Video,
+    Original
 }
 
 class FfiConverterTypePSize: FfiConverterRustBuffer<PSize> {
@@ -13671,6 +14270,7 @@ class FfiConverterTypePSize: FfiConverterRustBuffer<PSize> {
             case 2: return PSize.Medium;
             case 3: return PSize.Full;
             case 4: return PSize.Video;
+            case 5: return PSize.Original;
             default: throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypePSize.Read()", value));
         }
     }
@@ -13685,6 +14285,7 @@ class FfiConverterTypePSize: FfiConverterRustBuffer<PSize> {
             case PSize.Medium: stream.WriteInt(2); break;
             case PSize.Full: stream.WriteInt(3); break;
             case PSize.Video: stream.WriteInt(4); break;
+            case PSize.Original: stream.WriteInt(5); break;
             default: throw new InternalException(String.Format("invalid enum value '{0}' in FfiConverterTypePSize.Write()", value));
         }
     }
@@ -15655,6 +16256,98 @@ class FfiConverterSequenceTypeEv: FfiConverterRustBuffer<Ev[]> {
 
         stream.WriteInt(value.Length);
         var writerFn = FfiConverterTypeEv.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeKCopy: FfiConverterRustBuffer<KCopy[]> {
+    public static FfiConverterSequenceTypeKCopy INSTANCE = new FfiConverterSequenceTypeKCopy();
+
+    public override KCopy[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new KCopy[length];
+        var readFn = FfiConverterTypeKCopy.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(KCopy[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeKCopy.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(KCopy[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeKCopy.INSTANCE.Write;
+        value.ForEach(item => writerFn(item, stream));
+    }
+}
+
+
+
+
+class FfiConverterSequenceTypeKPhoto: FfiConverterRustBuffer<KPhoto[]> {
+    public static FfiConverterSequenceTypeKPhoto INSTANCE = new FfiConverterSequenceTypeKPhoto();
+
+    public override KPhoto[]  Read(BigEndianStream stream) {
+        var length = stream.ReadInt();
+        if (length == 0) {
+            return [];
+        }
+
+        var result = new KPhoto[length];
+        var readFn = FfiConverterTypeKPhoto.INSTANCE.Read;
+        for (int i = 0; i < length; i++) {
+            result[i] = readFn(stream);
+        }
+        return result;
+    }
+
+    public override int AllocationSize(KPhoto[]  value) {
+        var sizeForLength = 4;
+
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            return sizeForLength;
+        }
+
+        var allocationSizeFn = FfiConverterTypeKPhoto.INSTANCE.AllocationSize;
+        var sizeForItems = value.Sum(item => allocationSizeFn(item));
+        return sizeForLength + sizeForItems;
+    }
+
+    public override void Write(KPhoto[] value, BigEndianStream stream) {
+        // details/1-empty-list-as-default-method-parameter.md
+        if (value == null) {
+            stream.WriteInt(0);
+            return;
+        }
+
+        stream.WriteInt(value.Length);
+        var writerFn = FfiConverterTypeKPhoto.INSTANCE.Write;
         value.ForEach(item => writerFn(item, stream));
     }
 }
