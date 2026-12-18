@@ -61,6 +61,36 @@ public sealed class AccountService
         return new AccountProfileInfo(profile.Name, profile.Email, profile.MeCard);
     });
 
+    /// <summary>
+    /// Downloads the signed-in account's avatar from the iCloud Contacts Me card (if set),
+    /// cropped to a square image of <paramref name="size"/> pixels. Returns <see langword="null"/>
+    /// when no Me card or contact photo is configured.
+    /// </summary>
+    public Task<byte[]?> GetAvatarAsync(uint size = 128) => client.WithAccountAsync<byte[]?>(account =>
+    {
+        if (size == 0)
+            size = 128;
+
+        var profile = account.AccountProfile();
+        var read = account.ContactsRead(true);
+        if (read is not BookRead.Read bookRead)
+            return null;
+
+        string? meId = !string.IsNullOrWhiteSpace(bookRead.Book.Me)
+            ? bookRead.Book.Me
+            : profile.MeCard;
+        if (string.IsNullOrWhiteSpace(meId))
+            return null;
+
+        Person? me = Array.Find(bookRead.Book.People, person =>
+            string.Equals(person.Guid, meId, StringComparison.OrdinalIgnoreCase));
+        if (me?.Photo is null)
+            return null;
+
+        byte[] bytes = account.ContactPhoto(me.Photo, size);
+        return bytes.Length > 0 ? bytes : null;
+    }, hideEngineReason: true);
+
     public Task<VerificationOptions> GetVerificationOptionsAsync() => client.WithAccountAsync(account =>
     {
         var options = account.CodeOptions();
