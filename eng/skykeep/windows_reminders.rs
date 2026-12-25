@@ -686,6 +686,45 @@ impl Account {
         result.map_err(failed)
     }
 
+    /// Delete a section in iCloud (together with its reminders and subtasks) and update the local library.
+    pub fn reminder_section_delete(
+        &self,
+        list_guid: String,
+        guid: String,
+    ) -> Result<(), EngineError> {
+        let known = self.with_library(|l| l.reminder_guids_in_section(&guid))?;
+        let (http, root, params) = self.reminders_context()?;
+        runtime()
+            .block_on(details::delete_section_cloudkit(
+                &http, &root, params, &list_guid, &guid, &known,
+            ))
+            .map_err(failed)?;
+        self.with_library(|l| l.forget_reminder_section(&guid))?;
+        let _ = self.reminders_reread();
+        Ok(())
+    }
+
+    /// Reorder sections in a reminder list in iCloud and update local section positions.
+    pub fn reminder_sections_reorder(
+        &self,
+        list_guid: String,
+        ordered_section_guids: Vec<String>,
+    ) -> Result<(), EngineError> {
+        let (http, root, params) = self.reminders_context()?;
+        runtime()
+            .block_on(details::order_sections_cloudkit(
+                &http,
+                &root,
+                params,
+                &list_guid,
+                &ordered_section_guids,
+            ))
+            .map_err(failed)?;
+        self.with_library(|l| l.set_section_order(&list_guid, &ordered_section_guids))?;
+        let _ = self.reminders_reread();
+        Ok(())
+    }
+
     /// Upload queued local Reminders changes to iCloud without running a full cloud pull.
     pub fn reminders_drain_outbox(&self) -> Result<RSync, EngineError> {
         let apple = self.apple("reminders")?;

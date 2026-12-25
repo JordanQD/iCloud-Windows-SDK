@@ -237,6 +237,23 @@ public sealed partial class RemindersService
         return client.WriteAsync(account => account.ReminderSectionMove(listId, id, sectionId));
     }
 
+    /// <summary>Deletes a section in iCloud (along with its reminders and subtasks) and refreshes the local cache.</summary>
+    public Task DeleteSectionAsync(string listId, string sectionId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(listId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(sectionId);
+        return client.WriteAsync(account => account.ReminderSectionDelete(listId, sectionId));
+    }
+
+    /// <summary>Reorders sections in a list in iCloud and updates local section positions.</summary>
+    public Task ReorderSectionsAsync(string listId, IReadOnlyList<string> orderedSectionIds)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(listId);
+        ArgumentNullException.ThrowIfNull(orderedSectionIds);
+        string[] ordered = orderedSectionIds.ToArray();
+        return client.WriteAsync(account => account.ReminderSectionsReorder(listId, ordered));
+    }
+
     /// <summary>Updates a list's Sort By order locally and queues write-back to iCloud.</summary>
     public Task SetListSortingAsync(string listId, string sorting)
     {
