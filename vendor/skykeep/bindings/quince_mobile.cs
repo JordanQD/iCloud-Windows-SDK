@@ -1180,6 +1180,10 @@ static class _UniFFILib {
     
     
     
+    
+    
+    
+    
 
     static _UniFFILib() {
         _UniFFILib.uniffiCheckContractApiVersion();
@@ -2648,6 +2652,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     void uniffi_quince_mobile_fn_method_account_reminder_section_delete(ulong @ptr,RustBuffer @listGuid,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      void uniffi_quince_mobile_fn_method_account_reminder_section_move(ulong @ptr,RustBuffer @listGuid,RustBuffer @guid,RustBuffer @section,ref UniffiRustCallStatus _uniffi_out_err
     );
 
@@ -2671,6 +2686,17 @@ static class _UniFFILib {
     public static extern
 #endif
      RustBuffer uniffi_quince_mobile_fn_method_account_reminder_sections(ulong @ptr,RustBuffer @listGuid,ref UniffiRustCallStatus _uniffi_out_err
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     void uniffi_quince_mobile_fn_method_account_reminder_sections_reorder(ulong @ptr,RustBuffer @listGuid,RustBuffer @orderedSectionGuids,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -5134,6 +5160,17 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_section_delete(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
      ushort uniffi_quince_mobile_checksum_method_account_reminder_section_move(
     );
 
@@ -5157,6 +5194,17 @@ static class _UniFFILib {
     public static extern
 #endif
      ushort uniffi_quince_mobile_checksum_method_account_reminder_sections(
+    );
+
+    #if NET8_0_OR_GREATER
+    [LibraryImport("quince_mobile")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+    public static partial
+#else
+    [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
+    public static extern
+#endif
+     ushort uniffi_quince_mobile_checksum_method_account_reminder_sections_reorder(
     );
 
     #if NET8_0_OR_GREATER
@@ -6286,6 +6334,12 @@ static class _UniFFILib {
             }
         }
         {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_section_delete();
+            if (checksum != 50949) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_section_delete` checksum `50949`, library returned `{checksum}`");
+            }
+        }
+        {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_section_move();
             if (checksum != 16599) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_section_move` checksum `16599`, library returned `{checksum}`");
@@ -6301,6 +6355,12 @@ static class _UniFFILib {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_sections();
             if (checksum != 33946) {
                 throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_sections` checksum `33946`, library returned `{checksum}`");
+            }
+        }
+        {
+            var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_sections_reorder();
+            if (checksum != 53378) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_sections_reorder` checksum `53378`, library returned `{checksum}`");
             }
         }
         {
@@ -7384,6 +7444,11 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     RSection ReminderSectionCreate(string @listGuid, string @title);
     /// <summary>
+    /// Delete a section in iCloud (together with its reminders and subtasks) and update the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderSectionDelete(string @listGuid, string @guid);
+    /// <summary>
     /// Move a reminder into a section of its list (or out of all sections when `section` is None).
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -7398,6 +7463,11 @@ internal interface IAccount {
     /// </summary>
     /// <exception cref="EngineException"></exception>
     RSection[] ReminderSections(string @listGuid);
+    /// <summary>
+    /// Reorder sections in a reminder list in iCloud and update local section positions.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    void ReminderSectionsReorder(string @listGuid, string[] @orderedSectionGuids);
     /// <summary>
     /// Set or clear a reminder's repeat rule (frequency, interval, optional end date & weekdays) in iCloud.
     /// </summary>
@@ -9232,6 +9302,19 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
+    /// Delete a section in iCloud (together with its reminders and subtasks) and update the local library.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderSectionDelete(string @listGuid, string @guid) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_section_delete(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), FfiConverterString.INSTANCE.Lower(@guid), ref _status)
+));
+    }
+    
+    
+    
+    /// <summary>
     /// Move a reminder into a section of its list (or out of all sections when `section` is None).
     /// </summary>
     /// <exception cref="EngineException"></exception>
@@ -9267,6 +9350,19 @@ internal class Account : IAccount, IDisposable {
     _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_sections(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), ref _status)
 )));
     }
+    
+    
+    /// <summary>
+    /// Reorder sections in a reminder list in iCloud and update local section positions.
+    /// </summary>
+    /// <exception cref="EngineException"></exception>
+    public void ReminderSectionsReorder(string @listGuid, string[] @orderedSectionGuids) {
+        CallWithPointer(thisPtr =>
+    _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_reminder_sections_reorder(thisPtr, FfiConverterString.INSTANCE.Lower(@listGuid), FfiConverterSequenceString.INSTANCE.Lower(@orderedSectionGuids), ref _status)
+));
+    }
+    
     
     
     /// <summary>
