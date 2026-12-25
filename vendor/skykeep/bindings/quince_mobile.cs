@@ -1812,7 +1812,7 @@ static class _UniFFILib {
     [DllImport("quince_mobile", CallingConvention = CallingConvention.Cdecl)]
     public static extern
 #endif
-     void uniffi_quince_mobile_fn_method_account_note_delete(ulong @ptr,RustBuffer @guid,ref UniffiRustCallStatus _uniffi_out_err
+     void uniffi_quince_mobile_fn_method_account_note_delete(ulong @ptr,RustBuffer @guid,RustBuffer @shownIn,ref UniffiRustCallStatus _uniffi_out_err
     );
 
     #if NET8_0_OR_GREATER
@@ -5831,8 +5831,8 @@ static class _UniFFILib {
         }
         {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_note_delete();
-            if (checksum != 33705) {
-                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_delete` checksum `33705`, library returned `{checksum}`");
+            if (checksum != 50450) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_note_delete` checksum `50450`, library returned `{checksum}`");
             }
         }
         {
@@ -6221,8 +6221,8 @@ static class _UniFFILib {
         }
         {
             var checksum = _UniFFILib.uniffi_quince_mobile_checksum_method_account_reminder_list_delete();
-            if (checksum != 42327) {
-                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_list_delete` checksum `42327`, library returned `{checksum}`");
+            if (checksum != 26664) {
+                throw new UniffiContractChecksumException($"uniffi.quince_mobile: uniffi bindings expected function `uniffi_quince_mobile_checksum_method_account_reminder_list_delete` checksum `26664`, library returned `{checksum}`");
             }
         }
         {
@@ -6977,10 +6977,12 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     void NoteCreateSubfolder(string @parent, string @title);
     /// <summary>
-    /// Deleted: to Recently Deleted, or from there for good, as Notes does it.
+    /// Deleted: to Recently Deleted, or from there for good, as Notes does it. `shown_in` is the
+    /// folder the note was listed or opened in when Delete was pressed (none for Notes' own):
+    /// deleted for good only when that was Recently Deleted, so a second tap never is.
     /// </summary>
     /// <exception cref="EngineException"></exception>
-    void NoteDelete(string @guid);
+    void NoteDelete(string @guid, string? @shownIn);
     /// <summary>
     /// Export a cached note as Markdown. The result is a display/export representation.
     /// </summary>
@@ -7326,7 +7328,8 @@ internal interface IAccount {
     /// <exception cref="EngineException"></exception>
     void ReminderListCreate(string @title);
     /// <summary>
-    /// A list deleted at Apple, with its reminders, and read back.
+    /// A list deleted, its reminders with it: gone here at once, deleted at Apple by the next
+    /// sync, as the desktop does it.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     void ReminderListDelete(string @guid);
@@ -8266,13 +8269,15 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
-    /// Deleted: to Recently Deleted, or from there for good, as Notes does it.
+    /// Deleted: to Recently Deleted, or from there for good, as Notes does it. `shown_in` is the
+    /// folder the note was listed or opened in when Delete was pressed (none for Notes' own):
+    /// deleted for good only when that was Recently Deleted, so a second tap never is.
     /// </summary>
     /// <exception cref="EngineException"></exception>
-    public void NoteDelete(string @guid) {
+    public void NoteDelete(string @guid, string? @shownIn) {
         CallWithPointer(thisPtr =>
     _UniffiHelpers.RustCallWithError(FfiConverterTypeEngineError.INSTANCE, (ref UniffiRustCallStatus _status) =>
-    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_delete(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), ref _status)
+    _UniFFILib.uniffi_quince_mobile_fn_method_account_note_delete(thisPtr, FfiConverterString.INSTANCE.Lower(@guid), FfiConverterOptionalString.INSTANCE.Lower(@shownIn), ref _status)
 ));
     }
     
@@ -9088,7 +9093,8 @@ internal class Account : IAccount, IDisposable {
     
     
     /// <summary>
-    /// A list deleted at Apple, with its reminders, and read back.
+    /// A list deleted, its reminders with it: gone here at once, deleted at Apple by the next
+    /// sync, as the desktop does it.
     /// </summary>
     /// <exception cref="EngineException"></exception>
     public void ReminderListDelete(string @guid) {

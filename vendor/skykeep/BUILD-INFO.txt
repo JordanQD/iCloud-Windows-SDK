@@ -1,5 +1,5 @@
-Skykeep version: v0.2.1
-Skykeep commit: f7ecee368a98ca344add669328dde044cfaa9141
+Skykeep version: v0.3.0
+Skykeep commit: 1454450f73336da514cc3d46cf0bbb72ed62d960
 Target: x86_64-pc-windows-msvc
 Binding generator: v0.12.0+v0.32.0
 Windows Notes extension: 1

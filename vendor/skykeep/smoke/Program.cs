@@ -10,4 +10,4 @@ var method = Assembly.GetExecutingAssembly().GetTypes()
         m.ReturnType == typeof(string) && m.GetParameters().Length == 0);
 var version = (string?)method.Invoke(null, null);
 Console.WriteLine($"Native engine version: {version}");
-if (version != "0.2.1") throw new Exception("Unexpected engine version");
+if (version != "0.3.0") throw new Exception("Unexpected engine version");
