@@ -140,7 +140,7 @@ public sealed partial class RemindersService
         return client.WriteAsync(account => account.ReminderListColour(id, colour));
     }
 
-    /// <summary>Deletes the iCloud list and its reminders.</summary>
+    /// <summary>Queues deletion of the iCloud list and its reminders (removed locally immediately and sent on next sync).</summary>
     public Task DeleteListAsync(string id)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);

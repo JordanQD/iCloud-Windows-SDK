@@ -158,7 +158,7 @@ public sealed partial class NotesService
             if (note.FolderGuid == "TrashFolder-CloudKit" ||
                 account.NoteFolders().Any(folder => folder.Trash && folder.Guid == note.FolderGuid))
                 throw new InvalidOperationException("The note is already in Recently Deleted.");
-            account.NoteDelete(id);
+            account.NoteDelete(id, note.FolderGuid);
         });
     }
 

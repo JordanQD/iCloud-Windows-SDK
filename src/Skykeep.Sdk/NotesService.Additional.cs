@@ -63,7 +63,7 @@ public sealed partial class NotesService
         {
             if (account.Note(id).FolderGuid != "TrashFolder-CloudKit")
                 throw new InvalidOperationException("Permanent deletion requires a note in Recently Deleted.");
-            account.NoteDelete(id);
+            account.NoteDelete(id, "TrashFolder-CloudKit");
         });
     }
 }
