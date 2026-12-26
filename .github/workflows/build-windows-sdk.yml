@@ -6,16 +6,18 @@ on:
 permissions:
   contents: read
 
+env:
+  UPSTREAM_SHA: 1454450f73336da514cc3d46cf0bbb72ed62d960
+  UPSTREAM_VERSION: v0.3.0
+  BINDGEN_TAG: v0.12.0+v0.32.0
+  CARGO_INCREMENTAL: '0'
+
 jobs:
-  build:
+  build-x64:
     runs-on: windows-2025
     timeout-minutes: 60
     env:
-      UPSTREAM_SHA: 1454450f73336da514cc3d46cf0bbb72ed62d960
-      UPSTREAM_VERSION: v0.3.0
       RUST_TARGET: x86_64-pc-windows-msvc
-      BINDGEN_TAG: v0.12.0+v0.32.0
-      CARGO_INCREMENTAL: '0'
     defaults:
       run:
         shell: pwsh
@@ -102,7 +104,7 @@ jobs:
           path: ~/.cargo/bin/uniffi-bindgen-cs.exe
           key: windows-x64-bindgen-v1-0.12.0-uniffi-0.32.0-rust-1.98.1
 
-      - name: Generate SDK
+      - name: Generate SDK (x64)
         working-directory: upstream
         run: |
           $ErrorActionPreference = 'Stop'
@@ -122,6 +124,7 @@ jobs:
             "Skykeep version: $env:UPSTREAM_VERSION"
             "Skykeep commit: $actual"
             "Target: $env:RUST_TARGET"
+            "Target (ARM64): aarch64-pc-windows-msvc"
             "Binding generator: $env:BINDGEN_TAG"
             "Windows Notes extension: 1"
             "Windows Reminders extension: 1"
@@ -144,9 +147,6 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $file = 'sdk/bindings/quince_mobile.cs'
           $source = Get-Content $file -Raw
-          # Exact declaration from the pinned generator's EnumTemplate.cs.
-          # Change only this nested C# type and its qualified references;
-          # enum discriminants, native symbols and ABI checksums stay unchanged.
           $declaration = '\bpublic\s+record\s+Completed\s*:\s*RView\b'
           $references = '\bRView\.Completed\b'
           $declarationCount = [regex]::Matches($source, $declaration).Count
@@ -163,7 +163,140 @@ jobs:
           Write-Host "Renamed RView.Completed: $declarationCount declaration, $referenceCount references."
           Add-Content sdk/BUILD-INFO.txt 'Managed-only compatibility patch: RView.Completed -> RView.CompletedOnly'
 
-      - name: Compile C# and call native engine version
+      - name: Run offline Notes, Reminders, and Sync extension tests (x64)
+        working-directory: upstream
+        run: |
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_notes_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Notes extension tests failed' }
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_reminders_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Reminders extension tests failed' }
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_sync_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Sync extension tests failed' }
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-icloud --lib windows_selected_note_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows selected note tests failed' }
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-icloud --lib notes_locked
+          if ($LASTEXITCODE -ne 0) { throw 'Notes locked decryption tests failed' }
+
+      - name: Upload x64 SDK stage
+        uses: actions/upload-artifact@v6
+        with:
+          name: skykeep-sdk-stage-x64
+          path: sdk/
+          if-no-files-found: error
+          retention-days: 1
+
+  build-arm64:
+    runs-on: windows-11-arm
+    timeout-minutes: 60
+    env:
+      RUST_TARGET: aarch64-pc-windows-msvc
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout SDK repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Checkout pinned Skykeep source
+        uses: actions/checkout@v6
+        with:
+          repository: YashwanthKamireddi/Skykeep
+          ref: 1454450f73336da514cc3d46cf0bbb72ed62d960
+          path: upstream
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Apply the Windows Notes, Reminders, and Sync bindings extensions
+        working-directory: upstream
+        run: |
+          $ErrorActionPreference = 'Stop'
+          ../eng/skykeep/Apply-NotesExtension.ps1 -UpstreamDirectory (Get-Location).Path
+          ../eng/skykeep/Apply-RemindersExtension.ps1 -UpstreamDirectory (Get-Location).Path
+          ../eng/skykeep/Apply-SyncExtension.ps1 -UpstreamDirectory (Get-Location).Path
+
+      - name: Install upstream Rust toolchain (ARM64)
+        working-directory: upstream
+        run: |
+          $ErrorActionPreference = 'Stop'
+          rustup show
+          if ($LASTEXITCODE -ne 0) { throw 'Rust setup failed' }
+          rustup target add $env:RUST_TARGET
+          if ($LASTEXITCODE -ne 0) { throw 'Target setup failed' }
+          rustc --version
+          cargo --version
+
+      - name: Restore compiled native engine (ARM64)
+        id: engine-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: upstream/target/aarch64-pc-windows-msvc/release/quince_mobile.dll
+          key: windows-arm64-engine-v3-1454450f73336da514cc3d46cf0bbb72ed62d960-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
+
+      - name: Build native engine (ARM64)
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        working-directory: upstream
+        run: |
+          cargo build --locked --release --target $env:RUST_TARGET -p quince-mobile
+          if ($LASTEXITCODE -ne 0) { throw 'ARM64 engine build failed' }
+
+      - name: Save compiled native engine (ARM64)
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: upstream/target/aarch64-pc-windows-msvc/release/quince_mobile.dll
+          key: windows-arm64-engine-v3-1454450f73336da514cc3d46cf0bbb72ed62d960-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
+
+      - name: Run offline extension tests (ARM64)
+        working-directory: upstream
+        run: |
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_notes_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Notes ARM64 tests failed' }
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_reminders_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Reminders ARM64 tests failed' }
+          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_sync_tests
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Sync ARM64 tests failed' }
+
+      - name: Upload ARM64 native engine
+        uses: actions/upload-artifact@v6
+        with:
+          name: skykeep-native-arm64
+          path: upstream/target/aarch64-pc-windows-msvc/release/quince_mobile.dll
+          if-no-files-found: error
+          retention-days: 1
+
+  pack-sdk:
+    needs: [build-x64, build-arm64]
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout SDK repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Download x64 SDK stage
+        uses: actions/download-artifact@v6
+        with:
+          name: skykeep-sdk-stage-x64
+          path: sdk
+
+      - name: Download ARM64 native engine
+        uses: actions/download-artifact@v6
+        with:
+          name: skykeep-native-arm64
+          path: sdk/native-arm64
+
+      - name: Compile C# smoke test and generate checksums
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force sdk/smoke | Out-Null
@@ -172,7 +305,6 @@ jobs:
             <PropertyGroup>
               <OutputType>Exe</OutputType>
               <TargetFramework>net8.0</TargetFramework>
-              <PlatformTarget>x64</PlatformTarget>
               <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
               <ImplicitUsings>enable</ImplicitUsings>
             </PropertyGroup>
@@ -205,36 +337,13 @@ jobs:
             "$hash  $($_.FullName.Substring((Resolve-Path sdk).Path.Length + 1).Replace('\','/'))"
           } | Set-Content sdk/SHA256SUMS.txt
 
-      - name: Upload generated bindings for debugging on failure
-        if: failure()
+      - name: Upload combined SDK artifacts
         uses: actions/upload-artifact@v6
         with:
-          name: sdk-binding-diagnostics
-          path: sdk/bindings/
-          if-no-files-found: ignore
-          retention-days: 3
-
-      - name: Upload experimental SDK
-        uses: actions/upload-artifact@v6
-        with:
-          name: skykeep-windows-sdk-x64-v0.3.0
+          name: skykeep-windows-sdk-x64-arm64-v0.3.0
           path: sdk/
           if-no-files-found: error
           retention-days: 14
-
-      - name: Run offline Notes, Reminders, and Sync extension tests
-        working-directory: upstream
-        run: |
-          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_notes_tests
-          if ($LASTEXITCODE -ne 0) { throw 'Windows Notes extension tests failed' }
-          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_reminders_tests
-          if ($LASTEXITCODE -ne 0) { throw 'Windows Reminders extension tests failed' }
-          cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_sync_tests
-          if ($LASTEXITCODE -ne 0) { throw 'Windows Sync extension tests failed' }
-          cargo test --locked --release --target $env:RUST_TARGET -p quince-icloud --lib windows_selected_note_tests
-          if ($LASTEXITCODE -ne 0) { throw 'Windows selected note tests failed' }
-          cargo test --locked --release --target $env:RUST_TARGET -p quince-icloud --lib notes_locked
-          if ($LASTEXITCODE -ne 0) { throw 'Notes locked decryption tests failed' }
 
       - name: Build, pack and test generated SDK
         run: ./eng/Pack-And-Test.ps1 -ArtifactsDirectory sdk -OutputDirectory artifacts/native-nuget -SkipCredentialCheck

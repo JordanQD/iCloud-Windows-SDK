@@ -7,7 +7,7 @@
     <PackageId>Skykeep.Windows.SDK</PackageId>
     <Version>$(SkykeepPackageVersion)</Version>
     <Authors>Skykeep contributors; JordanQD</Authors>
-    <Description>Windows x64 .NET SDK for the Skykeep iCloud engine, with account, Notes and Reminders services.</Description>
+    <Description>Windows (x64 &amp; ARM64) .NET SDK for the Skykeep iCloud engine, with account, Notes and Reminders services.</Description>
     <RepositoryUrl>https://github.com/JordanQD/iCloud-Windows-SDK</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
@@ -19,6 +19,9 @@
     <None Include="$(SkykeepArtifactsDirectory)/native/quince_mobile.dll" Link="quince_mobile.dll"
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
           Pack="true" PackagePath="runtimes/win-x64/native/" />
+    <None Include="$(SkykeepArtifactsDirectory)/native-arm64/quince_mobile.dll"
+          Condition="Exists('$(SkykeepArtifactsDirectory)/native-arm64/quince_mobile.dll')"
+          Pack="true" PackagePath="runtimes/win-arm64/native/" />
     <None Include="$(SkykeepArtifactsDirectory)/bindings/quince_mobile.cs" Pack="true" PackagePath="sources/bindings/" />
     <None Include="$(SkykeepArtifactsDirectory)/skykeep-source.zip" Pack="true" PackagePath="sources/" />
     <None Include="*.cs;Skykeep.Sdk.csproj" Pack="true" PackagePath="sources/managed/src/Skykeep.Sdk/" />

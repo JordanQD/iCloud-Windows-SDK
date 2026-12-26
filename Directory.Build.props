@@ -1,17 +1,16 @@
 <Project>
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <PlatformTarget>x64</PlatformTarget>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <SkykeepUpstreamVersion>0.3.0</SkykeepUpstreamVersion>
     <SkykeepUpstreamCommit>1454450f73336da514cc3d46cf0bbb72ed62d960</SkykeepUpstreamCommit>
     <SkykeepArtifactsDirectory Condition="'$(SkykeepArtifactsDirectory)' == ''">$(MSBuildThisFileDirectory)vendor/skykeep</SkykeepArtifactsDirectory>
-    <SkykeepPackageVersion>0.3.0-win.2</SkykeepPackageVersion>
+    <SkykeepPackageVersion>0.3.0-win.3</SkykeepPackageVersion>
     <SkykeepExtendedNotes Condition="Exists('$(SkykeepArtifactsDirectory)/notes-extended')">true</SkykeepExtendedNotes>
     <SkykeepExtendedReminders Condition="Exists('$(SkykeepArtifactsDirectory)/reminders-extended')">true</SkykeepExtendedReminders>
     <SkykeepExtendedSync Condition="Exists('$(SkykeepArtifactsDirectory)/sync-extended')">true</SkykeepExtendedSync>
-    <SkykeepExtendedNotesPackageVersion>0.3.0-win.2</SkykeepExtendedNotesPackageVersion>
+    <SkykeepExtendedNotesPackageVersion>0.3.0-win.3</SkykeepExtendedNotesPackageVersion>
     <SkykeepPackageVersion Condition="'$(SkykeepExtendedNotes)' == 'true'">$(SkykeepExtendedNotesPackageVersion)</SkykeepPackageVersion>
   </PropertyGroup>
 </Project>
