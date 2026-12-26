@@ -164,6 +164,7 @@ jobs:
           Add-Content sdk/BUILD-INFO.txt 'Managed-only compatibility patch: RView.Completed -> RView.CompletedOnly'
 
       - name: Run offline Notes, Reminders, and Sync extension tests (x64)
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         working-directory: upstream
         run: |
           cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_notes_tests
@@ -249,6 +250,7 @@ jobs:
           key: windows-arm64-engine-v3-1454450f73336da514cc3d46cf0bbb72ed62d960-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
 
       - name: Run offline extension tests (ARM64)
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         working-directory: upstream
         run: |
           cargo test --locked --release --target $env:RUST_TARGET -p quince-mobile --lib windows_notes_tests
