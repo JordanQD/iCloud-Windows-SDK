@@ -50,9 +50,8 @@ try
     string[] extendedNotesApis =
     [
         "CreateFormattedAsync", "SaveFormattedAsync", "GetTableAsync", "SetTableCellAsync",
-        "InsertTableLineExperimentalAsync", "RemoveTableLineExperimentalAsync",
         "AddAttachmentAsync", "RemoveAttachmentAsync", "ExportMarkdownAsync", "GetNotePasswordHintAsync", "OpenLockedNoteAsync",
-        "CreateSubfolderAsync", "RefreshNoteFromCloudAsync", "SetChecklistItemInCloudAsync",
+        "CreateSubfolderAsync", "RefreshNoteFromCloudAsync",
         "GetFirstPicturesAsync", "RenderDrawingInkAsync"
     ];
     var hasExtendedNotes = args.Skip(1).Contains("notes-extended", StringComparer.Ordinal);
