@@ -299,17 +299,17 @@ fn create_reminder_with_options_in_library(
     let create = shared::Create {
         list_guid: options.list_guid,
         title: options.title,
+        notes: notes.clone(),
+        priority,
         due_at: options.due_at,
         all_day: options.due_at.map(|_| options.all_day),
         flagged: options.flagged.then_some(true),
     };
     l.atomically(|l| {
         let guid = shared::record_reminder_create(l, &create)?;
-        if notes.is_some() || priority.is_some() || parent_guid.is_some() {
+        if parent_guid.is_some() {
             let created = Account::stored(l, &guid)?;
             let follow = ReminderEdit {
-                notes: notes.clone().map(Some),
-                priority,
                 parent_guid: parent_guid.clone().map(Some),
                 ..Default::default()
             };

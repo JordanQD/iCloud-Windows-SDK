@@ -55,6 +55,7 @@ fn rich_runs(text: &str, spans: Vec<NSpan>) -> quince_core::Result<Vec<Run>> {
             attachment: span.attachment,
             quote: span.quote,
             emphasis: span.emphasis.map(u64::from),
+            section: None,
         });
     }
     if at != utf16.len() || text.contains('\r') {
@@ -200,14 +201,25 @@ impl Account {
     /// Writes an existing table directly to iCloud, caches Apple's raw payload, and returns the resulting cells.
     pub fn note_table_write(&self, id: String, change: NTableChange) -> Result<Vec<Vec<String>>, EngineError> {
         let (http, root, params) = self.notes_context()?;
-        let raw = runtime().block_on(async {
-            match change {
-                NTableChange::SetCell { row, column, text } =>
-                    notes::set_table_cell_cloudkit_raw(
-                        &http, &root, params, &id, row as usize, column as usize, &text
-                    ).await,
+        let raw = match change {
+            NTableChange::SetCell { row, column, text } => {
+                let r = row as usize;
+                let c = column as usize;
+                let cached = self.note_table_cells(id.clone())?
+                    .ok_or_else(|| failed("Table could not be loaded before editing."))?;
+                let old_text = cached.get(r).and_then(|cols| cols.get(c))
+                    .ok_or_else(|| failed("Requested table cell is out of range."))?;
+                let edit = notes::CellEdit {
+                    row: r,
+                    column: c,
+                    text: &text,
+                    seen: (cached.len(), cached[r].len(), old_text.as_str()),
+                };
+                runtime().block_on(notes::set_table_cell_cloudkit_raw(
+                    &http, &root, params, &id, edit,
+                )).map_err(failed)?
             }
-        }).map_err(failed)?;
+        };
         let _ = self.cache_table_raw(&id, &raw);
         table::cells_from_base64(&raw)
             .ok_or_else(|| failed("Apple's updated table could not be read."))
