@@ -3,6 +3,27 @@ use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::{mpsc, Arc, Mutex as StdMutex};
 use std::time::{Duration, Instant};
 
+#[uniffi::export]
+pub fn engine_version() -> String {
+    env!("CARGO_PKG_VERSION").to_string()
+}
+
+#[uniffi::export]
+pub fn apple_reachable() -> Result<bool, EngineError> {
+    runtime().block_on(async {
+        let http = quince_auth::apple_only()
+            .build()
+            .map_err(|e| EngineError::Failed {
+                reason: e.to_string(),
+            })?;
+        Ok(http
+            .get("https://setup.icloud.com/setup/ws/1/validate")
+            .send()
+            .await
+            .is_ok())
+    })
+}
+
 #[derive(uniffi::Record, Debug, Clone, PartialEq, Eq)]
 pub struct RPendingChange {
     pub id: i64,

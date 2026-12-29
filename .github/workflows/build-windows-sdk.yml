@@ -7,8 +7,8 @@ permissions:
   contents: read
 
 env:
-  UPSTREAM_SHA: 1454450f73336da514cc3d46cf0bbb72ed62d960
-  UPSTREAM_VERSION: v0.3.0
+  UPSTREAM_SHA: bb862dc99149da60e3f48e79bf63eb58cae085f4
+  UPSTREAM_VERSION: v0.5.0
   BINDGEN_TAG: v0.12.0+v0.32.0
   CARGO_INCREMENTAL: '0'
 
@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: YashwanthKamireddi/Skykeep
-          ref: 1454450f73336da514cc3d46cf0bbb72ed62d960
+          ref: bb862dc99149da60e3f48e79bf63eb58cae085f4
           path: upstream
           persist-credentials: false
           submodules: recursive
@@ -67,7 +67,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-x64-engine-v3-1454450f73336da514cc3d46cf0bbb72ed62d960-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
+          key: windows-x64-engine-v4-bb862dc99149da60e3f48e79bf63eb58cae085f4-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
 
       - name: Build native engine only
         if: steps.engine-cache.outputs.cache-hit != 'true'
@@ -81,7 +81,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: upstream/target/x86_64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-x64-engine-v3-1454450f73336da514cc3d46cf0bbb72ed62d960-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
+          key: windows-x64-engine-v4-bb862dc99149da60e3f48e79bf63eb58cae085f4-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
 
       - name: Restore compiled C# binding generator
         id: generator-cache
@@ -204,7 +204,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: YashwanthKamireddi/Skykeep
-          ref: 1454450f73336da514cc3d46cf0bbb72ed62d960
+          ref: bb862dc99149da60e3f48e79bf63eb58cae085f4
           path: upstream
           persist-credentials: false
           submodules: recursive
@@ -233,7 +233,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: upstream/target/aarch64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-arm64-engine-v3-1454450f73336da514cc3d46cf0bbb72ed62d960-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
+          key: windows-arm64-engine-v4-bb862dc99149da60e3f48e79bf63eb58cae085f4-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
 
       - name: Build native engine (ARM64)
         if: steps.engine-cache.outputs.cache-hit != 'true'
@@ -247,7 +247,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: upstream/target/aarch64-pc-windows-msvc/release/quince_mobile.dll
-          key: windows-arm64-engine-v3-1454450f73336da514cc3d46cf0bbb72ed62d960-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
+          key: windows-arm64-engine-v4-bb862dc99149da60e3f48e79bf63eb58cae085f4-rust-1.98.1-${{ hashFiles('eng/skykeep/*') }}
 
       - name: Run offline extension tests (ARM64)
         if: steps.engine-cache.outputs.cache-hit != 'true'
@@ -329,7 +329,7 @@ jobs:
                   m.ReturnType == typeof(string) && m.GetParameters().Length == 0);
           var version = (string?)method.Invoke(null, null);
           Console.WriteLine($"Native engine version: {version}");
-          if (version != "0.3.0") throw new Exception("Unexpected engine version");
+          if (version != "0.5.0") throw new Exception("Unexpected engine version");
           '@ | Set-Content sdk/smoke/Program.cs
           dotnet run --project sdk/smoke/Smoke.csproj -c Release
           if ($LASTEXITCODE -ne 0) { throw 'C# smoke test failed' }
@@ -342,7 +342,7 @@ jobs:
       - name: Upload combined SDK artifacts
         uses: actions/upload-artifact@v6
         with:
-          name: skykeep-windows-sdk-x64-arm64-v0.3.0
+          name: skykeep-windows-sdk-x64-arm64-v0.5.0
           path: sdk/
           if-no-files-found: error
           retention-days: 14

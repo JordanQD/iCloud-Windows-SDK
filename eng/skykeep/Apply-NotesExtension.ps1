@@ -255,12 +255,29 @@ fn read_records(records: &[Value]) -> Read {
         };
 
         match kind.as_str() {
-            "Note" => {
+            // A locked note is a record of its own type, not a `Note` (icloud.com reads both).
+            // Only `Note` was read, so a locked note never reached the library, on the phone
+            // or here: it showed up only once its lock was taken off.
+            "Note" | LOCKED_NOTE => {
                 let Some(name) = field::record_name(record) else {
                     continue;
                 };
                 if removed {
                     out.gone.push(name);
+                } else if kind == LOCKED_NOTE {
+                    // Listed by its title, locked: its body is sealed with the note's own
+                    // password, opened only when it is typed (`notes_locked`), never read,
+                    // fetched or written here.
+                    if let Some(mut note) = note_from_record(record) {
+                        note.body = None;
+                        note.runs = None;
+                        note.editable = false;
+                        out.locked_notes.insert(note.guid.clone());
+                        out.sharing
+                            .notes
+                            .push((note.guid.clone(), share::kept(record)));
+                        out.notes.push(note);
+                    }
                 } else {
                     // A document Apple wrote is worth keeping the shape of. A note created
                     // here is built from it, because one built from nothing shows on a phone
@@ -323,23 +340,18 @@ fn read_records(records: &[Value]) -> Read {
         };
 
         match kind.as_str() {
-            "Note" | "PasswordProtectedNote" => {
+            "Note" | LOCKED_NOTE => {
                 let Some(name) = field::record_name(record) else {
                     continue;
                 };
                 if removed {
                     out.gone.push(name);
                 } else {
-                    let sealed = kind == "PasswordProtectedNote"
+                    let sealed = kind == LOCKED_NOTE
                         || locked::is_sealed(record);
                     if sealed {
                         out.locked_notes.insert(name.clone());
                     }
-                    // A document Apple wrote is worth keeping the shape of. A note created
-                    // here is built from it, because one built from nothing shows on a phone
-                    // as an empty note. Noticed during sync rather than fetched on demand:
-                    // notes sit far enough into the zone walk that the first page of a hundred
-                    // and thirty-nine records held none of them.
                     if !sealed
                         && out.template.is_none()
                         && record.pointer(&format!("/fields/{FROM_ASSET}")).is_none()
@@ -352,6 +364,8 @@ fn read_records(records: &[Value]) -> Read {
                     }
                     if let Some(mut note) = note_from_record(record) {
                         if sealed {
+                            note.body = None;
+                            note.runs = None;
                             note.locked = true;
                             note.editable = false;
                         }

@@ -19,14 +19,14 @@ public sealed class AccountService
             return QuinceMobileMethods.AppleReachable();
         });
 
-    public Task<SessionRoute> SignInAsync(string appleId, string password)
+    public Task<SessionRoute> SignInAsync(string appleId, string password, bool rememberPassword = true)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(appleId);
         ArgumentException.ThrowIfNullOrEmpty(password);
         return client.WithAccountAsync(account =>
         {
             client.Route(SessionRoute.SignIn);
-            return client.Route(account.SignIn(appleId, password) == SignIn.NeedsCode
+            return client.Route(account.SignIn(appleId, password, rememberPassword) == SignIn.NeedsCode
                 ? SessionRoute.VerificationCode : SessionRoute.Library);
         }, hideEngineReason: true);
     }

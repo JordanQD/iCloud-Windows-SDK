@@ -130,7 +130,7 @@ public sealed partial class NotesService
                 throw new InvalidOperationException("This note cannot be edited as plain text.");
             if (current.ModifiedAt != original.ModifiedUnixSeconds || current.Text != original.Text)
                 throw new InvalidOperationException("The cached note changed. Reload it before saving.");
-            account.NoteSave(original.Id, text);
+            account.NoteSave(original.Id, original.Text, text);
         });
     }
 

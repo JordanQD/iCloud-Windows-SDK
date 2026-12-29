@@ -22,8 +22,6 @@ pub struct NFirstPicture {
 #[derive(uniffi::Enum)]
 pub enum NTableChange {
     SetCell { row: u32, column: u32, text: String },
-    InsertLine { column: bool, index: u32 },
-    RemoveLine { column: bool, index: u32 },
 }
 
 fn notes_input(message: &str) -> quince_core::Error {
@@ -208,10 +206,6 @@ impl Account {
                     notes::set_table_cell_cloudkit_raw(
                         &http, &root, params, &id, row as usize, column as usize, &text
                     ).await,
-                NTableChange::InsertLine { column, index } =>
-                    notes::add_table_line_cloudkit_raw(&http, &root, params, &id, column, index as usize).await,
-                NTableChange::RemoveLine { column, index } =>
-                    notes::remove_table_line_cloudkit_raw(&http, &root, params, &id, column, index as usize).await,
             }
         }).map_err(failed)?;
         let _ = self.cache_table_raw(&id, &raw);
@@ -332,23 +326,6 @@ impl Account {
             library.put_notes(&[remote])?;
             Ok(true)
         })
-    }
-
-    /// Change one checklist paragraph, using the same cloud command as the desktop client.
-    pub fn note_check_in_icloud(
-        &self, guid: String, start: u32, checked: bool, expected_line: String,
-    ) -> Result<(), EngineError> {
-        let note = self.with_notes(|library| library.note(&guid)?.ok_or_else(gone))?;
-        if note.locked || !note.editable || self.note_has_pending_edits(&guid)? {
-            return Err(failed("Sync this note's pending edits before changing its checklist."));
-        }
-        let (http, root, params) = self.notes_context()?;
-        runtime().block_on(notes::set_paragraph_cloudkit(
-            &http, &root, params, &note, start.into(),
-            quince_icloud::ckdocument::ParagraphChange::Checked(checked), Some(&expected_line),
-        )).map_err(failed)?;
-        self.note_refresh_from_icloud(guid)?;
-        Ok(())
     }
 
     pub fn note_password_hint(&self, guid: String) -> Result<Option<String>, EngineError> {

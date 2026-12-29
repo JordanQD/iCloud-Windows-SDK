@@ -50,14 +50,6 @@ public sealed partial class NotesService
         return WriteTableAsync(attachmentId, new NTableChange.SetCell(row, column, text));
     }
 
-    /// <summary>Experimental. Inserts a row or column directly in iCloud. Use a disposable test note.</summary>
-    public Task<NoteTable> InsertTableLineExperimentalAsync(string attachmentId, NoteTableAxis axis, uint index) =>
-        WriteTableAsync(attachmentId, new NTableChange.InsertLine(IsColumn(axis), index));
-
-    /// <summary>Experimental. Removes a row or column directly in iCloud. Use a disposable test note.</summary>
-    public Task<NoteTable> RemoveTableLineExperimentalAsync(string attachmentId, NoteTableAxis axis, uint index) =>
-        WriteTableAsync(attachmentId, new NTableChange.RemoveLine(IsColumn(axis), index));
-
     /// <summary>Uploads and inserts a file directly in iCloud at a UTF-16 position of the supplied note.</summary>
     public Task<AddedNoteAttachment> AddAttachmentAsync(NoteDocument original, string filePath, uint offsetUtf16)
     {
@@ -91,28 +83,6 @@ public sealed partial class NotesService
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         return client.ReadAsync(account => account.NoteRefreshFromIcloud(id));
-    }
-
-    /// <summary>Writes a single checklist item to Apple and refreshes the selected note.</summary>
-    public Task<NoteDocument> SetChecklistItemInCloudAsync(NoteDocument original, uint offsetUtf16, bool completed)
-    {
-        ArgumentNullException.ThrowIfNull(original);
-        ArgumentException.ThrowIfNullOrWhiteSpace(original.Id);
-        if (offsetUtf16 >= original.Text.Length || offsetUtf16 > 0 && original.Text[(int)offsetUtf16 - 1] != '\n')
-            throw new ArgumentOutOfRangeException(nameof(offsetUtf16));
-        int start = (int)offsetUtf16;
-        int newline = original.Text.IndexOf('\n', start);
-        string line = original.Text[start..(newline < 0 ? original.Text.Length : newline)];
-        return client.WriteAsync(account =>
-        {
-            var current = MapDocument(account.Note(original.Id));
-            if (current.Locked || !current.SdkEditable || current.Text != original.Text
-                || current.ModifiedUnixSeconds != original.ModifiedUnixSeconds
-                || !current.Spans.SequenceEqual(original.Spans))
-                throw new InvalidOperationException("The cached note changed. Reload it before saving.");
-            account.NoteCheckInIcloud(original.Id, offsetUtf16, completed, line);
-            return MapDocument(account.Note(original.Id));
-        });
     }
 
     public Task<string> ExportMarkdownAsync(string id)
