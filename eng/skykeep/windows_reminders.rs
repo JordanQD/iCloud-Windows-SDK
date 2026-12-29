@@ -1001,6 +1001,8 @@ mod windows_reminders_tests {
             &shared::Create {
                 list_guid: "List/A".into(),
                 title: "Parent".into(),
+                notes: None,
+                priority: None,
                 due_at: None,
                 all_day: None,
                 flagged: None,
@@ -1012,6 +1014,8 @@ mod windows_reminders_tests {
             &shared::Create {
                 list_guid: "List/A".into(),
                 title: "Item".into(),
+                notes: None,
+                priority: None,
                 due_at: None,
                 all_day: None,
                 flagged: None,
