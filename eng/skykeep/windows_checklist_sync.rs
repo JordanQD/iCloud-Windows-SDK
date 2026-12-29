@@ -19,8 +19,9 @@ pub async fn fetch_selected_note(
     let mut record = client.lookup_record(ZONE, guid).await?
         .ok_or_else(|| Error::Refused("Apple no longer has that note.".into()))?;
     if let Some(url) = asset_url(&record) {
-        let bytes = download(http, &url).await
-            .ok_or_else(|| Error::Refused("Apple's note document could not be downloaded.".into()))?;
+        let crate::download::Beside::Here(bytes) = crate::download::beside(http, &url).await else {
+            return Err(Error::Refused("Apple's note document could not be downloaded.".into()));
+        };
         put_asset_body(&mut record, &bytes);
     }
     note_from_record(&record).filter(|note| note.body.is_some())
