@@ -2,7 +2,7 @@
 
 面向 **Windows x64 / ARM64** 和 **.NET 8+** 的 iCloud Notes & Reminders 原生服务层封装。
 
-当前版本 **`0.5.0-win.1`** 基于上游 **Skykeep [v0.5.0](https://github.com/YashwanthKamireddi/Skykeep/tree/bb862dc99149da60e3f48e79bf63eb58cae085f4)**（`bb862dc99149da60e3f48e79bf63eb58cae085f4`）与 UniFFI C# 生成器 `v0.12.0+v0.32.0` 构建，单 NuGet 包同时内嵌 `win-x64` 与 `win-arm64` 原生引擎（`quince_mobile.dll`）。
+当前版本 **`0.5.0-win.2`** 基于上游 **Skykeep [v0.5.0](https://github.com/YashwanthKamireddi/Skykeep/tree/bb862dc99149da60e3f48e79bf63eb58cae085f4)**（`bb862dc99149da60e3f48e79bf63eb58cae085f4`）与 UniFFI C# 生成器 `v0.12.0+v0.32.0` 构建，单 NuGet 包同时内嵌 `win-x64` 与 `win-arm64` 原生引擎（`quince_mobile.dll`）。
 
 ## 安装与使用
 
@@ -16,7 +16,7 @@ NuGet 会根据目标 `RuntimeIdentifier`（`win-x64` 或 `win-arm64`）自动�
   <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
 </PropertyGroup>
 <ItemGroup>
-  <PackageReference Include="Skykeep.Windows.SDK" Version="[0.5.0-win.1]" />
+  <PackageReference Include="Skykeep.Windows.SDK" Version="[0.5.0-win.2]" />
 </ItemGroup>
 ```
 

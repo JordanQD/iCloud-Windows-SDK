@@ -6,11 +6,11 @@
     <SkykeepUpstreamVersion>0.5.0</SkykeepUpstreamVersion>
     <SkykeepUpstreamCommit>bb862dc99149da60e3f48e79bf63eb58cae085f4</SkykeepUpstreamCommit>
     <SkykeepArtifactsDirectory Condition="'$(SkykeepArtifactsDirectory)' == ''">$(MSBuildThisFileDirectory)vendor/skykeep</SkykeepArtifactsDirectory>
-    <SkykeepPackageVersion>0.5.0-win.1</SkykeepPackageVersion>
+    <SkykeepPackageVersion>0.5.0-win.2</SkykeepPackageVersion>
     <SkykeepExtendedNotes Condition="Exists('$(SkykeepArtifactsDirectory)/notes-extended')">true</SkykeepExtendedNotes>
     <SkykeepExtendedReminders Condition="Exists('$(SkykeepArtifactsDirectory)/reminders-extended')">true</SkykeepExtendedReminders>
     <SkykeepExtendedSync Condition="Exists('$(SkykeepArtifactsDirectory)/sync-extended')">true</SkykeepExtendedSync>
-    <SkykeepExtendedNotesPackageVersion>0.5.0-win.1</SkykeepExtendedNotesPackageVersion>
+    <SkykeepExtendedNotesPackageVersion>0.5.0-win.2</SkykeepExtendedNotesPackageVersion>
     <SkykeepPackageVersion Condition="'$(SkykeepExtendedNotes)' == 'true'">$(SkykeepExtendedNotesPackageVersion)</SkykeepPackageVersion>
   </PropertyGroup>
 </Project>

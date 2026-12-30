@@ -296,13 +296,20 @@ fn create_reminder_with_options_in_library(
         .map(|n| n.trim().to_string())
         .filter(|n| !n.is_empty());
     let priority = options.priority.filter(|&p| p != 0);
+    let due_at = if options.all_day {
+        options
+            .due_at
+            .map(|at| day_at_apple(at, &jiff::tz::TimeZone::system()))
+    } else {
+        options.due_at
+    };
     let create = shared::Create {
         list_guid: options.list_guid,
         title: options.title,
         notes: notes.clone(),
         priority,
-        due_at: options.due_at,
-        all_day: options.due_at.map(|_| options.all_day),
+        due_at,
+        all_day: due_at.map(|_| options.all_day),
         flagged: options.flagged.then_some(true),
     };
     l.atomically(|l| {
@@ -938,6 +945,10 @@ mod windows_reminders_tests {
         assert_eq!(child.parent_guid.as_deref(), Some(parent_id.as_str()));
         assert_eq!(child.priority, 5);
         assert_eq!(child.notes.as_deref(), Some("Subtask detail"));
+        assert_eq!(
+            child.due_at,
+            Some(day_at_apple(1_700_000_000, &jiff::tz::TimeZone::system()))
+        );
         assert!(child.all_day);
         assert_eq!(lib.subtasks_of(&parent_id).unwrap().len(), 1);
     }
